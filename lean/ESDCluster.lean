@@ -1,5 +1,7 @@
-import EnvelopeLimit
-import CompactDisk
+module
+
+public import EnvelopeLimit
+public import CompactDisk
 
 /-! ## Compactness and identification of a deterministic sequence of spectra
 
@@ -9,6 +11,9 @@ change in the limit. At a fixed logarithmic floor the omitted eigenvalue
 is also negligible. We then apply Fatou's lemma to the clipping errors
 to obtain a cluster point for the unbounded logarithm at a.e. shift.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.ESD
 open ModelEdge Bernoulli LogKernel MeasureTheory Filter Topology

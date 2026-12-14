@@ -1,4 +1,6 @@
-import Simplex
+module
+
+public import Simplex
 
 /-!
 ## Auxiliary variational identities; the direct comparison uses LocalCompare
@@ -12,6 +14,8 @@ The passage from a random tree to a family of feasible local moves,
 the mass-transport equalities and integrability hypotheses are explicit
 inputs. No inequality between two objective values is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Transport

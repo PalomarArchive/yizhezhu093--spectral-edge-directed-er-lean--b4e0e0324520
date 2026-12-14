@@ -1,6 +1,11 @@
-import TraceIdentity
+module
+
+public import TraceIdentity
 
 /-! # Mean trace and the contribution of shorter periods -/
+
+@[expose] public section
+
 namespace SpectralEdge.TraceLimit
 open Bernoulli MeasureTheory Finset Filter Topology
 open scoped Classical

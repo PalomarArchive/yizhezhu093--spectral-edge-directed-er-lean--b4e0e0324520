@@ -1,7 +1,12 @@
-import Neighborhood
-import TreeRadial
+module
+
+public import Neighborhood
+public import TreeRadial
 
 /-! ## Finite tree budgets indexed by words -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.TreeGreen
 open Neighborhood TreeSpace Finset MeasureTheory Filter Topology

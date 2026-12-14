@@ -1,5 +1,9 @@
-import Change
-import JointProjection
+module
+
+public import Change
+public import JointProjection
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Joint.Data

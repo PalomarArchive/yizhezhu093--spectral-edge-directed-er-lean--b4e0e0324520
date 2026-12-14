@@ -1,7 +1,12 @@
-import HeavyTV
-import BottomScale
+module
+
+public import HeavyTV
+public import BottomScale
 
 /-! # From a uniform conditional bound to the heavy-mixture window -/
+
+@[expose] public section
+
 namespace SpectralEdge.Heavy
 open Bernoulli MeasureTheory Finset Filter Topology
 noncomputable section

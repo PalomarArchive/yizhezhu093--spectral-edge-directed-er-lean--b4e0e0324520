@@ -1,8 +1,13 @@
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Tactic.Linarith
 
 /-! ## Diagonal extraction for integrals on compact second-countable spaces -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.CompactDisk
 open MeasureTheory Filter Topology TopologicalSpace

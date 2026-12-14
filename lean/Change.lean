@@ -1,4 +1,8 @@
-import Joint
+module
+
+public import Joint
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Joint

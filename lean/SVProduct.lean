@@ -1,4 +1,6 @@
-import SVCompress
+module
+
+public import SVCompress
 
 /-! ## Singular-value window update
 
@@ -8,6 +10,9 @@ The product of the first k+1 singular values of the compression is
 bounded separately. The remaining factors are at most the corresponding
 singular values of the enlarged matrix, giving the window update.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset

@@ -1,5 +1,7 @@
-import LogCircleAE
-import LocalRadial
+module
+
+public import LogCircleAE
+public import LocalRadial
 
 /-! # The radial potential at a generic radius
 
@@ -8,6 +10,9 @@ pointwise convergence statement almost everywhere. Fubini then
 identifies the limiting potential on almost every circle with its
 circular average. No invariance of the limiting measure is assumed.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.RadialCircle
 open MeasureTheory Metric Filter LogKernel
 open scoped Topology Real

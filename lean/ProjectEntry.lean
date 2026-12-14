@@ -1,4 +1,8 @@
-import ProjectedSpread
+module
+
+public import ProjectedSpread
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

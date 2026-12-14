@@ -1,5 +1,7 @@
-import TraceMean
-import TraceVariance
+module
+
+public import TraceMean
+public import TraceVariance
 
 /-!
 ## First absolute moment of every fixed centered power trace
@@ -8,6 +10,8 @@ The estimates on the mean and variance have only polynomial losses
 in the walk length.  For the analytic argument, no estimate uniform
 in the length of the initial threshold for n is necessary.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.TraceLimit
 open MeasureTheory Bernoulli Filter Topology

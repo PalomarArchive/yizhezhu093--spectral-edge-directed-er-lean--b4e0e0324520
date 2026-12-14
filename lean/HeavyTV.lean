@@ -1,5 +1,7 @@
-import HeavyStep
-import HeavyDraw
+module
+
+public import HeavyStep
+public import HeavyDraw
 
 /-!
 # Total variation coupling with the random heavy-vertex model
@@ -8,6 +10,9 @@ There are floor((log n)^2) draws. The one-step bound is uniform over all
 sets previously drawn and all events E, so no independence between the
 one-step errors is required.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Heavy
 open Bernoulli MeasureTheory Finset Real Filter Topology

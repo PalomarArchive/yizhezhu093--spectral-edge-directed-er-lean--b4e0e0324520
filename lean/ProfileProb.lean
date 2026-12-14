@@ -1,4 +1,8 @@
-import ApproxProb
+module
+
+public import ApproxProb
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

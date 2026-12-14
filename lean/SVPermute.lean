@@ -1,6 +1,11 @@
-import SVDestination
+module
+
+public import SVDestination
 
 /-! ## Permutation invariance of the ordered singular list -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix

@@ -1,7 +1,9 @@
-import Bernoulli
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.GroupTheory.Perm.Support
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Bernoulli
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.GroupTheory.Perm.Support
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 ## Orthogonality of centered minors of the directed Bernoulli matrix
@@ -10,6 +12,8 @@ For a minor supported in S, all columns in S use independent centered
 entries. One extra column outside S may be all ones. This is precisely
 the type of minor appearing after a rank-one shift.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.RandomCharpoly
 open MeasureTheory Bernoulli Equiv Finset

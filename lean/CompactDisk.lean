@@ -1,6 +1,8 @@
-import CompactTests
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import CompactTests
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+public import Mathlib.Analysis.Complex.Basic
 
 /-! ## Sequential compactness on a fixed closed disk
 
@@ -8,6 +10,9 @@ The subsequence from the continuous tests represents a probability
 measure by Riesz–Markov–Kakutani. The proof on a general compact
 second-countable Hausdorff space is also useful for extended messages.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.CompactDisk
 open MeasureTheory Filter Topology TopologicalSpace CompactlySupported

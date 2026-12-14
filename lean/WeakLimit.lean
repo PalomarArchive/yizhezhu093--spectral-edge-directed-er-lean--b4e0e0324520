@@ -1,5 +1,9 @@
-import Candidates
-import ESDCluster
+module
+
+public import Candidates
+public import ESDCluster
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

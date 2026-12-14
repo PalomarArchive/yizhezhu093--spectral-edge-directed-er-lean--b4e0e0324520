@@ -1,5 +1,7 @@
-import Campbell
-import Balance
+module
+
+public import Campbell
+public import Balance
 
 /-!
 ## From the compound Poisson identity to ordinary edges
@@ -9,6 +11,8 @@ the outgoing sum changes the root message from x to x/(1+xy). Testing
 against the identity and its restriction to [0,1] gives the two balance
 formulas on the same product space.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.CampbellPair
 open MeasureTheory ProbabilityTheory Filter Cavity

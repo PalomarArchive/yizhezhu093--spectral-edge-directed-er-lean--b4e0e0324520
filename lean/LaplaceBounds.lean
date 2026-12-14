@@ -1,4 +1,6 @@
-import Cavity
+module
+
+public import Cavity
 
 /-!
 ## Two-scale Laplace bounds for a single root
@@ -7,6 +9,9 @@ The lower estimate has no error term. On the branch where U V ≥ s,
 the cap of the message dominates the entire exponential in U, provided
 the two Laplace parameters have product at least two.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.LaplaceBounds
 open MeasureTheory ProbabilityTheory Cavity
 noncomputable section

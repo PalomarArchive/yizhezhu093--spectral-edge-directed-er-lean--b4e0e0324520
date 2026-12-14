@@ -1,8 +1,13 @@
-import MainResults
-import Reciprocal
+module
+
+public import MainResults
+public import Reciprocal
 
 /-! Inspection commands only. The hypotheses below are part of the
 statements, not names that appear in the output of #print axioms. -/
+
+@[expose] public section
+
 open SpectralEdge
 
 #print ModelEdge.Weak

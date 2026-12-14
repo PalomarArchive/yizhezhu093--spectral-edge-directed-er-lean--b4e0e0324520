@@ -1,5 +1,7 @@
-import BernMinor
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import BernMinor
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 ## Degree-wise second moment bounds
@@ -8,6 +10,8 @@ For the centered part, distinct column sets give orthogonal minors.
 The rank-one correction contains one extra column of ones. Apply
 Cauchy–Schwarz to its location only, retaining orthogonality over S.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.RandomCharpoly
 open MeasureTheory Bernoulli Equiv Finset

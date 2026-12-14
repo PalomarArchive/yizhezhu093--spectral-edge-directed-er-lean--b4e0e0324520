@@ -1,4 +1,6 @@
-import GreenBounds
+module
+
+public import GreenBounds
 
 /-!
 # Comparing Green entries through local cutoffs
@@ -9,6 +11,9 @@ is supported on the crossing edges when the identified interiors agree.
 The estimates below require only conditions on the cutoffs and the matrices;
 there is no hypothesis on convergence or closeness of the Green functions.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.LocalGreen
 open Matrix BlockGreen
 noncomputable section

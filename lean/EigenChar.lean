@@ -1,7 +1,9 @@
-import Hermitization
-import ModelEdge
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
+
+public import Hermitization
+public import ModelEdge
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # The reverse characteristic polynomial and all power traces
@@ -9,6 +11,9 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 We use scalar polynomial factorization to compute det(p(A)).  This does
 not require a basis of eigenvectors, and works for repeated eigenvalues.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.EigenChar
 open Matrix Polynomial Eigenlists Bernoulli Finset

@@ -1,5 +1,7 @@
-import LogLimit
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+module
+
+public import LogLimit
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 /-!
 # Local logarithmic singularities in the complex plane
@@ -8,6 +10,8 @@ Floor the logarithm at -R. For any location w, the total L¹ error in
 the shift variable z is bounded by a geometric sum of the areas of
 balls centered at w. No assumption is made about how w is sampled.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.LogKernel
 open MeasureTheory Filter Metric

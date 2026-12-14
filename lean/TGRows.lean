@@ -1,7 +1,12 @@
-import TGWords
-import LocalGreen
+module
+
+public import TGWords
+public import LocalGreen
 
 /-! ## Restriction of an actual finite resolvent column to the matched ball -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.TreeGreen
 open Neighborhood TreeSpace Finset Matrix BlockGreen

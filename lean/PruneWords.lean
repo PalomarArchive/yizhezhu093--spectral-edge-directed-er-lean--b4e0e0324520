@@ -1,4 +1,6 @@
-import TraceTheorem
+module
+
+public import TraceTheorem
 
 /-! ## Pruning an ordered neighborhood
 
@@ -6,6 +8,9 @@ To pass to an induced subgraph, retain only the children still present
 and enumerate them again from zero, separately on each side. The
 embedding into the original tree preserves depths and active ends.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Prune
 open TreeSpace Neighborhood Finset

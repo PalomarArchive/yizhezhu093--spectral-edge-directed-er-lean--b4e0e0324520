@@ -1,4 +1,7 @@
-import PlantTags
+module
+
+public import PlantTags
+public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Recovering the original heavy model after randomized selection
@@ -7,6 +10,9 @@ Conditional on all the tags, the arrays of fresh row and column
 entries are mutually independent. Marginalizing the tags restores
 the ordinary law. No degree condition is imposed on the base.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open Bernoulli MeasureTheory Finset Heavy Unique
 noncomputable section

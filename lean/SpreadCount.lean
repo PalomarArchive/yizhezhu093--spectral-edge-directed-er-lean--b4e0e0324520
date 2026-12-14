@@ -1,4 +1,8 @@
-import SpreadBudget
+module
+
+public import SpreadBudget
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

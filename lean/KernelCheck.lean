@@ -1,10 +1,15 @@
-import Lean.Replay
-import Lean.Util.Path
+module
+
+public import Lean.Replay
+public import Lean.Util.Path
 
 /-! Optional independent kernel replay of the project declarations.
 Run from this directory after building: lake env lean --run KernelCheck.lean Verified
 No Lean source is elaborated on the basis of a generated axiom list.
 The base environment contains only external imports. -/
+
+@[expose] public section
+
 open Lean
 
 def main (args : List String) : IO Unit := do

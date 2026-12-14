@@ -1,5 +1,7 @@
-import FlipPotential
-import BitVariance
+module
+
+public import FlipPotential
+public import BitVariance
 
 /-!
 # Concentration of regularized mean potentials
@@ -8,6 +10,9 @@ The n² coordinates contribute at most p/(nη)² each. Consequently
 the absolute deviation from the mean tends to zero for every fixed
 positive regularization, uniformly in the shift.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Envelope
 open Bernoulli MeasureTheory ModelMoment Filter Topology

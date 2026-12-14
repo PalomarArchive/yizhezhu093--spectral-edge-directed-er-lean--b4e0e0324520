@@ -1,7 +1,11 @@
-import Support
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Support
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 namespace SpectralEdge.Hole
 open MeasureTheory Filter Topology Metric

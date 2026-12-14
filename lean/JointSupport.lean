@@ -1,8 +1,13 @@
-import JointAssembly
-import Outer
+module
+
+public import JointAssembly
+public import Outer
 
 /-! ## Disk support from the coupled Poisson recursion
 No variational, transport, upper-eigenvalue, or small-ball estimates are inputs. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Joint
 open MeasureTheory Filter Topology Radial

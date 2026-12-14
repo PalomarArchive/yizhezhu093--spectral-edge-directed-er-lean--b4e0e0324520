@@ -1,6 +1,11 @@
-import TracePairs
+module
+
+public import TracePairs
 
 /-! # A fixed-order variance bound without a Poisson approximation -/
+
+@[expose] public section
+
 namespace SpectralEdge.TraceLimit
 open Bernoulli MeasureTheory Finset Filter Topology
 open scoped Classical

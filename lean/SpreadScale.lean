@@ -1,4 +1,8 @@
-import Bernoulli
+module
+
+public import Bernoulli
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

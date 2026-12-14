@@ -1,6 +1,8 @@
-import LocalRadial
-import TreeMono
-import MatrixPotential
+module
+
+public import LocalRadial
+public import TreeMono
+public import MatrixPotential
 
 /-! ## An alternative link between the matrix and tree calculations
 
@@ -8,6 +10,9 @@ Only radiality of the regularized limiting potentials and their tree
 derivative are used. There is no assumption of rotational invariance of
 the limiting eigenvalue measure or of convergence of radial masses.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.LocalRadial
 open MeasureTheory Set Filter Topology Metric TreeSpace Regularized

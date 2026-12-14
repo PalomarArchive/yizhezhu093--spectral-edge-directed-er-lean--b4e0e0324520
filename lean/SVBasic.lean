@@ -1,4 +1,6 @@
-import Hermitization
+module
+
+public import Hermitization
 
 /-! ## Singular values of a rectangular matrix
 
@@ -6,6 +8,9 @@ All indices are zero-based. Complex vectors are functions on a finite
 set, and `energy` is their squared Euclidean norm. A singular value is
 a square root of one of the ordered roots of the Gram polynomial,
 with algebraic multiplicity. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix

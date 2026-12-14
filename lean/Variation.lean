@@ -1,7 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.MeanInequalitiesPow
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Tactic
 
 /-!
 ## Section 6.5: the entropy cost and the strict comparison
@@ -10,6 +12,9 @@ The loss is estimated coordinate by coordinate, then integrated. The proof uses
 only a bound on one negative moment at the *smaller* radius. We do not assume
 an estimate on the variational loss or the strict growth of the limiting CDF.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Variation
 open Real MeasureTheory Filter Topology

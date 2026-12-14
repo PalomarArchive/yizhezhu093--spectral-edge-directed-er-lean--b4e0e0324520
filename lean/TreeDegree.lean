@@ -1,5 +1,7 @@
-import TreeDefs
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import TreeDefs
+public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
 ## Almost-sure control of count growth down the tree
@@ -8,6 +10,8 @@ At each step a union bound over the children costs a factor 2d.
 The Poisson tail at depth n decays exponentially fast in K(n+1).
 Taking K sufficiently large makes the resulting series summable.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.TreeSpace
 open MeasureTheory ProbabilityTheory Filter Topology

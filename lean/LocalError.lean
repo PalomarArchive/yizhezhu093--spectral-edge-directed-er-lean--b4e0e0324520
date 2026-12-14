@@ -1,6 +1,11 @@
-import LocalTests
+module
+
+public import LocalTests
 
 /-! An explicit comparison of expectations, with both error terms. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.LocalTests.Test
 open MeasureTheory Filter Topology Set

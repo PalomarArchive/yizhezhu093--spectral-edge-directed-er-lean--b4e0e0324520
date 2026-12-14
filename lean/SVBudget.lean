@@ -1,11 +1,16 @@
-import SVTests
-import SVPermute
+module
+
+public import SVTests
+public import SVPermute
 
 /-! ## A walk with additive charges
 
 Debit a nonnegative amount R t at each exposure. Applying the original
 two-epoch estimate to cost minus the cumulative debit requires no
 uniform maximum on individual exposures. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset Filter Topology

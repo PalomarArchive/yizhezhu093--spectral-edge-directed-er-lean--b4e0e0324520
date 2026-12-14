@@ -1,6 +1,11 @@
-import UniqueTilt
+module
+
+public import UniqueTilt
 
 /-! # Balancing the entropy of a vertex set against its witness probability -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real
 noncomputable section

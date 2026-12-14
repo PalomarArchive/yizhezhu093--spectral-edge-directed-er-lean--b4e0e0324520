@@ -1,8 +1,13 @@
-import SmallProjection
-import PlantDefs
-import SVTests
+module
+
+public import SmallProjection
+public import PlantDefs
+public import SVTests
 
 /-! # A nested stream of principal submatrices -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open MeasureTheory Finset Matrix SingularUpdate Bernoulli
 noncomputable section

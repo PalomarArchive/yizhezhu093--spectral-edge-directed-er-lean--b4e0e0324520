@@ -1,6 +1,11 @@
-import SVSlide
+module
+
+public import SVSlide
 
 /-! ## At offset zero the active window controls every set of its size -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset

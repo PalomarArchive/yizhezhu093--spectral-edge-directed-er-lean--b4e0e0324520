@@ -1,6 +1,10 @@
-import Exchange
-import FlowStar
-import LocalLimit
+module
+
+public import Exchange
+public import FlowStar
+public import LocalLimit
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Joint.Data

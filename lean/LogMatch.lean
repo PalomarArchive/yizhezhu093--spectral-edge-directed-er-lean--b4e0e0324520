@@ -1,4 +1,6 @@
-import LogUpper
+module
+
+public import LogUpper
 
 /-!
 # Identifying the limiting potential almost everywhere
@@ -9,6 +11,8 @@ an exceptional set depending on a random sample. The potential itself
 is not assumed to be bounded, or even measurable as a function of the
 shift in the external singular-law hypothesis.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.LogKernel
 open MeasureTheory Filter Bernoulli ModelEdge ModelMoment LogLimit

@@ -1,6 +1,11 @@
-import PlantStream
+module
+
+public import PlantStream
 
 /-! # Independence of the next two arrays from the previous blocks -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open MeasureTheory Finset Function Matrix SingularUpdate Bernoulli
 noncomputable section

@@ -1,5 +1,9 @@
-import WeakLimit
-import Bottom
+module
+
+public import WeakLimit
+public import Bottom
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

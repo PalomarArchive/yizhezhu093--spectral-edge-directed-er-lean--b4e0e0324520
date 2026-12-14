@@ -1,8 +1,13 @@
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 /-! ## Weak convergence of two independent copies on a compact space -/
+
+@[expose] public section
+
 namespace SpectralEdge.CompactProduct
 open MeasureTheory Filter Topology
 noncomputable section

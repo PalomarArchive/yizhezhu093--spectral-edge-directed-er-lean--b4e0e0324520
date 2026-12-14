@@ -1,6 +1,8 @@
-import Variation
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Variation
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 ## Section 6.5: entropy on a probability simplex
@@ -8,6 +10,9 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 Only strictly positive competitors are necessary for the two comparisons
 in this formalization. The scalar function H need not be concave.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Variation
 open Real Finset Set

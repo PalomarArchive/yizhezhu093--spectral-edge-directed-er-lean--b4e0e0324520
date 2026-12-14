@@ -1,9 +1,14 @@
-import LogUpper
+module
+
+public import LogUpper
 
 /-! # The bounded continuous test functions of Section 7
 
 The compactness argument uses [0,1]-valued real functions. Here we
 make the change of normalization and the passage to complex tests explicit. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.ModelEdge
 open MeasureTheory Filter Topology Bernoulli

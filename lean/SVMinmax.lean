@@ -1,4 +1,6 @@
-import SVOrdered
+module
+
+public import SVOrdered
 
 /-! ## A finite-dimensional min-max argument
 
@@ -7,6 +9,9 @@ linear conditions on vectors in the span of i+1 leading eigenvectors.
 We use this both for interlacing and for comparisons between rectangular
 matrices of different sizes.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix

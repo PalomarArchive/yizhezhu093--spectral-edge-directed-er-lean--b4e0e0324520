@@ -1,6 +1,11 @@
-import Neighborhood
+module
+
+public import Neighborhood
 
 /-! # Uniqueness of ordered neighborhoods and their cylinders -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Neighborhood
 open TreeSpace MeasureTheory

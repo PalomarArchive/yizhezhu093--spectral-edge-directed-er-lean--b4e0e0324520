@@ -1,6 +1,11 @@
-import NeighborhoodLabel
+module
+
+public import NeighborhoodLabel
 
 /-! # Passing between child slots and words -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Neighborhood
 open TreeSpace

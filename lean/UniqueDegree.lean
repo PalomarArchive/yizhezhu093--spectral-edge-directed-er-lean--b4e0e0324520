@@ -1,8 +1,13 @@
-import RowVariance
-import UniqueScalar
-import HeavyDraw
+module
+
+public import RowVariance
+public import UniqueScalar
+public import HeavyDraw
 
 /-! # A summable budget of exponential row and column degrees -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real Filter Topology
 noncomputable section

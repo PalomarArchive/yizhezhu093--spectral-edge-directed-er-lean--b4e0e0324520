@@ -1,5 +1,9 @@
-import Profile
-import LaplaceBounds
+module
+
+public import Profile
+public import LaplaceBounds
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Profile

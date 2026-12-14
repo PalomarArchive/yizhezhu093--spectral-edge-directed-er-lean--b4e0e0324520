@@ -1,8 +1,13 @@
-import InitialPotential
-import SVSlide
-import BitVariance
+module
+
+public import InitialPotential
+public import SVSlide
+public import BitVariance
 
 /-! ## Energy bounds for the full shifted matrix and its principal blocks -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Initialization
 open Matrix Finset Filter Topology MeasureTheory Bernoulli ModelMoment SingularUpdate

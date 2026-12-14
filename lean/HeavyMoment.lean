@@ -1,4 +1,6 @@
-import HeavyLaw
+module
+
+public import HeavyLaw
 
 /-!
 # Fractional likelihood and the pair overlap
@@ -7,6 +9,9 @@ The second moment of a single row-column likelihood can be too large.
 Its three-halves moment suffices for truncation. For two different
 vertices the second mixed moment involves only two exceptional entries.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Heavy
 open Bernoulli MeasureTheory Finset
 noncomputable section

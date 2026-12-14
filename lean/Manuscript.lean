@@ -1,4 +1,6 @@
-import TreeRadial
+module
+
+public import TreeRadial
 
 /-!
 # Statements along the proof of the manuscript
@@ -7,6 +9,9 @@ This file uses the rotational/CDF route of the paper, not the alternative
 harmonic-hole argument. The assumptions of the matrix conclusion are
 deliberately visible. Indices for eigenvalue moduli are zero-based.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Manuscript
 open MeasureTheory Set Filter Topology Radial TreeSpace Real

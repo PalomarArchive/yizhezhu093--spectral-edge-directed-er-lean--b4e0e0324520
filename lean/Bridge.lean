@@ -1,8 +1,10 @@
-import Cavity
-import Moment
-import Support
-import Transport
-import OrderStatistics
+module
+
+public import Cavity
+public import Moment
+public import Support
+public import Transport
+public import OrderStatistics
 
 /-!
 ## Interface between the Poisson recursion, weight comparison and spectral edge
@@ -10,6 +12,9 @@ import OrderStatistics
 These are conditional theorems, not a construction of the operator on the PGW
 tree. Each input about the tree, its limit and the finite matrices is explicit.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge
 open MeasureTheory ProbabilityTheory Filter Topology

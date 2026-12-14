@@ -1,6 +1,11 @@
-import Envelope
+module
+
+public import Envelope
 
 /-! # The regularization loss for a finite matrix -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Envelope
 open MeasureTheory Filter Topology Set Bernoulli ModelMoment LogKernel ModelEdge

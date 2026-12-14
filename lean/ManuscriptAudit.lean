@@ -1,6 +1,11 @@
-import Manuscript
+module
+
+public import Manuscript
 
 /-! The manuscript's CDF proof. All assumptions are exposed below. -/
+
+@[expose] public section
+
 open SpectralEdge
 #print Radial.rotational
 #print Manuscript.RadialLimit

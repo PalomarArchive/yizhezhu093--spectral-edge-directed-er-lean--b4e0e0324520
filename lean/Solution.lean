@@ -1,4 +1,6 @@
-import Verified
+module
+
+public import Verified
 
 /-!
 # Solution: The spectral edge of sparse directed Erdős–Rényi graphs
@@ -6,6 +8,8 @@ import Verified
 Provides complete, sorry-free proofs of all six headline theorems stated in
 `Challenge.lean`, delegating to `SpectralEdge.Verified`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Challenge

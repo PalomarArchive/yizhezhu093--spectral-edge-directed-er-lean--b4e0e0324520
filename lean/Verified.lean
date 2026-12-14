@@ -1,7 +1,9 @@
-import WindowLaw
-import BoundedWeak
-import RadialCDF
-import ManuscriptRotation
+module
+
+public import WindowLaw
+public import BoundedWeak
+public import RadialCDF
+public import ManuscriptRotation
 
 /-!
 # The spectral edge of sparse directed Erdős–Rényi graphs
@@ -14,6 +16,9 @@ The convergence assertion with complex test functions uses a sum over
 the actual characteristic roots with multiplicities. In `Edge`, index 1
 is the second eigenvalue (the indices in Lean begin at zero).
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Verified
 open MeasureTheory Filter Topology Bernoulli ModelEdge Radial

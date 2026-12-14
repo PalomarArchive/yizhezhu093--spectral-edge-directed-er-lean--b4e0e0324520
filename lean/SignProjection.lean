@@ -1,13 +1,18 @@
-import Bernoulli
+module
+
+public import Bernoulli
 
 /-! # Scalar projections with independent signs -/
+
+@[expose] public section
+
 namespace SpectralEdge.SmallBall
 open Finset Function
 noncomputable section
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-private def signed (v : ι → ℝ) (s : Finset ι) (σ : ι → Bool) : ℝ :=
+def signed (v : ι → ℝ) (s : Finset ι) (σ : ι → Bool) : ℝ :=
   ∑ j ∈ s, if σ j then v j else -v j
 
 private theorem step (v : ι → ℝ) (s : Finset ι) {i : ι} (hi : i ∉ s) (f : ℝ → ℝ) :
@@ -54,7 +59,7 @@ abbrev Signs (m : ℕ) := (Fin m × Bool) → Bool
 
 variable {m : ℕ}
 
-private def flatten (y : Fin m → ℂ) (i : Fin m × Bool) : ℝ :=
+def flatten (y : Fin m → ℂ) (i : Fin m × Bool) : ℝ :=
   if i.2 then (y i.1).re else (y i.1).im
 
 def project (σ : Signs m) (y : Fin m → ℂ) : ℝ := signed (flatten y) univ σ

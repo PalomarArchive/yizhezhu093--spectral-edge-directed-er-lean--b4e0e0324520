@@ -1,8 +1,14 @@
-import Bernoulli
-import BinomialBound
-import Mathlib.Combinatorics.SetFamily.LYM
+module
+
+public import Bernoulli
+public import BinomialBound
+public import Mathlib.Combinatorics.SetFamily.LYM
+public import Mathlib.MeasureTheory.Integral.Prod
 
 /-! # The biased Littlewood–Offord inequality via antichains -/
+
+@[expose] public section
+
 namespace SpectralEdge.SmallBall
 open MeasureTheory Finset Bernoulli
 noncomputable section

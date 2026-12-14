@@ -1,7 +1,12 @@
-import TGWords
-import TGSide
+module
+
+public import TGWords
+public import TGSide
 
 /-! ## A measurable bound on all offspring counts in a finite ball -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.TreeGreen
 open Neighborhood TreeSpace Finset MeasureTheory Filter Topology

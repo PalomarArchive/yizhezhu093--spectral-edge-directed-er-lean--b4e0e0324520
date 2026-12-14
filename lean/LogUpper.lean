@@ -1,5 +1,7 @@
-import LogKernel
-import Support
+module
+
+public import LogKernel
+public import Support
 
 /-!
 # Upper clipping and the one possible outlier
@@ -9,6 +11,8 @@ Weak convergence for bounded tests transfers to the logarithm floored at
 one possible outlier. The deterministic bound ‖λ‖ ≤ n makes its normalized
 logarithmic contribution negligible.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.LogKernel
 open MeasureTheory Filter Metric Bernoulli ModelEdge Hermitization

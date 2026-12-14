@@ -1,6 +1,11 @@
-import TracePeriodic
+module
+
+public import TracePeriodic
 
 /-! # Trace expansion into closed directed walks -/
+
+@[expose] public section
+
 namespace SpectralEdge.TraceLimit
 open Bernoulli MeasureTheory Finset
 open scoped Classical

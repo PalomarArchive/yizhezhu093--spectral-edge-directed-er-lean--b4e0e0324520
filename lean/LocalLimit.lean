@@ -1,4 +1,6 @@
-import LocalCompare
+module
+
+public import LocalCompare
 
 /-!
 ## Averaging the one-endpoint comparison and sending η to zero
@@ -7,6 +9,9 @@ The number of ordinary edges may vary from sample to sample. Only
 the three signed fluxes, pair weights and one negative moment need
 to be integrable; no local energy or loss integrability is assumed.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.LocalCompare
 open Transport Variation Real MeasureTheory Filter Topology
 noncomputable section

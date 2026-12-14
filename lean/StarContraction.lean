@@ -1,5 +1,7 @@
-import Star
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Star
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 ## Logarithmic contraction for a regularized star
@@ -8,6 +10,9 @@ The positive offset η is the extra coordinate in the log-sum estimate.
 It never changes between the two configurations. The edge update is
 nonexpansive, so each level retains the full contraction from this offset.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Star
 open Real Filter Topology Finset
 noncomputable section

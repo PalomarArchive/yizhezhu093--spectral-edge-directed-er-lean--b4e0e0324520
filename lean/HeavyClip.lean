@@ -1,4 +1,6 @@
-import HeavyLaw
+module
+
+public import HeavyLaw
 
 /-!
 # Truncated second moment for a uniform mixture of likelihood ratios
@@ -6,6 +8,9 @@ import HeavyLaw
 The estimate only uses a three-halves moment on a single alternative
 and mixed second moments for two distinct alternatives.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Heavy
 open Bernoulli MeasureTheory Finset
 noncomputable section

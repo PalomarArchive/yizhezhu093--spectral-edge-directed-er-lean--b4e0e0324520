@@ -1,10 +1,15 @@
-import JointCampbell
-import Flux
+module
+
+public import JointCampbell
+public import Flux
 
 /-! ## Coupled recursion at two radii
 
 The two coordinates refer to radii on the same branches. There is
 no independence assumption between the coordinates of a mark. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Joint
 open MeasureTheory ProbabilityTheory JointCampbell Star

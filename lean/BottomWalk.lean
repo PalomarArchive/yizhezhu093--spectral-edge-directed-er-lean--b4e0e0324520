@@ -1,4 +1,6 @@
-import Bottom
+module
+
+public import Bottom
 
 /-!
 ## Downward drift of an integer window
@@ -12,6 +14,8 @@ revealed history and then summing over histories gives this condition.
 We work directly with a^(4X) rather than a^(4X)−1. At X=0 a successful
 step stays at zero and costs exactly one unit of the exponential moment.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Bottom
 open MeasureTheory Filter Topology Finset

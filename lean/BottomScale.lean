@@ -1,4 +1,6 @@
-import BottomCost
+module
+
+public import BottomCost
 
 /-!
 ## Explicit scales in the two-epoch walk
@@ -7,6 +9,8 @@ The last (log n)^(7/4) steps of the first epoch are allowed to be
 arbitrary unit increments. The final epoch has ⌊(log n)²⌋ steps. These
 steps may each cost a constant times √n in negative log-product.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Bottom
 open MeasureTheory Filter Topology

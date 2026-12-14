@@ -1,6 +1,11 @@
-import UniqueRows
+module
+
+public import UniqueRows
 
 /-! # A product estimate with a separate tilt for each row test -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real
 noncomputable section

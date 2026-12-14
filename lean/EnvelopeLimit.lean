@@ -1,5 +1,9 @@
-import EnvelopeUpper
-import TraceTheorem
+module
+
+public import EnvelopeUpper
+public import TraceTheorem
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Envelope

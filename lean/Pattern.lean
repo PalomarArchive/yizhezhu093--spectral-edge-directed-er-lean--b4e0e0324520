@@ -1,4 +1,6 @@
-import Bernoulli
+module
+
+public import Bernoulli
 
 /-!
 ## Probabilities of fixed directed patterns
@@ -8,6 +10,8 @@ A rooted pattern with k vertices uses k−1 nonroot labels. We distinguish
 a sum over labelings from a probability of a union: the latter identity
 requires the events for distinct labelings to be disjoint.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Pattern
 open Bernoulli MeasureTheory ProbabilityTheory Filter Topology

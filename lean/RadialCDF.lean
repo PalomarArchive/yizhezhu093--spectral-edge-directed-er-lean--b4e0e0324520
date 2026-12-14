@@ -1,9 +1,14 @@
-import RadialCircle
-import EnvelopeLimit
-import ActualUpper
-import Manuscript
+module
+
+public import RadialCircle
+public import EnvelopeLimit
+public import ActualUpper
+public import Manuscript
 
 /-! # Identification of the tree radial law at every continuity radius -/
+
+@[expose] public section
+
 namespace SpectralEdge.Manuscript
 open MeasureTheory Metric Filter Set LogKernel TreeSpace Radial
 open scoped Topology

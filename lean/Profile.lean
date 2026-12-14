@@ -1,11 +1,16 @@
-import Bridge
-import Mathlib.Topology.Order.Monotone
+module
+
+public import Bridge
+public import Mathlib.Topology.Order.Monotone
 
 /-! ## Eliminating the compactified-law extraction hypothesis
 Work with Laplace transforms on positive real arguments. A single
 ultrafilter gives simultaneous limits at every fixed argument, without
 requiring convergence of the trees, a tightness postulate, or a Skorokhod
 representation. The auxiliary profile is not a probability measure. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Profile
 open Filter Topology Real MeasureTheory Cavity

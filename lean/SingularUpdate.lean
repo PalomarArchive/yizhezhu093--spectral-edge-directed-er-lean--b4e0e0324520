@@ -1,10 +1,15 @@
-import SVProduct
+module
+
+public import SVProduct
 
 /-! ## Logarithmic update for a moving window
 
 This is the zero-based version of Sah et al., Proposition 10.1, with
 an arbitrary positive normalization N. Use the nonlogarithmic theorem
 `product_update` when the old product or projection vanishes. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset

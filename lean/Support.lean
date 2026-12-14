@@ -1,10 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Order.LeftRightLim
-import Mathlib.Tactic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.MeanInequalitiesPow
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.Order.LeftRightLim
+public import Mathlib.Tactic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.MeanInequalitiesPow
 
 /-!
 ## Section 6: no annular gaps and support in the plane
@@ -12,6 +14,9 @@ import Mathlib.Analysis.MeanInequalitiesPow
 This part uses a genuine finite Borel measure on ℂ. Its support is defined by
 positive mass of every open ball. The proof includes the origin and boundary.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Radial
 open MeasureTheory Set Filter Topology Metric

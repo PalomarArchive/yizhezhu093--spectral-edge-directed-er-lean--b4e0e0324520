@@ -1,5 +1,7 @@
-import ModelMoment
-import ModelEdge
+module
+
+public import ModelMoment
+public import ModelEdge
 
 /-!
 # From weak convergence of singular laws to convergence of log potentials
@@ -13,6 +15,8 @@ Fatou's lemma then excludes a zero atom and proves integrability. The same
 tail estimate controls the truncation error and the probability that the
 shifted matrix is singular. Each probability uses the actual size-n law.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.LogLimit
 open MeasureTheory Filter Bernoulli ModelMoment Truncation Hermitization

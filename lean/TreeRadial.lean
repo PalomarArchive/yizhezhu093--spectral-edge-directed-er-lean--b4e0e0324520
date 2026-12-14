@@ -1,9 +1,14 @@
-import TreeDegree
-import TreeLimit
-import TreeData
-import JointSupport
+module
+
+public import TreeDegree
+public import TreeLimit
+public import TreeData
+public import JointSupport
 
 /-! ## The canonical regularized radial average on the directed Poisson tree -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.TreeSpace
 open MeasureTheory ProbabilityTheory Joint Filter Topology

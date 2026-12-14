@@ -1,4 +1,6 @@
-import Paper
+module
+
+public import Paper
 
 /-!
 ## Outer containment from the scalar recursion
@@ -8,6 +10,9 @@ regularized radial deficit tends to zero at rate O(η²) at every fixed
 exterior radius. This argument does not use any estimate on the eigenvalues
 of finite matrices.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Paper
 open MeasureTheory ProbabilityTheory Filter Topology Metric
 noncomputable section

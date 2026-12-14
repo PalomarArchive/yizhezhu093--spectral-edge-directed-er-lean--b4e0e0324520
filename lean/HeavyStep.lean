@@ -1,7 +1,12 @@
-import HeavyMoment
-import HeavyClip
+module
+
+public import HeavyMoment
+public import HeavyClip
 
 /-! # One random heavy vertex, with explicit truncation scale -/
+
+@[expose] public section
+
 namespace SpectralEdge.Heavy
 open Bernoulli MeasureTheory Finset Real
 noncomputable section

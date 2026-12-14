@@ -1,6 +1,8 @@
-import JointProjection
-import Mathlib.Probability.ProductMeasure
-import Mathlib.Probability.Distributions.Poisson.Basic
+module
+
+public import JointProjection
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.Probability.Distributions.Poisson.Basic
 
 /-!
 ## Independent directed Poisson trees
@@ -10,6 +12,8 @@ vertex we sample two counts, independently of all other coordinates.
 The labels on nonexistent branches are unused. Each descendant is the
 restriction of this array to a disjoint block of coordinates.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.TreeSpace
 open MeasureTheory ProbabilityTheory Filter

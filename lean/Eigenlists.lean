@@ -1,7 +1,11 @@
-import OrderStatistics
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Data.List.Sort
+module
+
+public import OrderStatistics
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.Data.List.Sort
+
+@[expose] public section
 
 open MeasureTheory Filter Polynomial
 open scoped Topology
@@ -22,7 +26,7 @@ ordered canonically. Row factorization of the characteristic determinant
 gives the deterministic estimate for the atom at zero.
 -/
 
-private def larger (z w : ℂ) : Prop := ‖w‖ ≤ ‖z‖
+def larger (z w : ℂ) : Prop := ‖w‖ ≤ ‖z‖
 
 def sortedRoots (A : Matrix (Fin n) (Fin n) ℂ) : List ℂ :=
   A.charpoly.roots.toList.mergeSort (fun z w => decide (larger z w))

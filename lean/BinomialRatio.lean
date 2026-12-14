@@ -1,8 +1,13 @@
-import Bernoulli
+module
+
+public import Bernoulli
 
 /-! A uniform atom estimate for a biased binomial. Starting from any k
 at or below the mean, compare with a short string of nearby probabilities
 on its right. Reflection handles k above the mean. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SmallBall
 open Finset

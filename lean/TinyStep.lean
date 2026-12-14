@@ -1,4 +1,8 @@
-import SmallSeed
+module
+
+public import SmallSeed
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

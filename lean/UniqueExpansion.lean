@@ -1,5 +1,7 @@
-import UniqueUnion
-import HeavyDraw
+module
+
+public import UniqueUnion
+public import HeavyDraw
 
 /-!
 # Uniform expansion for all exposures containing a large fixed core
@@ -9,6 +11,9 @@ are tested only on S, so any later square exposure containing C and S
 retains all of them. The anchored estimate removes the extra column's
 own row and applies even to singleton sets.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real Filter Topology
 noncomputable section

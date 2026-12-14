@@ -1,6 +1,10 @@
-import SpreadCount
-import SpreadGain
-import SpreadTail
+module
+
+public import SpreadCount
+public import SpreadGain
+public import SpreadTail
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

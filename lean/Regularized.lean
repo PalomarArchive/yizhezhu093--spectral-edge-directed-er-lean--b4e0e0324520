@@ -1,4 +1,6 @@
-import LogMatch
+module
+
+public import LogMatch
 
 /-!
 # Regularized potentials
@@ -7,6 +9,8 @@ At fixed η > 0 only weak convergence of the shifted singular laws and
 the proved second moment bound are needed. Small singular values matter
 when sending η down to zero. We distinguish these limits explicitly.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Regularized
 open MeasureTheory Filter Bernoulli ModelMoment LogLimit

@@ -1,6 +1,8 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Tactic
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Tactic
 
 /-!
 ## Recovering a differentiable profile from its slope and one anchor
@@ -9,6 +11,9 @@ Only the values at the origin need to converge separately. A common
 Lipschitz bound on the derivatives gives an integrable majorant on
 every compact interval and continuity of the pointwise limiting slope.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.ProfileLimit
 open MeasureTheory Filter Topology
 noncomputable section

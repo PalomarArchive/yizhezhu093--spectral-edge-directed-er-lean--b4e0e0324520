@@ -1,6 +1,11 @@
-import Bernoulli
+module
+
+public import Bernoulli
 
 /-! # Integrating out one Bernoulli coordinate -/
+
+@[expose] public section
+
 namespace SpectralEdge.BitAverage
 open Bernoulli Function MeasureTheory Finset
 noncomputable section

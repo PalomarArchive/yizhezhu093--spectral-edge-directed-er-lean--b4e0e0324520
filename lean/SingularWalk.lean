@@ -1,5 +1,7 @@
-import SVDestination
-import BottomScale
+module
+
+public import SVDestination
+public import BottomScale
 
 /-! ## Deterministic assembly of the two-epoch walk
 
@@ -8,6 +10,9 @@ at a time. X t is the number of omitted singular values below the
 window. For X t = 0 a successful transition exposes only the row in
 the product bound, keeping the window at the bottom.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset Filter Topology

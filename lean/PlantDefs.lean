@@ -1,6 +1,11 @@
-import HeavyLaw
+module
+
+public import HeavyLaw
 
 /-! # Independent arrays for the planted-vertex exposures -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Plant
 open Bernoulli MeasureTheory

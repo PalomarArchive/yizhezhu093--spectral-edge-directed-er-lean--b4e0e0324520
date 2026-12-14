@@ -1,5 +1,7 @@
-import Eigenlists
-import Bernoulli
+module
+
+public import Eigenlists
+public import Bernoulli
 
 /-!
 # Spectral statistics for the finite directed Erdős–Rényi model
@@ -8,6 +10,8 @@ At size `n`, all probabilities use the product law on the `n²` entries.
 There is no common probability space or coupling across sizes. The two
 asymptotic inputs are stated separately as `Weak` and `Upper`.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.ModelEdge
 open MeasureTheory Filter OrderStatistics Bernoulli

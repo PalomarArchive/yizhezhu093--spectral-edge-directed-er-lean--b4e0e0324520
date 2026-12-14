@@ -1,5 +1,7 @@
-import LogKernel
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+
+public import LogKernel
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
 /-! ## Avoiding every small Boolean matrix spectrum
 
@@ -8,6 +10,9 @@ each Boolean k-by-k matrix. The full union has area O(exp(−2s)).
 Applying Borel–Cantelli in s rather than k gives all sizes at once,
 without an extra finite-exception argument.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Separation
 open MeasureTheory Filter Topology Bernoulli Metric

@@ -1,5 +1,7 @@
-import CompactProduct
-import Cavity
+module
+
+public import CompactProduct
+public import Cavity
 
 /-!
 ## Endpoint events by a continuous mapping
@@ -9,6 +11,9 @@ Addition is continuous on this space; multiplication of two varying
 extended variables is never needed. In particular the two mixed
 configurations (0,∞) and (∞,0) have well-defined images.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Reciprocal
 open MeasureTheory ProbabilityTheory Filter Topology CompactProduct Cavity

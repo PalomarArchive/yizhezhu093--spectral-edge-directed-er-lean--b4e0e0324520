@@ -1,6 +1,11 @@
-import SVBudget
+module
+
+public import SVBudget
 
 /-! ## Paying for large row and column norms by telescoping energy -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset

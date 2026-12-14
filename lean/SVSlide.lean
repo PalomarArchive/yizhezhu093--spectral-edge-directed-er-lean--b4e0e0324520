@@ -1,4 +1,6 @@
-import SVExposure
+module
+
+public import SVExposure
 
 /-! ## Quantified successful steps
 
@@ -7,6 +9,9 @@ products may lose a factor exp(D). The column and row tests are
 separate; one can pass by the old singular value, the other by the
 projection bound. At offset zero only a row test is needed.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset

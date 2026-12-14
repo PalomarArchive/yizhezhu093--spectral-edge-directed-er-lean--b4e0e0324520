@@ -1,12 +1,17 @@
-import GreenTransfer
-import NeighborhoodMass
-import TreeGreen
+module
+
+public import GreenTransfer
+public import NeighborhoodMass
+public import TreeGreen
 
 /-! # The expected paired resolvent of the directed Bernoulli model
 
 There are no local convergence or coupling assumptions in this theorem.
 The neighborhood comparison is made for fixed positive regularization.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Neighborhood
 open MeanGreen
 

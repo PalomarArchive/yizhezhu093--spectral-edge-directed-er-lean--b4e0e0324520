@@ -1,4 +1,6 @@
-import SingularWalk
+module
+
+public import SingularWalk
 
 /-! ## Sufficient tests for the deterministic walk
 
@@ -7,6 +9,9 @@ projection is onto q = max(1,r−1) trailing directions, so q ≥ r/2.
 For r ≥ 2 a single large singular value suffices in place of both
 tests. At r = 1 the column test may be skipped in that case but the
 row test is still needed. At r = 0 only the row test is used. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix

@@ -1,4 +1,8 @@
-import EnvelopePoint
+module
+
+public import EnvelopePoint
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Envelope

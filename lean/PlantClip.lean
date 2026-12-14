@@ -1,5 +1,7 @@
-import PlantDefs
-import UniqueRows
+module
+
+public import PlantDefs
+public import UniqueRows
 
 /-!
 # Selection by a clipped change of measure
@@ -9,6 +11,9 @@ the mean under Q of dQ/dP by exp(D²). Clipping dQ/dP at twice that
 bound retains at least half the mass. Thus a fixed fraction of P can
 be represented by a probability measure dominated by twice Q.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open Bernoulli MeasureTheory Real Finset Heavy Unique
 noncomputable section

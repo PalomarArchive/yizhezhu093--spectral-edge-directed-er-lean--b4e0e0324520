@@ -1,4 +1,6 @@
-import GreenBounds
+module
+
+public import GreenBounds
 
 /-!
 # The finite mean potential and its derivative
@@ -7,6 +9,8 @@ The sample spaces are finite separately at each n. Differentiation
 therefore commutes with averaging by the finite sum rule. Averaging the
 paired-entry bound leaves its Lipschitz constant unchanged.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.MeanGreen
 open MeasureTheory

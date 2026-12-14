@@ -1,5 +1,9 @@
-import ProfileProb
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+module
+
+public import ProfileProb
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

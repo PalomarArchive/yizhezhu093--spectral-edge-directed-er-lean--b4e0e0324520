@@ -1,8 +1,13 @@
-import LocalError
-import FiniteObserve
-import Neighborhood
+module
+
+public import LocalError
+public import FiniteObserve
+public import Neighborhood
 
 /-! Pass from convergence on single rooted patterns to the mean trace. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.LocalTests
 open MeasureTheory Filter Topology CouplingLimit

@@ -1,7 +1,9 @@
-import MeanGreen
-import NoHole
-import ProfileLimit
-import PotentialMean
+module
+
+public import MeanGreen
+public import NoHole
+public import ProfileLimit
+public import PotentialMean
 
 /-! ## From the mean resolvent to the limiting log potential
 
@@ -10,6 +12,9 @@ zero on each ray. Integrating the uniformly Lipschitz derivatives then gives
 a common radial increment. One good shift fixes the additive constant;
 we never ask for convergence of the unregularized log potential at zero.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.MeanGreen
 open MeasureTheory Set Filter Topology Metric Regularized ProfileLimit

@@ -1,6 +1,11 @@
-import PlantDefs
+module
+
+public import PlantDefs
 
 /-! # Conditional estimates by refreshing one array -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open MeasureTheory Finset Function
 noncomputable section

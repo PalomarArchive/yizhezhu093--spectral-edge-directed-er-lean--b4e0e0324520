@@ -1,5 +1,9 @@
-import SpreadMatrix
-import SVFrobenius
+module
+
+public import SpreadMatrix
+public import SVFrobenius
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

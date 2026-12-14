@@ -1,15 +1,19 @@
-import WindowSetup
-import PlantEndpoint
-import SpreadPhases
-import SpreadStream
-import UniqueRegular
-import PlantTerminal
-import PlantSchedule
-import PlantDrift
-import PlantCount
-import PlantSelection
-import Separation
-import HeavyReturn
+module
+
+public import WindowSetup
+public import PlantEndpoint
+public import SpreadPhases
+public import SpreadStream
+public import UniqueRegular
+public import PlantTerminal
+public import PlantSchedule
+public import PlantDrift
+public import PlantCount
+public import PlantSelection
+public import Separation
+public import HeavyReturn
+
+@[expose] public section
 
 set_option maxHeartbeats 900000
 

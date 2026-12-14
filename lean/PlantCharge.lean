@@ -1,7 +1,12 @@
-import PlantProcess
-import SVCharge
+module
+
+public import PlantProcess
+public import SVCharge
 
 /-! # Deterministic cost of the planted walk -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant.Plan
 open MeasureTheory Finset Matrix SingularUpdate Bernoulli
 noncomputable section

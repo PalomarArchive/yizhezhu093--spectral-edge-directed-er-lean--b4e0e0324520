@@ -1,7 +1,12 @@
-import Star
-import Bridge
+module
+
+public import Star
+public import Bridge
 
 /-! ## Exchange of endpoints for the signed first variation -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Star
 open Real MeasureTheory ProbabilityTheory Transport

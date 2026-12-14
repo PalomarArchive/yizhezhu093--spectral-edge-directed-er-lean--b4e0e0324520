@@ -1,8 +1,13 @@
-import Hole
-import TreeRadial
-import Secant
+module
+
+public import Hole
+public import TreeRadial
+public import Secant
 
 /-! Radiality only on a hypothetical hole is sufficient. -/
+
+@[expose] public section
+
 namespace SpectralEdge.LocalRadial
 open MeasureTheory Metric Filter Topology Set TreeSpace
 

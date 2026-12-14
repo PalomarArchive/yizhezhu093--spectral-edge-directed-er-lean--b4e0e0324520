@@ -1,4 +1,6 @@
-import TreeDefs
+module
+
+public import TreeDefs
 
 /-!
 ## Two radii on the same Poisson tree
@@ -9,40 +11,42 @@ almost surely. Independence of different marks and the equality in law
 of incoming and outgoing sums follow from the coordinate construction.
 -/
 
+@[expose] public section
+
 namespace SpectralEdge.TreeSpace
 open MeasureTheory ProbabilityTheory JointCampbell Joint
 noncomputable section
 
 variable {d η r u : ℝ}
 
-private def marks (f g : Ω → ℝ) (b : Bool) (k : ℕ) (ω : Ω) : Vec :=
+def marks (f g : Ω → ℝ) (b : Bool) (k : ℕ) (ω : Ω) : Vec :=
   (f (branch (b,k) ω), g (branch (b,k) ω))
 
-private def sums (η : ℝ) (f g : Ω → ℝ) (b : Bool) : Ω → Vec :=
+def sums (η : ℝ) (f g : Ω → ℝ) (b : Bool) : Ω → Vec :=
   total (η,η) (count b) (marks f g b)
 
-private theorem sums_eq (η : ℝ) (f g : Ω → ℝ) (b : Bool) (ω : Ω) :
+theorem sums_eq (η : ℝ) (f g : Ω → ℝ) (b : Bool) (ω : Ω) :
     sums η f g b ω = (branchSum η f b ω, branchSum η g b ω) := by
   ext <;> simp only [sums, total, branchSum, marks, Prod.fst_add, Prod.snd_add,
     Prod.fst_sum, Prod.snd_sum]
 
-private def readMarks (f g : Ω → ℝ) (z : ℕ × (ℕ → Ω)) (k : ℕ) : Vec :=
+def readMarks (f g : Ω → ℝ) (z : ℕ × (ℕ → Ω)) (k : ℕ) : Vec :=
   (f (z.2 k), g (z.2 k))
 
-private theorem readMarks_meas {f g : Ω → ℝ} (hf : Measurable f) (hg : Measurable g) :
+theorem readMarks_meas {f g : Ω → ℝ} (hf : Measurable f) (hg : Measurable g) :
     Measurable (readMarks f g) :=
   measurable_pi_iff.mpr fun k =>
     (hf.prodMk hg).comp ((measurable_pi_apply k).comp measurable_snd)
 
-private def readSums (η : ℝ) (f g : Ω → ℝ) : (ℕ × (ℕ → Ω)) → Vec :=
+def readSums (η : ℝ) (f g : Ω → ℝ) : (ℕ × (ℕ → Ω)) → Vec :=
   total (η,η) Prod.fst (fun k z => readMarks f g z k)
 
-private theorem readSums_meas (η : ℝ) {f g : Ω → ℝ} (hf : Measurable f) (hg : Measurable g) :
+theorem readSums_meas (η : ℝ) {f g : Ω → ℝ} (hf : Measurable f) (hg : Measurable g) :
     Measurable (readSums η f g) :=
   total_measurable _ measurable_fst fun k =>
     (measurable_pi_apply k).comp (readMarks_meas hf hg)
 
-private theorem marked (hd : 0 ≤ d) (η : ℝ) {f g : Ω → ℝ}
+theorem marked (hd : 0 ≤ d) (η : ℝ) {f g : Ω → ℝ}
     (hf : Measurable f) (hg : Measurable g) :
     Marked (law d) d (count false) (marks f g false) (sums η f g true) where
   hd := hd

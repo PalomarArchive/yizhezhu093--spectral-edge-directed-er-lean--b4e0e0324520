@@ -1,5 +1,7 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 ## Logarithmic secants
@@ -9,6 +11,8 @@ If the potentials converge to C + k log x on a dense set, then the scaled
 derivatives converge to k everywhere in the interval. No differentiability
 of the limiting potential or uniform convergence is assumed.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Secant
 open Filter Topology Set

@@ -1,10 +1,15 @@
-import SVMinmax
+module
+
+public import SVMinmax
 
 /-! ## Projecting a row onto the trailing singular space
 
 In the ordered right singular basis the projection just masks out the
 first ℓ coordinates. We compress all remaining coordinates into one
 direction, the normalized projection of the new row. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix

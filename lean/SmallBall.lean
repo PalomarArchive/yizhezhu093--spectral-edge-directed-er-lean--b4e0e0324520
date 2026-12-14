@@ -1,7 +1,12 @@
-import ScalarSmall
-import SignProjection
+module
+
+public import ScalarSmall
+public import SignProjection
 
 /-! # Dimension-free anti-concentration for a vector Bernoulli sum -/
+
+@[expose] public section
+
 namespace SpectralEdge.SmallBall
 open MeasureTheory Finset Bernoulli
 noncomputable section

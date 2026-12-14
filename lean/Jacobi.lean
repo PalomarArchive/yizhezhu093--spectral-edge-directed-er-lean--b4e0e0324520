@@ -1,5 +1,7 @@
-import MatrixPotential
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import MatrixPotential
+public import Mathlib.Analysis.Complex.RealDeriv
 
 /-!
 # Finite matrix logarithmic differentiation
@@ -8,6 +10,8 @@ Prove Jacobi's formula by differentiating the finite Leibniz expansion,
 regrouping by the entry's column and using the adjugate expression for
 Cramer's rule. This avoids imposing any simple-spectrum condition.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Jacobi
 open Matrix Hermitization

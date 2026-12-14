@@ -1,6 +1,11 @@
-import PlantClip
+module
+
+public import PlantClip
 
 /-! # Independent tags and row laws conditional on all tags -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open Bernoulli MeasureTheory Finset Heavy Unique
 noncomputable section

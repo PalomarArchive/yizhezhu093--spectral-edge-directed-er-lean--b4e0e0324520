@@ -1,4 +1,6 @@
-import SingularUpdate
+module
+
+public import SingularUpdate
 
 /-! ## Frobenius bounds for the small singular subspace
 
@@ -6,6 +8,9 @@ The projection rows have squared norms at most one; their total energy
 is the dimension of the subspace. The image matrix has small Frobenius
 norm if the singular values in the subspace are small.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset

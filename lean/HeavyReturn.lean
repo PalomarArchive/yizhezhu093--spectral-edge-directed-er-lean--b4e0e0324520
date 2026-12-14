@@ -1,5 +1,9 @@
-import WindowTransfer
-import HeavyTV
+module
+
+public import WindowTransfer
+public import HeavyTV
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

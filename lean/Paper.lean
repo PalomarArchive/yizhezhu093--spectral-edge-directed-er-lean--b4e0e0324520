@@ -1,6 +1,10 @@
-import Uniform
-import CampbellPair
-import ModelEdge
+module
+
+public import Uniform
+public import CampbellPair
+public import ModelEdge
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Paper

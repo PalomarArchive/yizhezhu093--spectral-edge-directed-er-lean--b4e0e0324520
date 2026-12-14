@@ -1,4 +1,6 @@
-import FiniteObserve
+module
+
+public import FiniteObserve
 
 /-! ## A dual estimate for one list of children
 
@@ -8,6 +10,9 @@ the error t times the parent entry minus t times the child sum. The
 inductive estimate below charges each column entry only at adjacent
 levels, independently of the height of the tree.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.TreeGreen
 open Finset

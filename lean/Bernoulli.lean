@@ -1,8 +1,12 @@
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Tactic
+module
+
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace SpectralEdge.Bernoulli
 open MeasureTheory ProbabilityTheory Filter Topology

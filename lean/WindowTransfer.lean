@@ -1,4 +1,8 @@
-import MainResults
+module
+
+public import MainResults
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

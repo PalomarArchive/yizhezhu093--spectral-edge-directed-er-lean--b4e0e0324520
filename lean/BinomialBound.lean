@@ -1,4 +1,8 @@
-import BinomialRatio
+module
+
+public import BinomialRatio
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.SmallBall

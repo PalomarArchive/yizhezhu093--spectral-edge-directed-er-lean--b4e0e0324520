@@ -1,5 +1,9 @@
-import SpreadPhases
-import HeavyWindow
+module
+
+public import SpreadPhases
+public import HeavyWindow
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Plant

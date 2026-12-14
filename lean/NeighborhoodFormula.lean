@@ -1,6 +1,11 @@
-import NeighborhoodUnique
+module
+
+public import NeighborhoodUnique
 
 /-! # Matching the directed Poisson cylinder mass -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Neighborhood
 open TreeSpace MeasureTheory Filter Topology

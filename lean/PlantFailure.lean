@@ -1,8 +1,13 @@
-import PlantArray
-import PlantTrial
-import PlantRefresh
+module
+
+public import PlantArray
+public import PlantTrial
+public import PlantRefresh
 
 /-! # The probability of failure after conditioning on a history -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open MeasureTheory Finset Function Matrix SingularUpdate Bernoulli
 noncomputable section

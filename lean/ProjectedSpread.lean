@@ -1,7 +1,11 @@
-import ProjectAction
-import ProjectSet
-import PlantStream
-import UniqueDegree
+module
+
+public import ProjectAction
+public import ProjectSet
+public import PlantStream
+public import UniqueDegree
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

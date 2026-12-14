@@ -1,7 +1,12 @@
-import TestTransfer
-import NeighborhoodUnique
+module
+
+public import TestTransfer
+public import NeighborhoodUnique
 
 /-! # The resolvent observable under fixed-depth local convergence -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Neighborhood
 open MeasureTheory Filter Topology TreeSpace MeanGreen CouplingLimit LocalTests

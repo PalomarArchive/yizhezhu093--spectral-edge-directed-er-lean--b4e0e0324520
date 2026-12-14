@@ -1,4 +1,6 @@
-import UniqueRows
+module
+
+public import UniqueRows
 
 /-!
 # Exponential moments of row and column degrees
@@ -6,6 +8,9 @@ import UniqueRows
 The argument does not require identically distributed entries. A
 simultaneous transposition preserves the set of planted indices.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real
 noncomputable section

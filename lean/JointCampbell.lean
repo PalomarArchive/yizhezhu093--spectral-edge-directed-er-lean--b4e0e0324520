@@ -1,4 +1,6 @@
-import Campbell
+module
+
+public import Campbell
 
 /-!
 ## The two-radius marked Poisson identity
@@ -8,6 +10,8 @@ across marks, independence from the count, and independence of the auxiliary
 vector V from the entire marked process. No assumption on the law of V is
 needed in this identity.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.JointCampbell
 open MeasureTheory ProbabilityTheory Filter

@@ -1,6 +1,11 @@
-import TGSide
+module
+
+public import TGSide
 
 /-! ## Elimination at a pair of coordinates -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.TreeGreen
 open Finset Complex

@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Analysis.MeanInequalitiesPow
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Probability.IdentDistrib
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Probability.IdentDistrib
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Filter Topology Real
 

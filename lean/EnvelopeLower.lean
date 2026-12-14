@@ -1,5 +1,9 @@
-import EnvelopeClip
-import EnvelopeBounds
+module
+
+public import EnvelopeClip
+public import EnvelopeBounds
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Envelope

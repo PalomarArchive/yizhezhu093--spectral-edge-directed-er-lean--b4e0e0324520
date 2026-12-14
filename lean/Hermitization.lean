@@ -1,6 +1,8 @@
-import Eigenlists
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Eigenlists
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # The finite-matrix determinant identity in Hermitization
@@ -10,6 +12,8 @@ singular values. Positivity of these roots is verified from a kernel
 vector; in particular the proof does not presume diagonalizability
 of the original matrix. The extended logarithm is minus infinity at 0.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Hermitization
 open Matrix Polynomial

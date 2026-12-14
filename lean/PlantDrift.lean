@@ -1,6 +1,11 @@
-import PlantProcess
+module
+
+public import PlantProcess
 
 /-! # Numerical choices for the drift estimates -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant.Plan
 open Filter Topology
 noncomputable section

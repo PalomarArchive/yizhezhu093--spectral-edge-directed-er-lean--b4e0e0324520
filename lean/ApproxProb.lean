@@ -1,4 +1,8 @@
-import EnvelopeLimit
+module
+
+public import EnvelopeLimit
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

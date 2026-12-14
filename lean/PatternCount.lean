@@ -1,6 +1,11 @@
-import Pattern
+module
+
+public import Pattern
 
 /-! ## Rooted Bernoulli pattern counts with the symmetry correction -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Pattern
 open MeasureTheory Filter Topology Bernoulli

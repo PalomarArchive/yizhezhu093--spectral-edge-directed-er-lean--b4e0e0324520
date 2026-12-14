@@ -1,4 +1,6 @@
-import EnvelopePoint
+module
+
+public import EnvelopePoint
 
 /-!
 ## From a bottom window to the lower logarithmic tail
@@ -9,6 +11,8 @@ the sum of minus logarithms is maximized by the smallest singular
 values. The one excluded case, a zero singular value, is handled by
 removing the countable set of shifts at which a finite matrix is singular.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Bottom
 open MeasureTheory Filter Topology Finset Bernoulli ModelMoment Hermitization Truncation

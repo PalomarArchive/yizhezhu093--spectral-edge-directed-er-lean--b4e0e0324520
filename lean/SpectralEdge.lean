@@ -1,6 +1,8 @@
-import FiniteObserve
-import LocalGreen
-import Resolvent
+module
+
+public import FiniteObserve
+public import LocalGreen
+public import Resolvent
 
 /-!
 # The spectral edge of sparse directed Erdős–Rényi graphs
@@ -13,6 +15,9 @@ LocalRadial.matrix_conclusions connects it to the actual Bernoulli model,
 conditional on the explicitly displayed matrix inputs. This is not a claim
 that every step of the manuscript is already verified.
 -/
+
+@[expose] public section
+
 open SpectralEdge
 
 #check TreeSpace.moments

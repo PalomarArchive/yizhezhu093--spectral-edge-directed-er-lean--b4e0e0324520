@@ -1,4 +1,6 @@
-import Regularized
+module
+
+public import Regularized
 
 /-!
 ## Expectations of the matrix potentials
@@ -8,6 +10,8 @@ to convergence in mean. Outside the high-probability event the loss is
 at most a constant depending on T plus the empirical second moment
 divided by T. First send n to infinity, then take T large.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.PotentialMean
 open MeasureTheory Filter Bernoulli ModelMoment LogLimit

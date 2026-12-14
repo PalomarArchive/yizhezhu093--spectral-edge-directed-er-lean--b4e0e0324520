@@ -1,4 +1,6 @@
-import HeavyLaw
+module
+
+public import HeavyLaw
 
 /-!
 # Sampling the heavy vertices without replacement
@@ -6,6 +8,9 @@ import HeavyLaw
 At each step choose uniformly from the vertices not yet drawn. When no
 vertices remain, all subsequent draws leave the planted set unchanged.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Heavy
 open Bernoulli MeasureTheory Finset Real

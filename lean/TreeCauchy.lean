@@ -1,4 +1,6 @@
-import TreeDefs
+module
+
+public import TreeDefs
 
 /-!
 ## Deterministic convergence of the finite-depth messages
@@ -7,6 +9,9 @@ The discrepancies are measured after taking logarithms. At a fixed
 truncation depth n their maximum is O(1 + log(n+1)); multiplication
 by the contraction factors from all preceding levels makes this vanish.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.TreeSpace
 open Real Finset Star Filter Topology
 noncomputable section

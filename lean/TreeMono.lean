@@ -1,4 +1,6 @@
-import TreeRadial
+module
+
+public import TreeRadial
 
 /-!
 ## Strict radial monotonicity at fixed regularization
@@ -7,6 +9,8 @@ Both branch sums are at least η, so the mean pair weight is strictly
 less than one. At a fixed regularization there is no need for a uniform
 moment estimate: the gain inequality can use the actual half-moment.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.TreeSpace
 open MeasureTheory Filter Topology

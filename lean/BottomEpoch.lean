@@ -1,4 +1,6 @@
-import BottomWalk
+module
+
+public import BottomWalk
 
 /-!
 ## Two epochs of the singular-value walk
@@ -9,6 +11,8 @@ The second drift bound is imposed only after a good start, an event
 already measurable when the second epoch begins. No independence of
 the two epochs is used.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Bottom
 open MeasureTheory Filter Topology

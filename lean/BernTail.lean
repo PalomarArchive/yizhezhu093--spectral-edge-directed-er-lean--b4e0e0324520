@@ -1,5 +1,7 @@
-import BernPoly
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import BernPoly
+public import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 ## Uniform approximation by finitely many coefficients
@@ -7,6 +9,8 @@ import Mathlib.Analysis.SpecificLimits.Normed
 The approximation holds *simultaneously* on a closed disk strictly
 inside the reciprocal spectral circle, uniformly over the matrix size.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.RandomCharpoly
 open MeasureTheory Bernoulli Finset Polynomial Filter Topology

@@ -1,4 +1,6 @@
-import UniqueScalar
+module
+
+public import UniqueScalar
 
 /-!
 # Cost of a prescribed set of columns
@@ -6,6 +8,9 @@ import UniqueScalar
 A denotes the tested rows inside S. Taking A=S handles the square
 matrix. Taking A=S.erase h does not use the row of the extra column h.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real
 noncomputable section

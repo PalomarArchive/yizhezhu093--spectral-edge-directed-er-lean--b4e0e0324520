@@ -1,5 +1,9 @@
-import SpreadForce
-import UniquePlus
+module
+
+public import SpreadForce
+public import UniquePlus
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

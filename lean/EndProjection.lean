@@ -1,6 +1,10 @@
-import ProjectEntry
-import SeedPrice
-import SeedGrow
+module
+
+public import ProjectEntry
+public import SeedPrice
+public import SeedGrow
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

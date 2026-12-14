@@ -1,5 +1,7 @@
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Tactic
 
 /-!
 ## Stability of a simple zero from a high-order differential identity
@@ -8,6 +10,8 @@ If (1-dz)F' + dF vanishes to high order at zero, then F'' is
 uniformly small on a smaller disk surrounding 1/d.  This gives
 injectivity and simplicity without a zero-counting theorem.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.EdgeDisk
 open Filter Topology Metric

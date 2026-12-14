@@ -1,4 +1,6 @@
-import NeighborhoodTests
+module
+
+public import NeighborhoodTests
 
 /-!
 # Exact and limiting probabilities of fixed-radius neighborhoods
@@ -7,6 +9,9 @@ The ordered labels index disjoint events. Consequently the calculation
 works without choosing a representative of any rooted tree isomorphism
 class and without assuming a symmetry correction.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Neighborhood
 open TreeSpace MeasureTheory Filter Topology

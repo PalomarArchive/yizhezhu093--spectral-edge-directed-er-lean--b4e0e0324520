@@ -1,6 +1,11 @@
-import PruneWords
+module
+
+public import PruneWords
 
 /-! ## A matched neighborhood restricts to any induced subgraph -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Prune
 open TreeSpace Neighborhood Finset TreeGreen

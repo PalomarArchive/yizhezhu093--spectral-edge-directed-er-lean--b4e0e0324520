@@ -1,5 +1,7 @@
-import SeparationDisks
-import SVFrobenius
+module
+
+public import SeparationDisks
+public import SVFrobenius
 
 /-! ## Uniform separation for every Boolean square submatrix
 
@@ -8,6 +10,9 @@ the distance to the spectrum. All but one of its singular-value
 factors are bounded by the Frobenius norm. This yields an estimate
 with exponent cubic in the order, simultaneously at all sizes.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Separation
 open Matrix Finset MeasureTheory Bernoulli ModelMoment SingularUpdate

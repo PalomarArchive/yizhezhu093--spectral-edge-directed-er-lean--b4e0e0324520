@@ -1,4 +1,6 @@
-import Regularized
+module
+
+public import Regularized
 
 /-!
 # Identification of a deterministic radial profile
@@ -9,6 +11,8 @@ does not require a coupling across matrix sizes. The a.e. quantifier over
 shifts precedes the quantifier over regularizations, so the same shift
 can subsequently be used to pass to the limit η ↓ 0.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Regularized
 open MeasureTheory Filter Bernoulli ModelMoment LogLimit

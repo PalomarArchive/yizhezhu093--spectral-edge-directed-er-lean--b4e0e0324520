@@ -1,8 +1,12 @@
-import Mathlib.Tactic
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Probability.IdentDistrib
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Probability.IdentDistrib
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 namespace SpectralEdge.Cavity
 

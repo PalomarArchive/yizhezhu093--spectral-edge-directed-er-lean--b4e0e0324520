@@ -1,5 +1,7 @@
-import EdgeDisk
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import EdgeDisk
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 ## The finite trace correction
@@ -8,6 +10,8 @@ Multiply q(z)=∏ᵢ(1-λᵢz) by the exponential of the first m centered
 power sums, weighted by z^k/k.  The differential identity below follows
 from a finite geometric sum; it never divides by q, even at an eigenvalue.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.EdgeSeries
 open Finset EdgeDisk Filter Metric

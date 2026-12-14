@@ -1,6 +1,8 @@
-import Bernoulli
-import Hermitization
-import Truncation
+module
+
+public import Bernoulli
+public import Hermitization
+public import Truncation
 
 /-!
 # Second moment of the empirical singular law for the shifted matrix
@@ -10,6 +12,8 @@ In the Bernoulli model we compute the expectation entry by entry,
 including the diagonal entries. The bound is valid for all dimensions,
 also when the Bernoulli parameter is clipped at 1.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.ModelMoment
 open Matrix Polynomial MeasureTheory Filter Hermitization Bernoulli

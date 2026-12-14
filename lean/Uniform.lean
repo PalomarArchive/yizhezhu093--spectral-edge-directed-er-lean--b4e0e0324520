@@ -1,4 +1,6 @@
-import NoEscape
+module
+
+public import NoEscape
 
 /-!
 ## Uniform positive moments from the Poisson recursion
@@ -8,6 +10,8 @@ vanishing regularization and thresholds increasing to 1/d. The profile
 argument rules out this sequence. We then absorb the term containing the
 message moment and use independence at the root to control the pair weight.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Profile

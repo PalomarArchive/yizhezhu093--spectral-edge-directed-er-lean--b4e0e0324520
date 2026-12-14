@@ -1,6 +1,8 @@
-import TGEliminate
-import TGRows
-import TGDegree
+module
+
+public import TGEliminate
+public import TGRows
+public import TGDegree
 
 /-! ## Inductive transfer up the matched ball
 
@@ -8,6 +10,9 @@ Depth m+1 has cutoff zero, so there is no equation to check there.
 At an internal vertex, `fund` first assembles its two child lists.
 `transfer` then uses Schur elimination to propagate the dual estimate.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.TreeGreen
 open Neighborhood TreeSpace Finset

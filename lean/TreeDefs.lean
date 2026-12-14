@@ -1,7 +1,12 @@
-import TreeSpace
-import StarContraction
+module
+
+public import TreeSpace
+public import StarContraction
 
 /-! ## Finite-depth iterations on a directed tree -/
+
+@[expose] public section
+
 namespace SpectralEdge.TreeSpace
 open Finset Star
 noncomputable section

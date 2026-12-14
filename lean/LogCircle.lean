@@ -1,7 +1,9 @@
-import Hole
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+module
+
+public import Hole
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 /-!
 ## Circular means of the logarithmic kernel
@@ -10,6 +12,8 @@ Use the Cauchy integral formula for log(1 + az) with |a| < 1.
 The two cases of the result correspond to a point inside or outside
 the circle; no regularity is assumed for the source measure.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.LogKernel
 open MeasureTheory Filter Metric

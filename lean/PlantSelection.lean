@@ -1,8 +1,13 @@
-import PlantCount
-import UniqueDegree
-import BottomScale
+module
+
+public import PlantCount
+public import UniqueDegree
+public import BottomScale
 
 /-! # The core, the candidate set, and a deterministic exposure length -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open Bernoulli MeasureTheory Filter Topology Real Finset Bottom
 noncomputable section

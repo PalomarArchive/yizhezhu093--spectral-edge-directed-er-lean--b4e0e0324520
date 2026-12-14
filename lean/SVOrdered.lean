@@ -1,11 +1,16 @@
-import SVBasic
-import Mathlib.Analysis.Matrix.Spectrum
+module
+
+public import SVBasic
+public import Mathlib.Analysis.Matrix.Spectrum
 
 /-! ## Right singular coordinates
 
 Diagonalize the Gram matrix and permute the resulting columns using
 the fibers of the eigenvalue map. This orders repeated eigenvalues
 without any simplicity hypothesis. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Polynomial
@@ -44,7 +49,7 @@ private theorem sort_equiv (A : Mat m m) (u : Vec m)
   exact ⟨Equiv.ofFiberEquiv e, Equiv.ofFiberEquiv_map e⟩
 
 set_option maxHeartbeats 1200000 in
-private theorem diagonalization (M : Mat n m) :
+theorem diagonalization (M : Mat n m) :
     ∃ U : Mat m m, Uᴴ * U = 1 ∧ U * Uᴴ = 1 ∧
       Uᴴ * (Mᴴ * M) * U = diagonal (fun i => (value M i : ℂ)) := by
   let h := Matrix.isHermitian_conjTranspose_mul_self M

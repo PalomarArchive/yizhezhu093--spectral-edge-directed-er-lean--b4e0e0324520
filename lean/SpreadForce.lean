@@ -1,4 +1,8 @@
-import SpreadRows
+module
+
+public import SpreadRows
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

@@ -1,5 +1,9 @@
-import SeedRate
-import BottomCost
+module
+
+public import SeedRate
+public import BottomCost
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

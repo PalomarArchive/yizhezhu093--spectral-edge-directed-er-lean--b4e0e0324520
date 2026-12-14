@@ -1,6 +1,8 @@
-import BernTail
-import EdgeSeries
-import EigenChar
+module
+
+public import BernTail
+public import EdgeSeries
+public import EigenChar
 
 /-!
 ## Exterior exclusion from fixed-length trace estimates
@@ -10,6 +12,8 @@ determinant and its finite trace correction on a slightly larger disk.
 First choose a probability tolerance. This fixes a common norm bound B
 and hence a *fixed* number m of traces. Only then take n to infinity.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.EdgeUpper
 open MeasureTheory Finset Filter Topology Bernoulli ModelEdge RandomCharpoly EdgeSeries

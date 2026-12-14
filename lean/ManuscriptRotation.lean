@@ -1,8 +1,13 @@
-import EnvelopeLimit
-import LogUnique
-import ActualUpper
+module
+
+public import EnvelopeLimit
+public import LogUnique
+public import ActualUpper
 
 /-! # Rotation invariance of the limiting eigenvalue law -/
+
+@[expose] public section
+
 namespace SpectralEdge.Manuscript
 open MeasureTheory Filter Topology
 noncomputable section

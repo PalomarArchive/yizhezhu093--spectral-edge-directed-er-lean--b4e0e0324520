@@ -1,7 +1,12 @@
-import SmallBall
-import SVExposure
+module
+
+public import SmallBall
+public import SVExposure
 
 /-! # Anti-concentration for new rows and columns -/
+
+@[expose] public section
+
 namespace SpectralEdge.SmallBall
 open MeasureTheory Finset Matrix SingularUpdate Bernoulli
 noncomputable section

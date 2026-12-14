@@ -1,4 +1,6 @@
-import LogCircle
+module
+
+public import LogCircle
 
 /-!
 ## Averaging the potential of a compactly supported measure
@@ -7,6 +9,8 @@ Almost every center has a boundary circle of measure zero. The
 positive part of the logarithm is bounded; the circular mean then
 bounds the integral of its negative part, justifying Fubini.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.LogKernel
 open MeasureTheory Filter Metric

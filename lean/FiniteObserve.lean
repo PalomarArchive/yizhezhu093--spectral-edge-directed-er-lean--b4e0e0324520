@@ -1,4 +1,6 @@
-import PositiveTrace
+module
+
+public import PositiveTrace
 
 /-! ## The finite-depth observable
 
@@ -6,6 +8,9 @@ The only tree quantities on the finite side of the matching test are
 ordinary finite sums of positive real numbers. Their limit, including
 the mean and the passage from positive to all rays, is a theorem.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.CouplingLimit
 open MeasureTheory Filter Topology TreeSpace MeanGreen

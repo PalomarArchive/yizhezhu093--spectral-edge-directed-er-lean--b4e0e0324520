@@ -1,4 +1,6 @@
-import PositiveTrace
+module
+
+public import PositiveTrace
 
 /-! # Regularized mean potentials without convergence of shifted laws
 
@@ -7,6 +9,9 @@ limit in n has the same radial derivative as any cluster point, since
 the *increments* converge. Taking an upper limit will allow a one-sided
 Fatou argument for logarithmic losses.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Envelope
 open MeasureTheory Filter Topology Set Bernoulli ModelMoment MeanGreen

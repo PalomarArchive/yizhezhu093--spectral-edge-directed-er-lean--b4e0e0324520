@@ -1,4 +1,6 @@
-import BitAverage
+module
+
+public import BitAverage
 
 /-!
 # A Bernoulli bounded differences estimate
@@ -7,6 +9,9 @@ For a function whose change on flipping one bit is at most c, averaging
 over that bit drops the second moment by at most p(1-p)c². The averaging
 does not increase the flip bound on the remaining coordinates.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.BitAverage
 open Bernoulli Function MeasureTheory Finset
 noncomputable section

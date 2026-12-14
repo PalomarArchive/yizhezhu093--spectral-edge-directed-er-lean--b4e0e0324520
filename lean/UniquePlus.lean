@@ -1,4 +1,6 @@
-import UniqueExpansion
+module
+
+public import UniqueExpansion
 
 /-!
 # One extra row of slack for rectangular exposures
@@ -6,6 +8,9 @@ import UniqueExpansion
 Asking for one further witness costs one inverse tilt, at most n².
 The resulting estimate is useful for r growing faster than log n.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real Filter Topology
 noncomputable section

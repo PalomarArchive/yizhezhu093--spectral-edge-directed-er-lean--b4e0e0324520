@@ -1,9 +1,10 @@
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Data.List.Sort
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+module
+
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Data.List.Sort
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
 /-!
 # Challenge: The spectral edge of sparse directed Erdős–Rényi graphs
@@ -19,6 +20,8 @@ For each `n : ℕ`, `A_n` is an `n × n` matrix with independent `Ber(d/n)` entr
 Its eigenvalues `eig ω : Fin n → ℂ` are all `n` roots of `A_n.charpoly`,
 counted with algebraic multiplicity and ordered by decreasing modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Challenge

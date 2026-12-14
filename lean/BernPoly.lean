@@ -1,5 +1,7 @@
-import BernDegree
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+module
+
+public import BernDegree
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-!
 ## The reciprocal characteristic polynomial
@@ -7,6 +9,8 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 Expand each column of I − z A into one centered column, a constant
 column and a basis vector. Two constant columns give zero determinant.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.RandomCharpoly
 open MeasureTheory Bernoulli Equiv Finset Polynomial

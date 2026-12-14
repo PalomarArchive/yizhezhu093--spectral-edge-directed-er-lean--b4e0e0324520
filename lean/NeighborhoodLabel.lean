@@ -1,6 +1,11 @@
-import NeighborhoodFormula
+module
+
+public import NeighborhoodFormula
 
 /-! # Counting injective labelings modulo the order of siblings -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Neighborhood
 open TreeSpace

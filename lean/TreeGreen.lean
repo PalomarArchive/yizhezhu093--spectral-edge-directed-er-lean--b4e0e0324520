@@ -1,4 +1,6 @@
-import TGRec
+module
+
+public import TGRec
 
 /-!
 # The matched-neighborhood estimate
@@ -10,6 +12,9 @@ The discrepancy is at most 2 √B / (η² (m+1)), where B is the largest
 of the two child counts in the internal ball. Thus even a linear
 degree bound suffices. See `err_limit` for the almost-sure limit.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.TreeGreen
 open Neighborhood TreeSpace Finset BlockGreen CouplingLimit

@@ -1,6 +1,11 @@
-import PlantCharge
+module
+
+public import PlantCharge
 
 /-! # Endpoint product bounds and the cost of one short epoch -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant.Plan
 open MeasureTheory Finset Filter Topology Matrix SingularUpdate Bernoulli
 noncomputable section

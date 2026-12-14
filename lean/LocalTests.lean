@@ -1,4 +1,6 @@
-import CouplingLimit
+module
+
+public import CouplingLimit
 
 /-!
 # Comparing a finite probability space with a tree by local tests
@@ -9,6 +11,9 @@ one matching cylinder. The kernel below transports at most one unit of
 mass at either end. This is enough even when some pattern probabilities
 at finite size are larger than their limiting probabilities.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.LocalTests
 open MeasureTheory Filter Topology Set

@@ -1,5 +1,9 @@
-import Spread
-import BottomCost
+module
+
+public import Spread
+public import BottomCost
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

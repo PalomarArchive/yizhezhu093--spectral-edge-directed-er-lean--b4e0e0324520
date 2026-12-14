@@ -1,9 +1,13 @@
-import EdgeUpper
-import TraceLimit
+module
+
+public import EdgeUpper
+public import TraceLimit
 
 /-!
 ## Unconditional upper edge on the finite Bernoulli probability spaces
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.ModelEdge
 

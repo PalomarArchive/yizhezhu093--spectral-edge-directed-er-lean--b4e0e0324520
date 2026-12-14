@@ -1,4 +1,6 @@
-import UniqueCost
+module
+
+public import UniqueCost
 
 /-!
 # Summing over the possible column sets
@@ -7,6 +9,9 @@ We sum the products of vertex weights by expanding a single generating
 polynomial. This avoids a separate union bound for each possible count
 of planted vertices inside S.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real
 noncomputable section

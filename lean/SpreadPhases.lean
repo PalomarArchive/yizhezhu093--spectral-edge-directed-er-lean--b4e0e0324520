@@ -1,5 +1,9 @@
-import EndProjection
-import PlantProcess
+module
+
+public import EndProjection
+public import PlantProcess
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

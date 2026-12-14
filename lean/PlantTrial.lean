@@ -1,6 +1,11 @@
-import PlantStream
+module
+
+public import PlantStream
 
 /-! # Conditional tests at one extension -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open MeasureTheory Finset Matrix SingularUpdate Bernoulli
 noncomputable section

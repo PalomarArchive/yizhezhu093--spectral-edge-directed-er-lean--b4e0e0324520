@@ -1,4 +1,6 @@
-import SVProjection
+module
+
+public import SVProjection
 
 /-! ## Triangular compression for one added row
 
@@ -7,6 +9,9 @@ and the normalized projection of Xᴴ onto the remaining space. Shrinking
 the first ℓ diagonal entries can only decrease the squared norm. This
 yields a triangular matrix, whose determinant gives the desired product.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix

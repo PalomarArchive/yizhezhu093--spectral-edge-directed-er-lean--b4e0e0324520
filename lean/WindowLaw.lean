@@ -1,8 +1,12 @@
-import WindowBridge
-import PlantSelection
-import Initialization
-import Separation
-import HeavyReturn
+module
+
+public import WindowBridge
+public import PlantSelection
+public import Initialization
+public import Separation
+public import HeavyReturn
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Plant

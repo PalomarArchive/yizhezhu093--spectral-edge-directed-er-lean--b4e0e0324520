@@ -1,4 +1,6 @@
-import BlockGreen
+module
+
+public import BlockGreen
 
 /-!
 # Uniform resolvent and derivative bounds
@@ -8,6 +10,8 @@ resolvent identity thus bounds the change of each paired entry by
 the shift increment divided by η². No factor depending on n is lost
 when these entries are averaged.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.BlockGreen
 open Matrix Jacobi

@@ -1,4 +1,8 @@
-import SampleFubini
+module
+
+public import SampleFubini
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

@@ -1,7 +1,11 @@
-import SelectSamples
-import ActualUpper
-import Concentration
-import LogUnique
+module
+
+public import SelectSamples
+public import ActualUpper
+public import Concentration
+public import LogUnique
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.ESD

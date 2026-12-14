@@ -1,6 +1,8 @@
-import TraceExcess
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.Data.ZMod.Defs
+module
+
+public import TraceExcess
+public import Mathlib.Dynamics.PeriodicPts.Defs
+public import Mathlib.Data.ZMod.Defs
 
 /-!
 # Functional words are repetitions of a cycle
@@ -10,6 +12,9 @@ minimal period is its number of vertices and divides the length. For
 each fixed period m there are at most n^m such words: their first m
 letters determine the full word.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.TraceLimit
 open Function Bernoulli MeasureTheory Finset Filter Topology
 open scoped Classical

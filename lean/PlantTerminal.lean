@@ -1,7 +1,12 @@
-import PlantProcess
-import PlantTags
+module
+
+public import PlantProcess
+public import PlantTags
 
 /-! # Probability of failure to reach the bottom of the spectrum -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant.Plan
 open MeasureTheory Finset Bernoulli
 noncomputable section

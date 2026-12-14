@@ -1,6 +1,8 @@
-import LogCircleAE
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+module
+
+public import LogCircleAE
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
 /-!
 ## A logarithmic potential determines its probability measure
@@ -9,6 +11,8 @@ Subtract two circular means to obtain a nonnegative, compactly supported
 kernel. Normalize its mass and send its radius to zero. This avoids
 interpreting the Laplacian of log as a distribution.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.LogKernel
 open MeasureTheory Filter Metric

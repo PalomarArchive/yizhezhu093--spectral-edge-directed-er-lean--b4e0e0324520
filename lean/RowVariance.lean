@@ -1,6 +1,11 @@
-import DegreeMoments
+module
+
+public import DegreeMoments
 
 /-! # Concentration for independent nonidentical row scores -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real
 noncomputable section

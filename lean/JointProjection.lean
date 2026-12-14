@@ -1,4 +1,6 @@
-import Joint
+module
+
+public import Joint
 
 /-!
 ## Projection of the coupled process to either radius
@@ -7,6 +9,8 @@ Each coordinate inherits the scalar compound Poisson recursion and the
 independence of the two branch sums. Independence between the coordinates
 of a single mark is never used.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Joint.Data
 open MeasureTheory ProbabilityTheory JointCampbell
@@ -23,7 +27,7 @@ theorem independent : IndepFun A.U A.V A.P := by
     (fun i => (measurable_pi_apply i).comp measurable_snd)
   exact A.marked.independentV.comp hg measurable_id
 
-private theorem mark_law (i : Bool) (k : ℕ) :
+theorem mark_law (i : Bool) (k : ℕ) :
     IdentDistrib (fun ω => coord i (A.V ω) /
         ((coord i R)^2 + coord i (A.U ω) * coord i (A.V ω)))
       (fun ω => coord i (A.Y k ω)) A.P A.P := by

@@ -1,5 +1,7 @@
-import TreeCauchy
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+module
+
+public import TreeCauchy
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 ## The limiting message is a measurable function of the marked tree
@@ -8,13 +10,16 @@ We work pointwise on every tree satisfying a linear degree envelope.
 On the exceptional set where the logarithms fail to converge we choose
 the initial value; this choice does not affect the recursion on good trees.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.TreeSpace
 open Real Finset Star Filter Topology MeasureTheory
 noncomputable section
 
 variable {r η K : ℝ} {ω : Ω}
 
-private def convergent (r η : ℝ) : Set Ω :=
+def convergent (r η : ℝ) : Set Ω :=
   {ω | ∃ x, Tendsto (fun n => log (iter r η n ω)) atTop (𝓝 x)}
 
 private lemma convergent_meas (r η : ℝ) : MeasurableSet (convergent r η) :=
@@ -22,7 +27,7 @@ private lemma convergent_meas (r η : ℝ) : MeasurableSet (convergent r η) :=
     (fun n => (iter_meas r η n).log)
 
 open Classical in
-private def logLimit (r η : ℝ) (ω : Ω) :=
+def logLimit (r η : ℝ) (ω : Ω) :=
   if ω ∈ convergent r η then limUnder atTop (fun n => log (iter r η n ω))
   else log (1/η)
 

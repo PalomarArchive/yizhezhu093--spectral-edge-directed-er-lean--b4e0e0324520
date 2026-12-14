@@ -1,6 +1,11 @@
-import PlantMerge
+module
+
+public import PlantMerge
 
 /-! # A linear number of successful selections with exponential probability -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open Bernoulli MeasureTheory Real Finset
 noncomputable section

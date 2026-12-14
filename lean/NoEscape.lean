@@ -1,7 +1,12 @@
-import Endpoints
-import EscapeBounds
+module
+
+public import Endpoints
+public import EscapeBounds
 
 /-! ## Uniform small-ball control without an extraction or endpoint assumption -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Profile
 open Filter Topology Real MeasureTheory Cavity

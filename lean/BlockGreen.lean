@@ -1,4 +1,6 @@
-import Jacobi
+module
+
+public import Jacobi
 
 /-!
 # Finite Hermitized resolvent and the paired diagonal
@@ -7,6 +9,9 @@ The row copy of i is indexed by Sum.inl i and the column copy by
 Sum.inr i. The regularized derivative involves the entries of the
 lower-left block pairing these two copies.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.BlockGreen
 open Matrix Jacobi
 open scoped ComplexConjugate

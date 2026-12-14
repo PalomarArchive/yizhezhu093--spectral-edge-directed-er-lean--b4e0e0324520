@@ -1,4 +1,6 @@
-import Transport
+module
+
+public import Transport
 
 /-!
 ## Comparison at one endpoint
@@ -7,6 +9,9 @@ The endpoint has one unused coordinate, one pair edge, and n ordinary
 edges. Every assignment below lives on precisely the same finite index set.
 The linear terms are kept as explicit fluxes until the averaging step.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.LocalCompare
 open Transport Variation Real
 noncomputable section

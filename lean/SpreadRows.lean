@@ -1,5 +1,9 @@
-import Spread
-import UniqueRows
+module
+
+public import Spread
+public import UniqueRows
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

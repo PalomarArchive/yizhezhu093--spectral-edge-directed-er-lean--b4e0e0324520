@@ -1,8 +1,13 @@
-import PlantPerm
-import PlantStream
-import ProjectedRows
+module
+
+public import PlantPerm
+public import PlantStream
+public import ProjectedRows
 
 /-! # Fitting the exposure order to the core and the heavy set -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open Finset
 noncomputable section

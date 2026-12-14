@@ -1,4 +1,6 @@
-import Bernoulli
+module
+
+public import Bernoulli
 
 /-!
 # Planting heavy rows and columns
@@ -7,6 +9,9 @@ The set T specifies the already planted vertices. An edge incident to T
 has parameter q/n, and all other entries have parameter d/n. For new
 vertex i only edges avoiding T and incident to i are refreshed.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Heavy
 open Bernoulli MeasureTheory Finset
 open scoped Classical

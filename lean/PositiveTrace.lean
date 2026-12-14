@@ -1,5 +1,7 @@
-import DerivativeBridge
-import CouplingLimit
+module
+
+public import DerivativeBridge
+public import CouplingLimit
 
 /-! ## Reduction to strictly positive radii
 
@@ -7,6 +9,9 @@ The negative ray uses the opposite unit direction. At zero, cancellation
 between opposite directions and the uniform finite matrix estimate suffice;
 no assumption at zero or inverse moment of a singular matrix is used.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.MeanGreen
 open MeasureTheory Set Filter Topology Metric Regularized CouplingLimit

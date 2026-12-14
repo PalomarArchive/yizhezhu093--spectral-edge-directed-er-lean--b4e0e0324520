@@ -1,7 +1,12 @@
-import PlantFailure
-import BottomEpoch
+module
+
+public import PlantFailure
+public import BottomEpoch
 
 /-! # The two-stage height process on a planted matrix -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open MeasureTheory Finset Function Matrix SingularUpdate Bernoulli
 noncomputable section

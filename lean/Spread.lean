@@ -1,4 +1,8 @@
-import SpreadIter
+module
+
+public import SpreadIter
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

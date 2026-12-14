@@ -1,6 +1,8 @@
-import GreenBounds
-import TreeRadial
-import Bernoulli
+module
+
+public import GreenBounds
+public import TreeRadial
+public import Bernoulli
 
 /-!
 ## From fixed-depth couplings to convergence of expected traces
@@ -12,6 +14,8 @@ error is controlled by a function of the tree, tending to zero almost
 surely as depth increases. Boundedness of the observables permits clipping
 that error before applying dominated convergence.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.CouplingLimit
 open MeasureTheory Filter Topology

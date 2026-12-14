@@ -1,5 +1,7 @@
-import PruneOscillation
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import PruneOscillation
+public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-! ## A favorable phase at each radius
 
@@ -8,6 +10,9 @@ Apply the Cauchy integral estimate at zero to the polynomial
 least r to the power m. This works on every circle, including those
 through an eigenvalue, without integrating a logarithmic singularity.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Initialization
 open Metric Matrix Hermitization Real

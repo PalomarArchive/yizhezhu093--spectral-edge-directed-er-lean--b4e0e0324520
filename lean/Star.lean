@@ -1,7 +1,12 @@
-import Transport
+module
+
+public import Transport
 
 /-! An endpoint of the doubled tree, directly from its incident messages.
 The quantities U and V here include η. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Star
 open Real Finset Transport

@@ -1,4 +1,6 @@
-import Verified
+module
+
+public import Verified
 
 /-!
 # Check the statements as well as their axiom dependencies
@@ -8,6 +10,8 @@ conditional lemmas and their precise hypotheses remain in ProgressAudit
 and ManuscriptAudit. The set of assumptions printed by #print axioms does
 not include explicit arguments, so both checks are necessary.
 -/
+
+@[expose] public section
 
 open SpectralEdge
 

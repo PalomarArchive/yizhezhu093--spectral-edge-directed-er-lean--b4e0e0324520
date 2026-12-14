@@ -1,4 +1,6 @@
-import Pattern
+module
+
+public import Pattern
 
 /-!
 # Nonfunctional words in fixed trace moments
@@ -8,6 +10,8 @@ The excess estimate only uses that every visited vertex is a source.
 If a source has two different successors, there are more occupied
 edges than vertices; the total weight of such words is O(1/n).
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.TraceLimit
 open Bernoulli MeasureTheory Finset Filter Topology

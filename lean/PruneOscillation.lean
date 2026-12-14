@@ -1,4 +1,6 @@
-import PruneMatch
+module
+
+public import PruneMatch
 
 /-! ## Uniform angular control over all induced subgraphs
 
@@ -7,6 +9,9 @@ of its paired resolvent entry over every induced subgraph containing i,
 every positive radius, and both phases. Its mean over all vertices
 tends to zero. Thus the choice of a subgraph need not be independent
 of any entry in the original matrix. -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Prune
 open TreeSpace Neighborhood TreeGreen BlockGreen MeasureTheory Filter Topology LocalTests

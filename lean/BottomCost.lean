@@ -1,5 +1,7 @@
-import BottomEpoch
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import BottomEpoch
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 ## Cost of moving the window
@@ -8,6 +10,8 @@ The first epoch pays a projection loss only on downward steps.
 The lower barrier on the height is needed only for those steps.
 Increments may start below the barrier and cost nothing.
 -/
+
+@[expose] public section
 
 namespace SpectralEdge.Bottom
 open MeasureTheory Filter Topology Finset

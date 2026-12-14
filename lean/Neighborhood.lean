@@ -1,5 +1,7 @@
-import TreeSpace
-import Pattern
+module
+
+public import TreeSpace
+public import Pattern
 
 /-!
 # Directed neighborhoods
@@ -10,6 +12,8 @@ on the other side preserves it. The edge to the parent therefore always
 lies on the first side. We expose all edges incident to the internal
 ball; edges joining two boundary vertices are not tested.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Neighborhood

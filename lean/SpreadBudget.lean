@@ -1,4 +1,8 @@
-import SpreadScale
+module
+
+public import SpreadScale
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

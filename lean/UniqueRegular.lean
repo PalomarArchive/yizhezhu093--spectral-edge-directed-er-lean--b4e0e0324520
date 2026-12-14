@@ -1,9 +1,14 @@
-import UniqueExpansion
-import UniquePlus
-import UniqueDegree
-import BottomScale
+module
+
+public import UniqueExpansion
+public import UniquePlus
+public import UniqueDegree
+public import BottomScale
 
 /-! # One event for both directions and all exposures -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Bottom Finset MeasureTheory Real Filter Topology
 noncomputable section

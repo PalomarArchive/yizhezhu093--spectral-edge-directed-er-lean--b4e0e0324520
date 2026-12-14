@@ -1,4 +1,8 @@
-import ProjectedRows
+module
+
+public import ProjectedRows
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

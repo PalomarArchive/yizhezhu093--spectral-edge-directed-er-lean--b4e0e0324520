@@ -1,4 +1,6 @@
-import NeighborhoodShape
+module
+
+public import NeighborhoodShape
 
 /-!
 # Reading a labeled word tree as Bernoulli constraints
@@ -6,6 +8,8 @@ import NeighborhoodShape
 Every occupied edge joins a child slot to its parent. The tested set
 is exactly the union of the internal rows and internal columns.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Neighborhood

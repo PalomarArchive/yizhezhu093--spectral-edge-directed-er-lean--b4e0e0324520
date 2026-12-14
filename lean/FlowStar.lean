@@ -1,4 +1,6 @@
-import Assignment
+module
+
+public import Assignment
 
 /-!
 ## Expressing the endpoint variation through deleted-edge messages
@@ -7,6 +9,9 @@ The two radii may have different incident messages but use the same
 edge labels. After removal of one ordinary edge, only the near message
 and the corresponding mark remain in its flux term.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Star
 open Real Finset Transport LocalCompare
 noncomputable section

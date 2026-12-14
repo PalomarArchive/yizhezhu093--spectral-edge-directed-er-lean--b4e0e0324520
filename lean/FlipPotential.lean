@@ -1,4 +1,6 @@
-import Envelope
+module
+
+public import Envelope
 
 /-!
 # Effect of one entry on the regularized potential
@@ -7,6 +9,9 @@ Along a single-entry perturbation the derivative is a single entry
 of the lower-left Green block divided by n. No Hilbert–Schmidt factor
 or spectral simplicity assumption is needed.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Envelope
 open Matrix Jacobi BlockGreen ModelMoment Bernoulli

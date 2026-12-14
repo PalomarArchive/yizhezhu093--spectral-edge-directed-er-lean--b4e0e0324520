@@ -1,4 +1,6 @@
-import Bridge
+module
+
+public import Bridge
 
 /-!
 ## The compound Poisson size-bias formula
@@ -7,6 +9,8 @@ The root has the law of η plus a Poisson sum of iid messages. We derive
 its size-biased expectation by applying exchangeability only to finite
 vectors, then shifting the index in an absolutely convergent series.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Campbell

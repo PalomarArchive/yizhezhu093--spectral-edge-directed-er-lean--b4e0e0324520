@@ -1,4 +1,6 @@
-import SVFrobenius
+module
+
+public import SVFrobenius
 
 /-! ## Exposing a column followed by a row
 
@@ -6,6 +8,9 @@ We add the column and row at the front. The column consists of the
 entries below the new corner; the row includes the corner. Repeated
 singular values and zero products are allowed throughout.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.SingularUpdate
 open Matrix Finset

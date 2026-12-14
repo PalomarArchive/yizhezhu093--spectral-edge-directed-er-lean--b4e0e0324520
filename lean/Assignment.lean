@@ -1,5 +1,9 @@
-import Star
-import LocalCompare
+module
+
+public import Star
+public import LocalCompare
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Star

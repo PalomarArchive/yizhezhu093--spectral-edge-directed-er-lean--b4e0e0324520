@@ -1,6 +1,11 @@
-import HeavyLaw
+module
+
+public import HeavyLaw
 
 /-! # Independent row tests in a matrix with planted vertices -/
+
+@[expose] public section
+
 namespace SpectralEdge.Unique
 open Heavy Bernoulli Finset MeasureTheory Real
 noncomputable section

@@ -1,4 +1,6 @@
-import Bridge
+module
+
+public import Bridge
 
 /-!
 ## Escape estimate at positive regularization
@@ -7,6 +9,9 @@ Average over the two orientations of an edge. The contribution may be
 charged twice only if both independent endpoints are in the exceptional set.
 The same estimate applies to the pair edge and to ordinary edges.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.Balance
 open MeasureTheory ProbabilityTheory Cavity Filter
 noncomputable section

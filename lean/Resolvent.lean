@@ -1,5 +1,9 @@
-import Mathlib.Tactic
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 namespace SpectralEdge.Resolvent
 

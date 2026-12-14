@@ -1,4 +1,6 @@
-import TraceMean
+module
+
+public import TraceMean
 
 /-!
 # Pairs of closed walks
@@ -7,6 +9,9 @@ When two words have a common edge and each source in their union
 has a unique successor, one word is a cyclic shift of the other.
 All other intersecting pairs are charged to the excess estimate.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.TraceLimit
 open Bernoulli MeasureTheory Finset Filter Topology
 open scoped Classical

@@ -1,6 +1,11 @@
-import PlantDefs
+module
+
+public import PlantDefs
 
 /-! # Ordering heavy and successfully planted vertices -/
+
+@[expose] public section
+
 namespace SpectralEdge.Plant
 open Finset
 noncomputable section

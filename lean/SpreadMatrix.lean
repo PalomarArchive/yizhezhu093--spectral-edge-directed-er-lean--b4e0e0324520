@@ -1,6 +1,10 @@
-import SpreadStart
-import SpreadCutoff
-import SpreadExpansion
+module
+
+public import SpreadStart
+public import SpreadCutoff
+public import SpreadExpansion
+
+@[expose] public section
 
 noncomputable section
 namespace SpectralEdge.Spread

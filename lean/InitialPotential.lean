@@ -1,4 +1,6 @@
-import InitialPhase
+module
+
+public import InitialPhase
 
 /-! ## A uniform lower bound on the regularized potential
 
@@ -6,6 +8,9 @@ Compare any direction to the favorable one by integrating the
 difference of radial derivatives. The single random quantity
 `Prune.mean` controls every induced block of size at least n/2.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace SpectralEdge.Initialization
 open Bernoulli Prune Matrix BlockGreen ModelMoment Filter Topology MeasureTheory

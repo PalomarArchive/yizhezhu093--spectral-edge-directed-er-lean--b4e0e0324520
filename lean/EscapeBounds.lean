@@ -1,4 +1,6 @@
-import Cavity
+module
+
+public import Cavity
 
 /-!
 ## Threshold estimates without invoking weak convergence of random variables
@@ -6,6 +8,9 @@ import Cavity
 All estimates concern the same regularized law. They compare probabilities
 and truncated first moments directly to differences of Laplace transforms.
 -/
+
+@[expose] public section
+
 namespace SpectralEdge.EscapeBounds
 open MeasureTheory ProbabilityTheory Cavity
 noncomputable section
