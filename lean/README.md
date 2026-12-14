@@ -2,12 +2,12 @@
 
 **Result.** [Verified.lean](Verified.lean) contains an unconditional Lean 4
 proof of Theorem 1 and the spectral-edge corollary for each fixed real
-d > 1. The finite-matrix proof does not require a formalization of the
-paper's affiliated unbounded operator or its Brown measure. Those
-operator-theoretic statements have not been verified here.
+d > 1. The paper and Lean both pass from finite Bernoulli matrices to
+a Poisson tree at fixed regularization and then recover radial mass
+from differences of logarithmic potentials.
 
 The matching revision of main3.tex has SHA-256
-e3d0695897d81bdea9eb76e2d7a46a870bc3b0ea669ec0a2a526e35e371926c5.
+aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811.
 Section 6 uses a three-point comparison, and its reciprocal-limit
 argument follows the compactification in [Reciprocal.lean](Reciprocal.lean).
 
@@ -18,7 +18,7 @@ The [verified audit](verified-audit.log) prints the main statements and
 their axiom dependencies. See [ProofMap.md](ProofMap.md) for the paper
 and the older, modular interfaces in [Manuscript.lean](Manuscript.lean). The audit file ManuscriptAudit.lean prints
 the types, remaining hypotheses and axiom dependencies. SpectralEdge.lean
-checks the separate finite-matrix route. PatternAudit.lean covers the auxiliary
+checks an earlier finite-matrix interface. PatternAudit.lean covers the auxiliary
 counting argument.
 All theorem names below are in namespace SpectralEdge.
 
@@ -53,9 +53,9 @@ All theorem names below are in namespace SpectralEdge.
 * MeanGreen.all_rays lets the matrix proof start at positive radii only.
   The proof in DerivativeBridge.lean uses Jacobi's formula, the finite
   resolvent estimate and a reference shift to recover the regularized
-  potential. NoHole.lean uses local harmonicity off the support and
-  secant slopes. This route bypasses the paper's Brown-measure
-  identification; it does **not** formalize that identification.
+  increments. The unconditional proof uses Envelope.direction and
+  Envelope.derivative, which keep the upper limit at the reference
+  shift. NoHole.lean gives a separate harmonicity argument.
   Some modules also contain alternative conditional interfaces. Their
   general hypotheses are not additional assumptions of TreeSpace.growth.
 
@@ -77,7 +77,7 @@ are clipped at probability one, with no effect on the limit.
 * [RadialCDF.lean](RadialCDF.lean) proves the radial CDF identification
   and the message criterion; [ManuscriptRotation.lean](ManuscriptRotation.lean)
   proves rotational invariance. [BoundedWeak.lean](BoundedWeak.lean)
-  supplies the bounded continuous complex test functions of Section 7.
+  supplies the bounded continuous complex test functions for weak convergence.
   See [the potential argument](FiniteProof.md).
 * [TraceTheorem.lean](TraceTheorem.lean) proves the paired resolvent
   limit by counting finite neighborhoods, using a matching kernel and
@@ -95,12 +95,13 @@ are clipped at probability one, with no effect on the limit.
   potential modulo constants.
 * [EnvelopeLimit.lean](EnvelopeLimit.lean) uses convergence of radial
   increments, not convergence of shifted singular-value laws. The
-  proof rules out holes by local harmonicity and the strict two-radius
-  comparison on the tree.
+  radial CDF follows by taking two secants around a continuity point,
+  and strict growth follows from the two-radius comparison.
 
-The paper's unbounded operator and Brown-measure identification are
-not formalized in full. The finite-matrix route bypasses them. Older
-theorem statements retain their original hypotheses for comparison.
+The manuscript cites the established upper edge, weak convergence
+and logarithmic tail estimate. These are not extra assumptions of
+the verified results. See [ProofMap.md](ProofMap.md) for the correspondence
+and differences in the presentation of individual estimates.
 
 ## Reproduction
 

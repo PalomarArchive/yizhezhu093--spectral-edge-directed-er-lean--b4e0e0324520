@@ -4,8 +4,8 @@ There are two different limits. The regularization parameter $\eta$
 stays positive while $n$ tends to infinity. The logarithmic tail is
 needed for the subsequent limit $\eta\downarrow 0$.
 
-Write $U_{n,\eta}(z)=\frac1{2n}\sum_i\log(s_i(A_n-zI)^2+\eta^2)$.
-For a unit complex number $v$, differentiate $U_{n,\eta}(rv)$ in $r$.
+Write $L_{n,\eta}(z)=\frac1{2n}\sum_i\log(s_i(A_n-zI)^2+\eta^2)$.
+For a unit complex number $v$, differentiate $L_{n,\eta}(rv)$ in $r$.
 Jacobi's formula expresses this derivative as a normalized resolvent
 trace. At positive $\eta$ the inverse is bounded. To pass to the
 tree, compare the inverse at a root to its truncation on a matching
@@ -26,12 +26,12 @@ first controls differences between shifts, not the individual
 potentials. For the absolute normalization it uses the upper limit
 
 $$
-u_\eta(r)=\limsup_n\mathbb E\,U_{n,\eta}(rv).
+\ell_\eta(r)=\limsup_n\mathbb E\,L_{n,\eta}(rv).
 $$
 
 [Envelope.direction](Envelope.lean) shows that the result is independent
 of $v$: the increment from $0$ has a limit, and the term at $0$ is bounded.
-[Envelope.derivative](Envelope.lean) proves $r u_\eta'(r)=F_\eta(r)$.
+[Envelope.derivative](Envelope.lean) proves $r \ell_\eta'(r)=F_\eta(r)$.
 
 For fixed $\eta$, resampling entries bounds fluctuations about the
 mean. After removing the regularization using the [window
@@ -52,7 +52,7 @@ Once the limit $\mu$ is fixed, [EnvelopeLimit](EnvelopeLimit.lean) gives
 the absolute normalization for planar almost every $z$:
 
 $$
-u_\eta(|z|)\ \longrightarrow\ \int \log|z-w|\,d\mu(w).
+\ell_\eta(|z|)\ \longrightarrow\ \int \log|z-w|\,d\mu(w).
 $$
 
 Rotating $z$ yields the same limiting potential, hence the same measure.

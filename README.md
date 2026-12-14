@@ -27,12 +27,12 @@ lower bounds on the fraction of eigenvalues outside each smaller disk.
 `Verified.unique_limit` proves uniqueness and `Verified.spectral_edge`
 uses the paper's one-based indexing.
 
-The [finite-matrix proof](lean/FiniteProof.md) proves the
-[small singular value estimate](lean/WindowGuide.md) for the iid model
-and obtains the same radial identification used by the comparison in
-Section 6. It bypasses the paper's affiliated-operator and Brown-measure
-construction. This is not a verification of every intermediate lemma of
-the manuscript. See [scope](lean/ProofMap.md#boundaries) and the
+The manuscript and the [finite-matrix proof](lean/FiniteProof.md)
+use regularized log determinants, finite tree neighborhoods, and the
+two-radius comparison in Section 6. The text cites known inputs that
+Lean proves, including the [small singular value estimate](lean/WindowGuide.md).
+The audit covers the formal results, not every sentence in the paper.
+See [scope](lean/ProofMap.md#boundaries) and the
 [statement and axiom audit](lean/verified-audit.log).
 
 ## Build

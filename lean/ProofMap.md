@@ -1,109 +1,143 @@
 # Manuscript / Lean correspondence
 
-Local main3.tex SHA-256: e3d0695897d81bdea9eb76e2d7a46a870bc3b0ea669ec0a2a526e35e371926c5.
-Equation numbers refer to the accompanying 25-page revision.
+[main3.tex](../manuscript/main3.tex) SHA-256: aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811.
+Equation numbers refer to the 22-page version. The main statement is
+[Verified.results](Verified.lean), with its type and axiom dependencies in
+[verified-audit.log](verified-audit.log). The only parameter hypothesis is
+$1<d$. Names below are in namespace `SpectralEdge`.
 
-The primary statement is [Verified.results](Verified.lean), with the
-[audit](verified-audit.log) showing its type and axiom dependencies.
-Its sole mathematical assumption is 1 < d. The hypotheses of the
-older declarations in Manuscript.lean are now discharged in Verified.lean.
-All declarations below are in namespace SpectralEdge.
+## Section 1: model and conclusions
 
-## Notation
+The law is a product over all ordered pairs, including loops. The paper
+starts at $n\ge\lceil d\rceil$; Lean clips the Bernoulli parameter at 1
+for the irrelevant smaller sizes. The characteristic roots are counted
+with multiplicity. The paper orders moduli from 1, and `ModelEdge.radius`
+starts at 0.
 
-* A paper radius r corresponds to r in TreeSpace and s = r² in Cavity.
-  The regularization η is always strictly positive before a limit.
-* TreeSpace.regular d r η is the mean of the pair weight computed by the
-  canonical Poisson recursion. The paper identifies that mean with the
-  regularized radial CDF in (4.1). The formal identification with the
-  infinite operator's regularized Brown measure is not supplied.
-* In the two-radius law, false means the first radius, true the second.
-  In branch lists the Boolean has a separate use: the first list refers
-  to the active coordinate. Reversal exchanges physical in/out directions
-  at a primed coordinate and preserves joint law at both radii. This is
-  not a pathwise assertion of equality of the two entries on a fixed tree.
-* In a local weight vector, none is unused weight, some 0 the pair edge,
-  and some (i+1) an ordinary edge. The paper numbers its eigenvalues
-  from 1; ModelEdge.radius uses index 0 for the largest modulus.
+- The deterministic limit in Section 1 is constructed by
+  `Verified.limiting_measure` and unique by `Verified.unique_limit`.
+  `ModelEdge.complex_tests` covers bounded continuous complex tests.
+- (1.1) uses `ModelEdge.actual_upper` and `ModelEdge.outer`. The upper
+  bound is proved in [ActualUpper.lean](ActualUpper.lean), not assumed.
+- (1.2)–(1.3) are `Verified.theorem_one` for any such weak limit.
+  `Verified.results` combines the construction with these conclusions.
+- The lower bound on the proportion in the proof of the corollary and
+  (1.5) are included in `Verified.results`. `Verified.spectral_edge`
+  gives (1.5) at every fixed one-based index $j\ge2$. The same bundle
+  gives (1.6) via `ModelEdge.zero_atom`.
+- (1.7) follows from `Manuscript.annular_gain`; `Radial.disk_in_support`
+  then uses rotational invariance. The entry point is
+  [Manuscript.lean](Manuscript.lean), whose radial hypotheses are discharged
+  in [Verified.lean](Verified.lean).
 
-## Proof checks
+## Section 2: finite potentials
 
-**Sections 3–4.** Resolvent.root_inverse and root_message give the signs in
-the two-by-two inverse and the top-left message. TreeSpace.recursion and
-TreeSpace.pair_mean work with the canonical tree construction. For (4.5)–
-(4.7), Cavity.cap is ψ_t; Law.u and Law.y are u_η(t) and y_η(t).
-Cavity.compound_poisson_cap, Law.mean_deficit, Law.deficit_upper and
-Cavity.edge_criterion implement the Poisson identity, the two bounds and
-the equivalence at a continuity point.
+(2.1)–(2.5) use the log of the absolute determinant, **positive** sign.
+`Envelope.val`, `mean` and `upper` in [Envelope.lean](Envelope.lean)
+are the regularized potential, its expectation and its upper limit.
+`Envelope.limit_ae` is Proposition 3; see Section 7 below.
 
-**Section 5.** Cavity.Law.laplace_bounds and mean_comparison give (5.2)
-and (5.3). Law.lower_y gives κ = (dα−1)b/[dα(1+b)]. Cavity.noncollapse
-uses β = κ/(4d), δ = β/t and η₀ = κ/(2t). They depend on d and r, not η.
+For (2.6)–(2.9), [GreenBounds.lean](GreenBounds.lean) uses the lower
+left entry $-\operatorname{Re}(vG_{j',j})$ in `BlockGreen.paired`.
+`radial_average`, `paired_bound` and `paired_lipschitz` give the finite
+average and bounds. The order of limits is fixed: first $n\to\infty$
+at each $\eta>0$, then $\eta\downarrow0$.
 
-**Sections 6.1–6.5.** The pair, edge restoration and budget formulas
-use Star.restore, Star.pair_rule and Star.sum_rule directly. The earlier
-two-by-two computation is also available in Resolvent.lean. In (6.10) the
-tangent gap is unchanged by adding the linear terms p log r + m log η
-used by LocalCompare. The three gaps give the difference of gradients.
-Joint.Data.pair_zero and ordinary_zero use exchangeability at the two
-radii, implemented by the Poisson selection identity. The paper sums
-the two endpoint contributions by mass transport. Each endpoint costs
-at most t² + t^(1+α)p^(−α)/(2α); adding gives (6.7), exactly the scalar
-inequality Manuscript.comparison, using E p(t) = F + t(1−F). The
-pre-division constant C in (6.9) corresponds to C′ = C/(2 log(r₂/r₁))
-in §6.1. The two radii are fixed before η tends to zero.
+## Section 3: finite tree recursion and radial derivative
 
-**Section 6.6.** The continuous mapping argument for (6.15) is
-Reciprocal.limit_recursion and Reciprocal.masses. These work on the
-compactified nonnegative half-line, using the law of the reciprocal sum.
-Profile.Along.endpoints proves the same endpoint equations via a
-cluster point of the Laplace transforms. Both use u(0+) = a, u(∞) = b, y = 1 − exp(−du). The proof
-never assumes uniqueness of a limiting message distribution.
+- [TreeDefs.lean](TreeDefs.lean) starts the boundary message at
+  $1/\eta$, not the message of an isolated pair. (3.1)–(3.2) are the
+  root calculation in `Resolvent.root_inverse`, `Resolvent.root_message`
+  and `Star.msg`.
+- For (3.3), paper depth $h$ corresponds to $m+1$ in
+  [TreeGreen.lean](TreeGreen.lean). The maximum is over the two child
+  counts separately, as in `TreeGreen.degree`. The paper packages the
+  linear depth weights into a cutoff matrix. `TreeGreen.match_bound`
+  propagates the estimate for the paired entry along branches; it does
+  not need a bound for every entry. [TreeDegree.lean](TreeDegree.lean)
+  gives the almost-sure linear envelope. The paper also uses (3.3) to
+  see convergence of truncated messages; [TreeCauchy.lean](TreeCauchy.lean)
+  and [TreeLimit.lean](TreeLimit.lean) prove this using contraction of
+  log messages.
+- (3.4)–(3.8) are `TreeSpace.recursion`, `TreeSpace.regular` and
+  `TreeSpace.pair_mean`. The two lists in the tree describe the active
+  and opposite coordinates. Reversing arrows swaps physical in/out
+  lists at a primed coordinate and preserves joint law at both radii,
+  not equality of the messages on each tree.
+- (3.10) is `Neighborhood.trace_limit` in [TraceTheorem.lean](TraceTheorem.lean).
+  The paper uses breadth-first exploration for the fixed-depth coupling;
+  Lean counts finite neighborhoods. For (3.11), `MeanGreen.increment`
+  integrates the limit. `Envelope.direction` and `Envelope.derivative`
+  prove radiality and (3.9). No convergence of the individual regularized
+  potentials at fixed $\eta$ is required.
 
-Balance.bound is the finite-η count from (6.17)–(6.18), with the incoming
-and outgoing sums interchangeable in law. When a = b, the paper uses
-convergence of bounded test functions continuous off the non-atom 1.
-EscapeBounds and NoEscape prove the same vanishing contributions by
-bounding them by differences of transforms. Profile.uniform_small_ball
-takes the vanishing thresholds 1/(n+1), equivalent to 1/k for k ≥ 1.
-Profile.uniform_bounds and TreeSpace.moments give (6.8) with the same
-positive exponent for the message and the inverse pair weight.
+## Sections 4–5: radial mass and nondegeneracy
 
-**Theorem 1 and the corollary.** Manuscript.annular_gain and
-Radial.disk_in_support pass from strict growth at continuity points to
-disk inclusion. ModelEdge.outer gives the reverse inclusion using
-weak convergence and the upper edge. Manuscript.support also proves
-attainment of the outer radius. Manuscript.corollary includes every fixed
-nonleading modulus and the positive-proportion assertion.
+[TreeMono.lean](TreeMono.lean) proves Lemma 7 using the fixed-$\eta$
+half-moment and the comparison (6.7); the comparison does not use (4.1).
+`Manuscript.rotation` uses `LogKernel.unique`, with the same difference
+of circular means at $r$ and $r/2$ as in Proposition 8.
+[RadialCDF.lean](RadialCDF.lean) uses (4.2)–(4.3) on either side of
+a continuity radius to prove (4.1), `Manuscript.radial_limit`.
 
-**Finite-matrix input.** The [window estimate](WindowGuide.md) is
-`Plant.heavy_window`. It uses `Initialization.ready`,
-`Unique.regular`, `Spread.plan_spread` and the bounds
-`Plant.Plan.terminal` and `Plant.Plan.endpoint`. The transfer to iid
-entries gives `Plant.small_log`. Now `ESD.exists_weak` constructs the
-limit under the sole parameter assumption d > 1. `Verified.unique_limit`
-identifies any two such limits. `ModelEdge.complex_tests` gives the
-bounded continuous test functions of Section 7.
+Here $s=r^2$ in [Cavity.lean](Cavity.lean). (4.4) is
+`Verified.criterion`; (4.5)–(4.7) correspond to `Cavity.cap`,
+`Cavity.compound_poisson_cap`, `Cavity.Law.mean_deficit` and
+`Cavity.Law.deficit_upper`. For (5.1)–(5.3), `Cavity.Law.laplace_bounds`,
+`Cavity.Law.mean_comparison` and `Cavity.Law.lower_y` give
+$\kappa=(d\alpha-1)b/[d\alpha(1+b)]$.
+`Cavity.noncollapse` uses $\beta=\kappa/(4d)$, $\delta=\beta/t$,
+$\eta_0=\kappa/(2t)$, with all three independent of $\eta$.
 
-**Radial identification.** [FiniteProof.md](FiniteProof.md) describes
-the route through log potentials. `Manuscript.rotation` and
-`Manuscript.radial_limit` supply exactly the remaining hypotheses of
-`Manuscript.support` and `Manuscript.corollary`. The actual-tree
-versions of the equivalence and nondegeneracy statements are
-`Verified.criterion` and `Manuscript.noncollapse`.
-`Verified.spectral_edge` converts to the paper's one-based indexing.
+## Section 6: comparing two radii on the same tree
+
+For (6.1)–(6.6), [Star.lean](Star.lean) gives `restore`, `pair_rule`
+and `sum_rule`. In a local vector `none` denotes unused weight,
+`some 0` the pair, and `some (i+1)` an ordinary edge; the Boolean
+index in the joint law chooses the first or second radius.
+
+For (6.10)–(6.13), [Exchange.lean](Exchange.lean) uses the Poisson
+selection identity for both radii. The ordinary weight difference is
+symmetric and the log-message difference antisymmetric in the deleted
+endpoint vectors. The paper adds both endpoints, making the pair terms
+cancel pathwise. `Joint.Data.pair_zero` and `ordinary_zero` implement
+cancellation in expectation. The linear terms in the local objectives
+do not affect the three tangent gaps in `LocalCompare.three_gaps`.
+[Variation.lean](Variation.lean) bounds the cost and
+`Joint.Data.gain` gives (6.7) after using
+$\mathbb E p_o(t)=F_\eta(r_1)+t(1-F_\eta(r_1))$.
+The coefficient $2\log(r_2/r_1)$ is retained in (6.9).
+
+For (6.14)–(6.18), [Reciprocal.lean](Reciprocal.lean) proves the
+compactified reciprocal recursion and endpoint masses. The alternate
+`Profile.Along.endpoints` uses Laplace transforms. `Balance.bound`
+counts incident weights at positive regularization before any limit.
+The paper uses bounded functions continuous off the non-atom 1;
+[NoEscape.lean](NoEscape.lean) uses differences of transforms.
+`Profile.uniform_small_ball`, `Profile.uniform_bounds` and
+`TreeSpace.moments` yield (6.8). The two radii and the transfer $t$
+are fixed before sending $\eta\downarrow0$ in (6.9).
+
+## Section 7: removing the regularization
+
+- (7.2) is the bottom-window estimate. [WindowGuide.md](WindowGuide.md)
+  describes its proof for the Bernoulli model; `Plant.heavy_window`
+  and the transfer in [WindowLaw.lean](WindowLaw.lean) give
+  `Plant.small_log`, (7.1). The paper cites Sah, Sahasrabudhe and Sawhney
+  and shows how to control cancellation in the window.
+- (7.3)–(7.7) give the regularization error in probability and the
+  two distinct clipping arguments for (2.5). The lower bound uses a
+  liminf of the expected clipping loss; the upper bound controls the
+  positive part on an exceptional event. See [EnvelopeLower.lean](EnvelopeLower.lean),
+  [EnvelopeUpper.lean](EnvelopeUpper.lean) and [EnvelopeLimit.lean](EnvelopeLimit.lean).
 
 ## Boundaries
 
-Theorem 1 and the corollary concern the iid matrices and their
-deterministic limiting law. They are proved without an assumption about
-a limiting law or any unverified result of the reference papers.
-The formalization does not construct the von Neumann algebra of
-equivariant operators, the affiliated closed adjacency operator, or its
-Brown measure from the distributional Laplacian. In particular it does
-not prove the literal identification with that operator's Brown measure
-in Section 7, nor all the intermediate operator identities of Sections
-2–4. It derives the radial limits from finite resolvents instead. The
-older interfaces in ProgressAudit and ManuscriptAudit state conditional
-lemmas; they are not the final proof obligations. The alternate harmonic
-proof and the auxiliary pattern-counting files are retained for reference.
+The manuscript and the formal proof use finite matrices, not the Brown
+measure of an unbounded operator. The text cites the known upper bound,
+weak convergence and singular-value estimates. The corresponding inputs
+are proved in Lean; [FiniteProof.md](FiniteProof.md) also describes
+the weak-limit construction in [WeakLimit.lean](WeakLimit.lean).
+The verification concerns the stated formal results, not a literal
+check of every sentence or the numerical figure. Older conditional
+interfaces and alternate arguments are retained alongside the final proof.
