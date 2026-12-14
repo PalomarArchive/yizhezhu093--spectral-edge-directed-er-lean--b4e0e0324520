@@ -40,7 +40,7 @@ theorem val_bounds (hn : 0 < n) (hη : 0 < η) (hR : 0 < R) (z : ℂ) (ω : Ω n
       (fun t => (value_bounds hη t).1))
   · have h := integral_mono (integrable_ν z ω _) (integrable_ν z ω _) h1
     rw [integral_add (integrable_ν _ _ _) (integrable_ν _ _ _), integral_const,
-      measureReal_univ_eq_one, one_smul, integral_div] at h
+      probReal_univ, one_smul, integral_div] at h
     exact h
 
 theorem bounded (hd : 0 ≤ d) (hη : 0 < η) (z : ℂ) :
@@ -57,7 +57,7 @@ theorem bounded (hd : 0 ≤ d) (hη : 0 < η) (z : ℂ) :
     have h := integral_mono (μ := law d n) Integrable.of_finite Integrable.of_finite
       (fun ω => (val_bounds hn hη one_pos z ω).2)
     rw [integral_add Integrable.of_finite Integrable.of_finite, integral_const,
-      measureReal_univ_eq_one, one_smul, integral_div, div_one] at h
+      probReal_univ, one_smul, integral_div, div_one] at h
     exact h.trans (add_le_add le_rfl (second_moment_bound hd z n))
 
 theorem increment_limit {f g : ℕ → ℝ} {a : ℝ}

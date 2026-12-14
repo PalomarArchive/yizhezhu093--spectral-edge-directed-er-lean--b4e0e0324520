@@ -117,7 +117,7 @@ theorem tilt_mean (h : Params d q n) (T A C S : Finset (Fin n))
       exact le_rfl
   unfold score
   rw [row_product]
-  refine (prod_le_prod (fun i _ => hp i) (fun i _ => hb i)).trans_eq ?_
+  refine (prod_le_prod₀ (fun i _ => hp i) (fun i _ => hb i)).trans_eq ?_
   rw [prod_mul_distrib,← prod_filter,← prod_filter,
     show univ.filter (fun i => i ∈ A) = A by ext; simp,
     show univ.filter (fun i => i ∈ C \ S) = C \ S by ext; simp,

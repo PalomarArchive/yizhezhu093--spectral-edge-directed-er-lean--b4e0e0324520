@@ -71,7 +71,7 @@ theorem one_step (h : Params d q n) (hq : 256 ≤ q) (ht : 1 ≤ t)
       have h₁ : clippedMean S B L ω ≤ (∑ i ∈ S, L i ω)/S.card :=
         div_le_div_of_nonneg_right (sum_le_sum fun _ _ => min_le_left _ _) hs'.le
       linarith only [h₁,le_abs_self (1-clippedMean S B L ω)]
-    · have hf : F ω = 0 := Set.indicator_of_not_mem hω _
+    · have hf : F ω = 0 := Set.indicator_of_notMem hω _
       simp [hf, abs_nonneg]
   have hm : MeasurableSet E := (Set.to_countable _).measurableSet
   have hm' (i : Fin n) : (∫ ω, L i ω * F ω ∂fixed d q T) = (fixed d q (insert i T)).real E := by
@@ -80,7 +80,7 @@ theorem one_step (h : Params d q n) (hq : 256 ≤ q) (ht : 1 ≤ t)
   have hb := integral_mono (μ := fixed d q T) Integrable.of_finite Integrable.of_finite hi
   rw [show (∫ ω, F ω ∂fixed d q T) = _ from integral_indicator_one hm,
     integral_add Integrable.of_finite Integrable.of_finite,integral_div,
-    integral_finset_sum _ (fun _ _ => Integrable.of_finite)] at hb
+    integral_finsetSum _ (fun _ _ => Integrable.of_finite)] at hb
   simp_rw [hm'] at hb
   exact hb.trans (add_le_add le_rfl ha)
 

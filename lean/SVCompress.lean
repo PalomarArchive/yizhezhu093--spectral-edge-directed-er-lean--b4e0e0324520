@@ -51,13 +51,16 @@ theorem bound_top (τ : Fin ℓ → ℝ) {a : ℝ} (hτ : ∀ i, τ i ^ 2 ≤ a 
 theorem triangular_det (τ : Fin ℓ → ℝ) (X : Vec (ℓ+1)) :
     (addRow (base τ) X).det = X 0 * ∏ i, (τ i : ℂ) := by
   let T := addRow (base τ) X
-  have hz (i : Fin ℓ) : T i.succ 0 = 0 := by simp [T,addRow,base]
+  have hz (i : Fin ℓ) : T i.succ 0 = 0 := by
+    change base τ i 0 = 0
+    simp [base]
   have hsub : T.submatrix Fin.succ Fin.succ = diagonal (fun i => (τ i : ℂ)) := by
     ext i j
+    change base τ i j.succ = diagonal (fun i => (τ i : ℂ)) i j
     by_cases h : i = j
     · subst j
-      simp [T,addRow,base]
-    · simp [T,addRow,base,diagonal_apply,h,Ne.symm h]
+      simp [base]
+    · simp [base, h, Ne.symm h]
   change T.det = _
   rw [Matrix.det_succ_column_zero,Fin.sum_univ_succ]
   simp only [hz, mul_zero, zero_mul, Finset.sum_const_zero, add_zero, Fin.val_zero,

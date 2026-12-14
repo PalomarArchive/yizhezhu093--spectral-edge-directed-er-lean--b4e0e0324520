@@ -29,8 +29,8 @@ theorem refresh (i : Index n) (f : Grid n → ℝ) :
     (Measure.pi μ).real {p.1} * (μ i).real {p.2} * f p.1
   have h := Equiv.sum_comp (Involutive.toPerm _ hv) F
   rw [Fintype.sum_prod_type,Fintype.sum_prod_type] at h
-  rw [integral_fintype _ Integrable.of_finite,integral_fintype _ Integrable.of_finite]
-  simp_rw [integral_fintype _ Integrable.of_finite,smul_eq_mul]
+  rw [integral_fintype Integrable.of_finite,integral_fintype Integrable.of_finite]
+  simp_rw [integral_fintype Integrable.of_finite,smul_eq_mul]
   refine Eq.trans ?_ (h.trans ?_)
   · apply sum_congr rfl
     intro x _
@@ -62,8 +62,8 @@ theorem conditional (i : Index n) (E A : Set (Grid n)) {δ : ℝ}
       · rw [Set.indicator_of_mem (hxy.mpr hh),
           Set.indicator_of_mem (show y ∈ {y | update x i y ∈ A} from hh)]
         rfl
-      · rw [Set.indicator_of_not_mem (mt hxy.mp hh),
-          Set.indicator_of_not_mem (show y ∉ {y | update x i y ∈ A} from hh)]
+      · rw [Set.indicator_of_notMem (mt hxy.mp hh),
+          Set.indicator_of_notMem (show y ∉ {y | update x i y ∈ A} from hh)]
     change (∫ y, (E ∩ A).indicator 1 (update x i y) ∂μ i) ≤ δ * E.indicator 1 x
     rw [h,integral_indicator_one (Set.to_countable _).measurableSet,
       Set.indicator_of_mem hx,Pi.one_apply,mul_one]

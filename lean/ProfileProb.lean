@@ -61,7 +61,7 @@ theorem target_limit (hd : 1 < d) (he : 0 < η) (z : ℂ) :
     Tendsto (fun n => mean d η z n - mean d η 0 n) atTop (𝓝 (target d η z)) := by
   obtain ⟨u,hu,h⟩ := Radial.direction z
   have hi := MeanGreen.increment (Neighborhood.trace_limit hd) he hu ‖z‖
-  simpa only [mean, val_eq, prof, ← h, Complex.ofReal_zero, zero_mul] using hi
+  simpa only [target, mean, val_eq, prof, ← h, Complex.ofReal_zero, zero_mul] using hi
 
 def profile (d : ℝ) (w z : ℂ) :=
   limsup (fun j => target d (scale j) z - target d (scale j) w) atTop
@@ -93,7 +93,7 @@ theorem compare (hd : 1 < d) (hc : Concentrated d) (hs : ∀ᵐ z ∂volume, Sma
   rw [Real.dist_eq, sub_sub_sub_cancel_right] at hn
   have h₁ : {_ω : Ω n | ε < |mean d η z n - mean d η w n -
         (target d η z - target d η w)|} = ∅ :=
-    Set.eq_empty_of_forall_not_mem (fun _ => not_lt.mpr hn.le)
+    Set.eq_empty_of_forall_notMem (fun _ => not_lt.mpr hn.le)
   rw [h₁, measure_empty]
   exact hp
 

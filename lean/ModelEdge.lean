@@ -100,7 +100,7 @@ theorem positive_proportion (hw : Weak d μ)
   have hbad := hw (cutoff r) (cutoff_continuous r) (cutoff_bounds r)
     (c / 2) (half_pos hc)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hbad
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards with n
   apply measure_mono
   intro ω hω
@@ -123,7 +123,7 @@ theorem lower_tail (hw : Weak d μ) {r : ℝ} {z : ℂ}
   have hbad := hw (cutoff r) (cutoff_continuous r) (cutoff_bounds r)
     (c / 2) (half_pos hc)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hbad
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop j, hj] with n hn hjn
   apply measure_mono
   intro ω hω
@@ -163,7 +163,7 @@ theorem edge (hd : 1 < d) (hw : Weak d μ) (hu : Upper d)
   have hlim := hlo.add (hu ε hε)
   rw [add_zero] at hlim
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop j] with n hn
   apply le_trans _ (measure_union_le _ _)
   apply measure_mono

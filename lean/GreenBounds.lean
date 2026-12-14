@@ -46,14 +46,14 @@ theorem energy_base (B : Sq) (η : ℝ) (v : Vec) :
     energy (base B η *ᵥ v) = energy (H B *ᵥ v) + η^2 * energy v := by
   apply Complex.ofReal_injective
   rw [Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_pow, energy_mul,
-    energy_mul, energy_dot, square, H_self, Matrix.add_mulVec, smul_mulVec_assoc,
+    energy_mul, energy_dot, square, H_self, Matrix.add_mulVec, Matrix.smul_mulVec,
     one_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul]
 
 theorem energy_scalar (a : ℂ) (v : Vec) :
     energy (H (a • (1:Sq)) *ᵥ v) = ‖a‖^2 * energy v := by
   apply Complex.ofReal_injective
   rw [Complex.ofReal_mul, energy_mul, energy_dot, H_scalar_square,
-    smul_mulVec_assoc, one_mulVec, dotProduct_smul, smul_eq_mul]
+    Matrix.smul_mulVec, one_mulVec, dotProduct_smul, smul_eq_mul]
 
 theorem energy_inverse (B : Sq) (hη : 0 < η) (v : Vec) :
     η^2 * energy (G B η *ᵥ v) ≤ energy v := by
@@ -69,7 +69,7 @@ theorem entry_bound (B : Sq) (hη : 0 < η) (i j : Doubled n) :
   let e : Vec := Pi.single j (1:ℂ)
   have h := (mul_le_mul_of_nonneg_left (energy_coord (G B η *ᵥ e) i)
     (sq_nonneg η)).trans (energy_inverse B hη e)
-  simpa only [e, energy_unit, Matrix.mulVec_single_one] using h
+  simpa only [e, energy_unit, Matrix.mulVec_single_one, Matrix.col_apply] using h
 
 theorem entry_lipschitz (A : Sq) (z u : ℂ) (hη : 0 < η) (i j : Doubled n) :
     ‖G (A - z • 1) η i j - G (A - u • 1) η i j‖ ≤ ‖z-u‖ / η^2 := by

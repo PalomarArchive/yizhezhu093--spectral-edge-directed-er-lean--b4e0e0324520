@@ -39,14 +39,13 @@ theorem tickets (k : ℕ) :
   rw [← prod_one_add]
   have he (i : Fin n) : 1 + z*costs q T i ≤ exp (z*costs q T i) := by
     rw [add_comm]; exact Real.add_one_le_exp _
-  refine (prod_le_prod (fun i _ => add_nonneg zero_le_one
+  refine (prod_le_prod₀ (fun i _ => add_nonneg zero_le_one
     (mul_nonneg hz (cost_pos g.params T i).le)) (fun i _ => he i)).trans ?_
   rw [← Real.exp_sum,← mul_sum,Real.exp_le_exp]
   refine (mul_le_mul_of_nonneg_left g.weight_sum hz).trans_eq ?_
   unfold z
   have hn := g.params.n_pos.ne'
   field_simp
-  ring
 
 theorem block_bound (D : Finset (Fin n)) (hk : 0 < k) (hs : (k:ℝ) ≤ κ*n) :
     (fixed d q T).real (block C D k) ≤ exp (-δ*k-δ*(q-d)*(D ∩ T).card) := by
@@ -101,7 +100,7 @@ theorem all_blocks (D : Finset (Fin n)) {r : ℕ} (hr : 0 < r) :
   have hh := ha.sum_le_tsum (range (n+1)) (fun _ _ => pow_nonneg (exp_pos _).le _)
   rw [tsum_geometric_of_lt_one (exp_pos _).le hp] at hh
   refine (measureReal_mono (μ := fixed d q T)
-    (show _ ⊆ ⋃ j ∈ range (n+1), F j from ?_)).trans
+    (show _ ⊆ ⋃ j ∈ range (n+1), F j from ?_) (measure_ne_top _ _)).trans
     ((measureReal_biUnion_finset_le _ _).trans ((sum_le_sum (fun j _ => hb j)).trans ?_))
   · rintro ω ⟨k,hk,hs,hkn,hω⟩
     obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hk

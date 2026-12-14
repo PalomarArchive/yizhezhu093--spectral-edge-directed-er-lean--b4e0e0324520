@@ -52,7 +52,7 @@ private theorem tail (hd : 0 < d) (hn : d ≤ n) :
   apply le_trans (measureReal_mono (μ := law d n)
     (show {ω | 2*d*n < hs2 (matrix ω)} ⊆ {ω | (n*d)^2 ≤ (hs2 (matrix ω) - n*d)^2} from ?_))
   · apply le_of_mul_le_mul_left _ (sq_pos_of_pos (mul_pos hp hd))
-    exact hm.trans_eq (by field_simp; ring)
+    exact hm.trans_eq (by field_simp)
   intro ω h
   exact pow_le_pow_left₀ (mul_nonneg hp.le hd.le)
     (by linarith [show 2*d*n < hs2 (matrix ω) from h]) 2
@@ -65,7 +65,7 @@ theorem energy_limit (hd : 1 < d) (z : ℂ) :
   have ht' := ENNReal.tendsto_ofReal ht
   rw [ENNReal.ofReal_zero] at ht'
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ht'
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop d)] with n hn
   apply le_trans (measure_mono (show {ω : Ω n | (4*d + 2*‖z‖^2)*n < ∑ i, energy (shifted z ω i)}
     ⊆ {ω | 2*d*n < hs2 (matrix ω)} from ?_))
@@ -204,7 +204,7 @@ theorem ready (hd : 1 < d) (hz : z ≠ 0) (hγ : 0 < γ) (hε : 0 < ε) :
   have hu := (energy_limit hd z).add (uniform_probability hd (scale_pos R) hz)
   rw [add_zero] at hu
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
   apply le_trans _ (measure_union_le _ _)
   apply measure_mono

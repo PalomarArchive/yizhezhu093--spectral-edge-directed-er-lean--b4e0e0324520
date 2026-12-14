@@ -82,7 +82,7 @@ theorem branchSum_tendsto (hr : 0 < r) (he : 0 < η) (hK : 0 < K) (h : Good K ω
     Tendsto (fun n => branchSum η (iter r η n) b ω) atTop
       (𝓝 (branchSum η (limit r η) b ω)) := by
   apply Tendsto.const_add
-  refine tendsto_finset_sum _ fun i hi => ?_
+  refine tendsto_finsetSum _ fun i hi => ?_
   exact iter_tendsto hr he (by positivity : 0 < 2*K) (h.branch_good hK (mem_range.mp hi))
 
 /-- The limit satisfies the two-sided recursion on every tree obeying

@@ -31,7 +31,7 @@ theorem trans_atom (d q : ℝ) (T : Finset (Fin n)) (ω : Ω n) :
 
 theorem trans_integral (d q : ℝ) (T : Finset (Fin n)) (f : Ω n → ℝ) :
     (∫ ω, f (trans ω) ∂fixed d q T) = ∫ ω, f ω ∂fixed d q T := by
-  rw [integral_fintype _ Integrable.of_finite, integral_fintype _ Integrable.of_finite]
+  rw [integral_fintype Integrable.of_finite, integral_fintype Integrable.of_finite]
   exact Fintype.sum_equiv (Function.Involutive.toPerm trans trans_trans) _ _ fun ω =>
     congrArg (fun x => x • f (trans ω)) (trans_atom d q T ω).symm
 
@@ -92,7 +92,7 @@ theorem row_mgf (d q : ℝ) (T : Finset (Fin n)) (i : Fin n) (r : ℕ) :
   change avg a _ ≤ exp (r + (exp r-1)*load a univ)
   rw [he,avg_product,exp_add,load,mul_sum,exp_sum]
   apply mul_le_mul_of_nonneg_left _ (exp_pos _).le
-  apply prod_le_prod
+  apply prod_le_prod₀
   · intro j _
     exact sum_nonneg fun b _ => mul_nonneg measureReal_nonneg (by unfold g; split <;> positivity)
   · intro j _

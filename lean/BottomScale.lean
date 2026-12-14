@@ -70,7 +70,8 @@ theorem finish_negligible (B : ℝ) :
   have hp : 0 < Real.sqrt n := by positivity
   have he := Real.sq_sqrt (Nat.cast_nonneg (α := ℝ) n)
   field_simp
-  rw [mul_assoc _ (Real.sqrt n) (Real.sqrt n),← sq,he]
+  rw [he]
+  ring
 
 /-- A ready-to-use cost bound at the logarithmic endpoint. -/
 theorem total_cost {A K B ε : ℝ} (hA : 0 ≤ A) (hK : 0 ≤ K) (he : 0 < ε)

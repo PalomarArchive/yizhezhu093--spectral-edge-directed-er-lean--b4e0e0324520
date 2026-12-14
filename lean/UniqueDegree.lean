@@ -101,7 +101,7 @@ theorem charge_bound (h : Params d q n) (hm : exp (2+(exp 2-1)*q) ≤ Real.sqrt 
   let f := fun _ : Fin n => scoreRow (n := n)
   have hmean : (∫ ω, rowSum f ω ∂P) ≤ (cap d+1)*n := by
     unfold rowSum
-    rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+    rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
     refine (sum_le_sum (fun i _ => row_m1 h hm ht i)).trans ?_
     rw [sum_add_distrib,← sum_filter,show univ.filter (fun i => i ∈ T) = T by ext; simp,
       sum_const,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,nsmul_eq_mul]

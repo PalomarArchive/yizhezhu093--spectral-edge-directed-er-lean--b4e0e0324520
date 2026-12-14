@@ -25,7 +25,7 @@ theorem real_tests (hw : Weak d μ) {R : ℝ} (hR : 0 < R) (g : ℂ → ℝ)
   have he : (∫ w, f w ∂μ) = ((∫ w, g w ∂μ) + R) / (2*R) := by
     unfold f
     rw [integral_div, integral_add hgi (integrable_const _),
-      integral_const, measureReal_univ_eq_one, one_smul]
+      integral_const, probReal_univ, one_smul]
   have he' {n : ℕ} (hn : 0 < n) (ω : Ω n) :
       average f ω = (average g ω + R) / (2*R) := by
     unfold average f
@@ -33,10 +33,9 @@ theorem real_tests (hw : Weak d μ) {R : ℝ} (hR : 0 < R) (g : ℂ → ℝ)
       Fintype.card_fin, nsmul_eq_mul]
     have hp : (n : ℝ) ≠ 0 := by positivity
     field_simp
-    ring
   have hlim := hw f hf hb (ε/(2*R)) (div_pos hε h2)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
   apply measure_mono
   intro ω h
@@ -61,7 +60,7 @@ theorem complex_tests (hw : Weak d μ) : StrongTests d μ := by
   have ht := h.add g
   rw [add_zero] at ht
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ht
-    (fun _ => zero_le _) ?_
+    (fun _ => zero_le) ?_
   intro n
   apply le_trans _ (measure_union_le _ _)
   apply measure_mono

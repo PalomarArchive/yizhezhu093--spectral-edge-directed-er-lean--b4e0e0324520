@@ -159,7 +159,7 @@ lemma edge_product (hx : 0 < x) (hy : 0 < y) (a : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [edgeNumerator, edgeBlock, scale, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring_nf <;> simp [Complex.I_sq]
+    field_simp <;> ring_nf <;> simp [Complex.I_sq] <;> ring
 
 theorem restored_inverse (hx : 0 < x) (hy : 0 < y) (a : ℝ) :
     (edgeBlock x y a)⁻¹ = (scale x y a : ℂ)⁻¹ • edgeNumerator x y a := by
@@ -212,8 +212,7 @@ theorem pair_weight (hU : 0 < U) (hV : 0 < V) (r : ℝ) :
   rw [div_eq_div_iff hp.ne' hq.ne']
   unfold scale
   field_simp
-  ring_nf
-  simp
+  ring
 
 /-- The scalar Schur equation at one endpoint gives an exact unit
 budget. The finite incident set can be empty. -/

@@ -63,7 +63,7 @@ theorem phase_potential (A : Matrix (Fin m) (Fin m) ℂ) (hm : 0 < m) (hr : 0 < 
   have hn : ∀ i ∈ Finset.univ, singular B i ≠ 0 :=
     Finset.prod_ne_zero_iff.mp ((pow_pos hr m).trans_le hd).ne'
   have hh := Real.log_le_log (pow_pos hr m) hd
-  rw [Real.log_pow,Real.log_prod _ _ hn,mul_comm] at hh
+  rw [Real.log_pow,Real.log_prod hn,mul_comm] at hh
   rw [Jacobi.potential,le_div_iff₀ (by positivity : (0:ℝ) < m)]
   exact hh.trans (Finset.sum_le_sum fun i hi => Regularized.lower η (hn i hi))
 

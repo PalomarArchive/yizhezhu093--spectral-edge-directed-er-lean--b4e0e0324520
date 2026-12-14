@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 namespace SpectralEdge.Hole
 open MeasureTheory Filter Topology Metric
 noncomputable section
+set_option maxHeartbeats 800000
 
 def L (μ : Measure ℂ) (w : ℂ) := ∫ v, Real.log ‖w-v‖ ∂μ
 def G (μ : Measure ℂ) (w : ℂ) := ∫ v, (w-v)⁻¹ ∂μ
@@ -19,7 +20,7 @@ private lemma away (hzero : μ (ball z ε) = 0) (hw : w ∈ ball z ε) :
   have hp : 0 < δ := half_pos (sub_pos.mpr (mem_ball.mp hw))
   have h : ∀ᵐ v ∂μ, v ∉ ball z ε := by
     rw [ae_iff]
-    simpa using hzero
+    simpa only [not_not, Set.setOf_mem_eq] using hzero
   refine ⟨δ, hp, ?_⟩
   filter_upwards [h] with v hv
   intro x hx
@@ -117,9 +118,10 @@ theorem G_diff (hzero : μ (ball z ε) = 0) (hw : w ∈ ball z ε) :
       (norm_ne_zero_iff.mp (hd.trans_le (hv x hx)).ne')
   exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (F := fun x v : ℂ => (x-v)⁻¹) (F' := fun x v : ℂ => (-1:ℂ)/(x-v)^2)
-    hd (Eventually.of_forall fun x => (hm x).aestronglyMeasurable)
+    (ball_mem_nhds w hd) (Eventually.of_forall fun x => (hm x).aestronglyMeasurable)
     (inv_int hzero hw) (hm' w).aestronglyMeasurable hb (integrable_const _) hf).2.differentiableAt
 
+set_option maxHeartbeats 2000000 in
 /-- Directional differentiation of the potential along an affine line. -/
 theorem along (hR : ∀ᵐ v ∂μ, ‖v‖ ≤ R) (hzero : μ (ball z ε) = 0)
     {f : ℝ → ℂ} {p : ℂ} {a : ℝ} (hf : ∀ t, HasDerivAt f p t) (hw : f a ∈ ball z ε) :
@@ -144,21 +146,23 @@ theorem along (hR : ∀ᵐ v ∂μ, ‖v‖ ≤ R) (hzero : μ (ball z ε) = 0)
     intro t ht
     exact log_norm_deriv ((hf t).sub_const v)
       (norm_ne_zero_iff.mp (hd.trans_le (hv _ (hb ht))).ne')
-  have H := (hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (F := fun (t : ℝ) v => Real.log ‖f t - v‖) (F' := fun t v => (p/(f t - v)).re)
-    hρ (Eventually.of_forall fun t => (hm t).aestronglyMeasurable)
-    (integrable hR hzero hw) (hm' a).aestronglyMeasurable h₁ (integrable_const _) h₂).2
+  have H : HasDerivAt (fun t => ∫ v, Real.log ‖f t - v‖ ∂μ) (∫ v, (p/(f a-v)).re ∂μ) a :=
+    (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+      (𝕜 := ℝ) (E := ℝ) (s := ball a ρ) (bound := fun _ => ‖p‖ / δ)
+      (F := fun (t : ℝ) v => Real.log ‖f t - v‖) (F' := fun t v => (p/(f t - v)).re)
+      (ball_mem_nhds a hρ) (Eventually.of_forall fun t => (hm t).aestronglyMeasurable)
+      (integrable hR hzero hw) (hm' a).aestronglyMeasurable h₁ (integrable_const (‖p‖ / δ)) h₂).2
   have h₃ : (∫ v, (p/(f a-v)).re ∂μ) = (p * G μ (f a)).re := by
     simp only [div_eq_mul_inv]
     exact (integral_re ((inv_int hzero hw).const_mul p)).trans
       (congrArg Complex.re (integral_const_mul p (fun v => (f a-v)⁻¹)))
   rw [h₃] at H
+  unfold L
   exact H
 
 private lemma line_deriv (w p : ℂ) (t : ℝ) :
     HasDerivAt (fun s : ℝ => w + (s : ℂ)*p) p t := by
-  have h : HasDerivAt (fun s : ℝ => (s:ℂ)) 1 t := by
-    simpa using (Complex.ofRealCLM.hasDerivAt (x := t))
+  have h : HasDerivAt (fun s : ℝ => (s:ℂ)) 1 t := Complex.ofRealCLM.hasDerivAt (x := t)
   simpa only [one_mul] using (h.mul_const p).const_add w
 
 /-- Radiality in a ball forces the angular derivative to vanish:
@@ -202,8 +206,9 @@ private lemma real_holomorphic {F : ℂ → ℂ}
   have ht (p : ℂ) : (p * deriv F w).im = 0 := by
     have hd : HasDerivAt F (deriv F w) (w + ((0:ℝ):ℂ)*p) := by
       simpa using (hf w hw).hasDerivAt
-    have hl : HasDerivAt (fun t : ℝ => F (w + (t:ℂ)*p)) (p * deriv F w) 0 :=
-      hd.scomp 0 (line_deriv w p 0)
+    have hl : HasDerivAt (fun t : ℝ => F (w + (t:ℂ)*p)) (p * deriv F w) 0 := by
+      have h1 := (hd.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt 0 (line_deriv w p 0)
+      simpa [Function.comp_def, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul] using h1
     have hi : HasDerivAt (fun t : ℝ => (F (w + (t:ℂ)*p)).im) (p * deriv F w).im 0 :=
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt 0 hl
     have hin : ∀ᶠ t : ℝ in 𝓝 0, w + (t:ℂ)*p ∈ ball z ε :=
@@ -222,7 +227,6 @@ theorem cauchy_constant (hR : ∀ᵐ v ∂μ, ‖v‖ ≤ R) (hzero : μ (ball z
   refine ⟨(z * G μ z).re, fun w hw => ?_⟩
   have he := real_holomorphic (F := fun x => x * G μ x)
     (fun x hx => differentiableAt_id.mul (G_diff hzero hx)) hm hw (mem_ball_self hε)
-  dsimp only at he
   rw [he]
   exact Complex.ext rfl (hm _ (mem_ball_self hε))
 
@@ -249,7 +253,6 @@ private lemma radial_segment {a k : ℝ} (hR : ∀ᵐ v ∂μ, ‖v‖ ≤ R)
     have he : (w-z) * G μ (f t) = (k:ℂ) * ((w-z)/f t) := by
       rw [← hk _ hh]
       field_simp
-      ring
     rw [he, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul,
       sub_zero, sub_self] at hl
     exact hl

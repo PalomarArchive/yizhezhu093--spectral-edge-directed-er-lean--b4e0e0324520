@@ -140,7 +140,7 @@ theorem rows_child (he : 0 < η) (z : ℂ) {a : Letter} (hv : v++[a] ∈ ball τ
     cases ha : active (v++[a]) <;> simp [which, ha, phase]
   rw [if_neg (hne _), ← add_assoc] at hf
   rw [if_neg (hne _), hconj] at ht
-  exact ⟨hf, by simpa only [add_zero] using ht⟩
+  exact ⟨hf, by simpa only [add_zero, Bool.not_true] using ht⟩
 
 theorem energy_le (he : 0 < η) (z : ℂ) :
     let a := coord ℓ (column ω i η z)

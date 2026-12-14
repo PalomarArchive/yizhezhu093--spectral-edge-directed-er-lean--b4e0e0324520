@@ -51,6 +51,9 @@ lemma H_deriv {f : ℝ → ℝ} {t v : ℝ} (h : HasDerivAt f v t)
     HasDerivAt (fun z => H (f z)) (dH (f t)*v) t := by
   have hc := h.const_sub (1:ℝ)
   have hd := (hc.mul (hc.log (sub_pos.mpr hl).ne')).sub (h.mul (h.log hp.ne'))
+  have hfun : (fun z => H (f z)) = (fun x => 1 - f x) * (fun y => log (1 - f y)) - f * (fun y => log (f y)) := by
+    ext z; simp [H]
+  rw [hfun]
   convert hd using 1
   unfold dH
   field_simp [hp.ne', (sub_pos.mpr hl).ne']
@@ -61,8 +64,10 @@ lemma dH_deriv {f : ℝ → ℝ} {t v : ℝ} (h : HasDerivAt f v t)
     HasDerivAt (fun z => dH (f z)*v) (v^2 / (1-f t) - v^2 / f t) t := by
   have hd := (((h.log hp.ne').const_sub (-2:ℝ)).sub
     ((h.const_sub (1:ℝ)).log (sub_pos.mpr hl).ne')).mul_const v
+  have hfun : (fun z => dH (f z) * v) = fun y => ((-2 - log (f y)) - log (1 - f y)) * v := by
+    ext y; simp [dH]
+  rw [hfun]
   convert hd using 1
-  dsimp
   ring
 
 theorem tangent_of_second (f g h : ℝ → ℝ)
@@ -102,9 +107,9 @@ theorem simplex_tangent (x y : ι → ℝ)
   have h := tangent_of_second
     (fun t => ∑ i, H (z t i)) (fun t => ∑ i, dH (z t i) * v i)
     (fun t => ∑ i, (v i ^ 2 / (1-z t i) - v i ^ 2 / z t i))
-    (fun t ht => HasDerivAt.sum (A := fun i u => H (z u i))
+    (fun t ht => HasDerivAt.fun_sum
       (fun i _ => H_deriv (dz t i) (interior t ht i).1 (interior t ht i).2))
-    (fun t ht => HasDerivAt.sum (A := fun i u => dH (z u i) * v i)
+    (fun t ht => HasDerivAt.fun_sum
       (fun i _ => dH_deriv (dz t i) (interior t ht i).1 (interior t ht i).2))
     (fun t ht => simplex_hessian (z t) v (fun i => (interior t ht i).1)
       (fun i => (interior t ht i).2) (hz t) hv)

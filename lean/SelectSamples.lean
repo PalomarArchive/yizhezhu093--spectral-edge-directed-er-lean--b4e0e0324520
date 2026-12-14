@@ -35,7 +35,8 @@ theorem select {A : ∀ n, Set (Ω n)}
     by_contra! h
     have hsub : A n ⊆ {ω | ENNReal.ofReal (scale j) ≤ ρ (failure X g (scale j) n ω)} :=
       fun ω hω => h ω hω
-    have hh := (mul_le_mul_of_nonneg_left (ha.le.trans (measure_mono hsub)) (zero_le (ENNReal.ofReal (scale j))))
+    have hh := mul_le_mul_of_nonneg_left (ha.le.trans (measure_mono hsub))
+      (zero_le (a := ENNReal.ofReal (scale j)))
     exact (not_lt.mpr (hh.trans (mul_meas_ge_le_lintegral
       (measurable_of_countable _) _))) hb
   choose s hs hω using hchoose
@@ -43,12 +44,13 @@ theorem select {A : ∀ n, Set (Ω n)}
   have hst : Tendsto s atTop atTop := tendsto_atTop_mono hs tendsto_id
   obtain ⟨t,ht',hst'⟩ := strictMono_subseq_of_tendsto_atTop hst
   have htm : TendstoInMeasure ρ (fun j => X (s j) (x j)) atTop g := by
+    rw [tendstoInMeasure_iff_dist]
     intro ε hε
     have hh := tendsto_nhdsWithin_iff.mp scale_limit |>.1
     have hl := ENNReal.tendsto_ofReal hh
     rw [ENNReal.ofReal_zero] at hl
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hl
-      (Eventually.of_forall (fun _ => zero_le _))
+      (Eventually.of_forall (fun _ => zero_le))
     filter_upwards [hh.eventually_lt_const hε] with j hj
     refine (measure_mono ?_).trans (he j).le
     intro z hz

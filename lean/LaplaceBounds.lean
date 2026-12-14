@@ -57,6 +57,7 @@ lemma pointwise_lower (hs : 0 < s) (ht : 0 < t) (ha : 0 < a) (hat : 2 ≤ a*t)
       have hr : a*U / (1 + a*U) ≤ cap a U := rational_cap _ (mul_nonneg ha.le hU)
       have he : 1 - a*U / (1 + a*U) = 1 / (1 + a*U) := by
         field_simp
+        ring
       linarith only [hr, he]
     refine (mul_le_of_le_one_right h0 (cap_le_one _ _)).trans (h2.trans ?_)
     refine le_trans ?_ (rational_cap _ (mul_nonneg ht.le hx))
@@ -82,11 +83,12 @@ lemma product_mean (ha : 0 < a) (hb : 0 < b) :
   have hc : Integrable (fun _ : L.Ω => (1 : ℝ)) L.P := integrable_const _
   have hI : Integrable (fun ω => 1 - cap a (L.U ω)) L.P := hc.sub (L.intU ha)
   have hm : Measurable (fun v : ℝ => 1 - cap a v) := measurable_const.sub (cap_meas a)
-  have hp := (L.independent.comp hm (cap_meas b)).integral_mul_of_integrable hI (L.intV hb)
+  have hp := (L.independent.comp hm (cap_meas b)).integral_fun_mul_eq_mul_integral
+    hI.aestronglyMeasurable (L.intV hb).aestronglyMeasurable
   have he : (∫ ω, cap a (L.U ω) ∂L.P) = L.y a := (L.same.comp (cap_meas a)).integral_eq
   refine hp.trans ?_
   change ((∫ ω, 1 - cap a (L.U ω) ∂L.P) * L.y b) = _
-  rw [integral_sub hc (L.intU ha), integral_const, measureReal_univ_eq_one, one_smul, he]
+  rw [integral_sub hc (L.intU ha), integral_const, probReal_univ, one_smul, he]
 
 theorem upper (hs : 0 < s) (ht : 0 < t) (ha : 0 < a) :
     L.u t ≤ (1 - L.y a) * L.y (t/s) + t*a := by
@@ -95,7 +97,7 @@ theorem upper (hs : 0 < s) (ht : 0 < t) (ha : 0 < a) :
   have h := integral_mono (L.intX hs ht) (hi.add hc) (fun ω =>
     pointwise_upper hs ht ha (L.nonnegU ω) (L.nonnegV ω))
   simp only [Pi.add_apply] at h
-  rw [integral_add hi hc, integral_const, measureReal_univ_eq_one, one_smul,
+  rw [integral_add hi hc, integral_const, probReal_univ, one_smul,
     product_mean L ha (div_pos ht hs)] at h
   exact h
 

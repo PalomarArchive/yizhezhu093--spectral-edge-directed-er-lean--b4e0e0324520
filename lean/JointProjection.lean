@@ -62,7 +62,7 @@ theorem root (i : Bool) {F : ℝ} (hf : (∫ ω, A.val i ω ∂A.P) = F) :
   measurable := fun k => (coord_meas i).comp (A.marked.measY k)
   iid := A.marked.iid.comp (fun _ => coord i) (fun _ => coord_meas i)
   independent := A.marked.independent.comp measurable_id
-    (measurable_pi_lambda (fun (y : ℕ → Vec) (k : ℕ) => coord i (y k))
+    (measurable_pi_iff.mpr
       (fun k => (coord_meas i).comp (measurable_pi_apply k)))
   radial := hf
 

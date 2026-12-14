@@ -133,7 +133,7 @@ theorem lower_tail [IsProbabilityMeasure μ] (hs : Sorted L)
   have hbad := hw.2 (cutoff r) (cutoff_continuous r) (cutoff_bounds r)
     (c / 2) (half_pos hc)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hbad
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop j, hj] with n hn hjn
   apply measure_mono
   intro ω hω
@@ -176,7 +176,7 @@ theorem spectral_edge [IsProbabilityMeasure μ]
   have hlim := hlo.add (hu ε hε)
   rw [add_zero] at hlim
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop j] with n hn
   apply le_trans _ (measure_union_le _ _)
   apply measure_mono
@@ -199,7 +199,7 @@ theorem spectral_edge_in_measure [IsProbabilityMeasure μ]
   intro ε hε
   have hlim := spectral_edge hR hs hw hu hsupp j hj (ε/2) (half_pos hε)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards with n
   apply measure_mono
   intro ω hω
@@ -237,7 +237,7 @@ theorem positive_proportion [IsProbabilityMeasure μ]
   have hbad := hw.2 (cutoff r) (cutoff_continuous r) (cutoff_bounds r)
     (c / 2) (half_pos hc)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hbad
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards with n
   apply measure_mono
   intro ω hω

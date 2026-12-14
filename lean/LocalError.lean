@@ -33,7 +33,7 @@ theorem lower (hx : ∀ ω, |X ω| ≤ B) (hy : ∀ τ, |Y τ| ≤ B)
         · refine mul_le_mul_of_nonneg_right ?_ (A.nonneg ω τ)
           dsimp [Z]
           linarith [(abs_le.mp (hm τ ω h)).1]
-        · simp [K, indicator_of_not_mem h]
+        · simp [K, indicator_of_notMem h]
   have h := integral_mono (((iy.add (integrable_const B)).sub
     (((integrable_const 1).sub A.int_mass).const_mul (2*B))).sub ie) (A.fold Z).1 hp
   have hu : (∫ ω, Z ω * (∫ τ, A.K ω τ ∂Q) ∂P) ≤ (∫ ω, X ω ∂P) + B := by
@@ -42,7 +42,7 @@ theorem lower (hx : ∀ ω, |X ω| ≤ B) (hy : ∀ τ, |Y τ| ≤ B)
     refine (integral_mono (μ := P) Integrable.of_finite Integrable.of_finite hl).trans_eq ?_
     unfold Z
     rw [integral_add Integrable.of_finite Integrable.of_finite, integral_const,
-      measureReal_univ_eq_one, one_smul]
+      probReal_univ, one_smul]
   simp only [Pi.add_apply, Pi.sub_apply] at h
   rw [(A.fold Z).2] at h
   have h' := h.trans hu
@@ -53,7 +53,7 @@ theorem lower (hx : ∀ ω, |X ω| ≤ B) (hy : ∀ τ, |Y τ| ≤ B)
   rw [integral_sub i3 ie, integral_sub i1 i2,
     integral_add iy (integrable_const B), integral_const_mul,
     integral_sub (integrable_const 1) A.int_mass] at h'
-  simp only [integral_const, measureReal_univ_eq_one, one_smul] at h'
+  simp only [integral_const, probReal_univ, one_smul] at h'
   linarith only [h']
 
 theorem estimate (hx : ∀ ω, |X ω| ≤ B) (hy : ∀ τ, |Y τ| ≤ B)

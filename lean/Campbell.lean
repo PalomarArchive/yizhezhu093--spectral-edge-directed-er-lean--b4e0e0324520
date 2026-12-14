@@ -40,8 +40,8 @@ theorem marks_swap (h : PoissonRoot S F) {k : ℕ} (σ : Equiv.Perm (Fin k)) :
     IdentDistrib (fun ω (i : Fin k) => S.Y i.val ω)
       (fun ω (i : Fin k) => S.Y (σ i).val ω) S.P S.P := by
   have hm (i : Fin k) := (h.measurable i.val).aemeasurable (μ := S.P)
-  refine ⟨(measurable_pi_lambda _ (fun i : Fin k => h.measurable i.val)).aemeasurable,
-    (measurable_pi_lambda _ (fun i => h.measurable (σ i).val)).aemeasurable, ?_⟩
+  refine ⟨(measurable_pi_iff.mpr (fun i : Fin k => h.measurable i.val)).aemeasurable,
+    (measurable_pi_iff.mpr (fun i => h.measurable (σ i).val)).aemeasurable, ?_⟩
   have hi := h.iid.precomp (Fin.val_injective (n := k))
   rw [(iIndepFun_iff_map_fun_eq_pi_map hm).mp hi,
     (iIndepFun_iff_map_fun_eq_pi_map (fun i => hm (σ i))).mp (hi.precomp σ.injective)]
@@ -83,6 +83,7 @@ theorem product_int (S : Moment.Samples d s η) (hs : 0 < s) (hη : 0 < η)
   apply (integrable_const ((1 / η) * C)).mono'
     (hx.mul (hf.comp ((hA.comp measurable_fst).add hx))).aestronglyMeasurable
   exact Eventually.of_forall fun p => by
+    change ‖S.X p.2 * f (A p.1 + S.X p.2)‖ ≤ 1 / η * C
     rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (S.x_nonneg hs p.2)]
     exact mul_le_mul (S.x_bound hs hη _ (S.u_lower _)) (hb _) (abs_nonneg _)
       (by positivity)
@@ -98,7 +99,7 @@ theorem fresh_mark (h : PoissonRoot S F) (hs : 0 < s) (hη : 0 < η)
   have hA : Measurable A := measurable_const.add
     ((Finset.range n).measurable_sum (f := S.Y) (fun i _ => h.measurable i))
   have hi : IndepFun A (S.Y n) S.P := by
-    have hi' := h.iid.indepFun_finset_sum_of_not_mem h.measurable
+    have hi' := h.iid.indepFun_finsetSum_of_notMem h.measurable
       (show n ∉ Finset.range n by simp)
     have he : A = (fun x : ℝ => η + x) ∘ (∑ i ∈ Finset.range n, S.Y i) := by
       ext ω
@@ -142,13 +143,14 @@ theorem count_mixture (h : PoissonRoot S F) (g : ℝ → ℝ) (hg : Measurable g
   have hψ : Measurable ψ := hg.comp (measurable_const.add
     ((Finset.range n).measurable_sum (f := fun i (z : ℕ → ℝ) => z i)
       (fun i _ => measurable_pi_apply i)))
-  have hp := (h.independent.comp hθ hψ).integral_mul'
+  have hp := (h.independent.comp hθ hψ).integral_fun_mul_eq_mul_integral
     (hθ.comp S.measN).aestronglyMeasurable
-    (hψ.comp (measurable_pi_lambda _ h.measurable)).aestronglyMeasurable
-  have he : θ ∘ S.N = (A n).indicator (fun _ => (1 : ℝ)) := by
-    ext ω
-    simp [Function.comp, θ, Set.indicator_apply, A]
-  rw [he, integral_indicator_const _ (hA n), smul_eq_mul, mul_one] at hp
+    (hψ.comp (measurable_pi_iff.mpr h.measurable)).aestronglyMeasurable
+  have he : ∀ ω, θ (S.N ω) = (A n).indicator (fun _ => (1 : ℝ)) ω := by
+    intro ω
+    by_cases hn : S.N ω = n <;> simp [θ, A, hn]
+  simp only [Function.comp_apply, he] at hp
+  rw [integral_indicator_const _ (hA n), smul_eq_mul, mul_one] at hp
   refine hp.symm.trans ?_
   rw [← integral_indicator (hA n)]
   apply integral_congr_ae
@@ -157,7 +159,7 @@ theorem count_mixture (h : PoissonRoot S F) (g : ℝ → ℝ) (hg : Measurable g
     by_cases he : ω ∈ A n
     · rw [Set.indicator_of_mem he, Set.indicator_of_mem he, one_mul, S.sum_U ω,
         show S.N ω = n from he]
-    · rw [Set.indicator_of_not_mem he, Set.indicator_of_not_mem he, zero_mul]
+    · rw [Set.indicator_of_notMem he, Set.indicator_of_notMem he, zero_mul]
 
 /-- The Poisson probabilities exactly absorb the number of choices of a mark. -/
 theorem count_recursion (h : PoissonRoot S F) (n : ℕ) :
@@ -167,7 +169,6 @@ theorem count_recursion (h : PoissonRoot S F) (n : ℕ) :
   have hc : ((n+1 : ℕ) : ℝ) ≠ 0 := by positivity
   have hn : (n.factorial : ℝ) ≠ 0 := by positivity
   field_simp
-  ring
 
 /-- Sum over the possible choices of a distinguished mark before averaging over n. -/
 theorem fixed_count (h : PoissonRoot S F) (hs : 0 < s) (hη : 0 < η)
@@ -183,11 +184,13 @@ theorem fixed_count (h : PoissonRoot S F) (hs : 0 < s) (hη : 0 < η)
     have hx : Integrable S.X S.P := by
       simpa using S.x_int hs hη (show (0 : ℝ) < 1 by norm_num)
     have hy : Integrable (S.Y i) S.P := (S.mark_law i).integrable_iff.mp hx
-    simp_rw [mul_comm (S.Y i _)]
-    exact hy.bdd_mul (hf.comp hA).aestronglyMeasurable
-      ⟨C, fun ω => by rw [Real.norm_eq_abs]; exact hb _⟩
+    refine (hy.norm.const_mul (max C 0)).mono'
+      ((h.measurable i).mul (hf.comp hA)).aestronglyMeasurable
+      (Eventually.of_forall fun ω => ?_)
+    rw [norm_mul, Real.norm_eq_abs, mul_comm]
+    exact mul_le_mul_of_nonneg_right ((hb _).trans (le_max_left _ _)) (abs_nonneg (S.Y i ω))
   simp_rw [add_sub_cancel_left, Finset.sum_mul]
-  rw [integral_finset_sum _ (f := fun i ω => S.Y i ω * f (A ω)) (fun i _ => hi i),
+  rw [integral_finsetSum _ (f := fun i ω => S.Y i ω * f (A ω)) (fun i _ => hi i),
     ← fresh_mark h hs hη f hf hb n]
   have he := Finset.sum_congr (rfl : Finset.range (n+1) = Finset.range (n+1))
     (fun i hi => swap_last h f hf n i hi)
@@ -205,10 +208,11 @@ theorem size_bias (h : PoissonRoot S F) (hs : 0 < s) (hη : 0 < η)
   let k (x : ℝ) := ∫ ω', S.X ω' * f (x + S.X ω') ∂S.P
   have hg : Measurable g := (measurable_id.sub measurable_const).mul hf
   have hgi : Integrable (fun ω => g (S.U ω)) S.P := by
-    simp only [g, mul_comm (_ - η)]
-    exact ((u_int S hs hη).sub (integrable_const η)).bdd_mul
-      (hf.comp S.measU).aestronglyMeasurable
-      ⟨C, fun ω => by rw [Real.norm_eq_abs]; exact hb _⟩
+    refine (((u_int S hs hη).sub (integrable_const η)).norm.const_mul (max C 0)).mono'
+      (hg.comp S.measU).aestronglyMeasurable (Eventually.of_forall fun ω => ?_)
+    change ‖(S.U ω - η) * f (S.U ω)‖ ≤ max C 0 * ‖S.U ω - η‖
+    rw [norm_mul, Real.norm_eq_abs, mul_comm]
+    exact mul_le_mul_of_nonneg_right ((hb _).trans (le_max_left _ _)) (abs_nonneg (S.U ω - η))
   have hk : Measurable k := by
     have hx : Measurable (fun p : ℝ × S.Ω => S.X p.2) := (x_meas S).comp measurable_snd
     have hm : Measurable (Function.uncurry (fun x ω => S.X ω * f (x + S.X ω))) :=

@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The spectral edge of sparse directed Erdős–Rényi graphs"
+  description: >-
+    Unconditional Lean 4 formalization of the main results of Coste and Zhu on
+    n × n matrices with independent Ber(d/n) entries for fixed real d > 1:
+    existence and uniqueness of the deterministic limiting empirical spectral
+    measure μ_d (weak convergence in probability against all bounded continuous
+    complex test functions, proving the Ber(d/n) case of Sah–Sahasrabudhe–Sawhney
+    from scratch), exact identification of its topological support with the closed
+    disk of radius √d, rotational invariance, the lower bound μ_d({0}) ≥ exp(-d),
+    convergence in probability of every fixed nonleading eigenvalue modulus |λ_j|
+    (j ≥ 2) to √d, and a positive limiting proportion of eigenvalues outside every
+    smaller disk.
+  authors:
+    - "Simon Coste"
+    - "Yizhe Zhu"
+  responsible_maintainers:
+    - "Yizhe Zhu"
+    - "Simon Coste"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.PR"
+  msc2020:
+    - "60B20"
+    - "05C80"
+    - "15B52"
+
+sources:
+  - title: "The spectral edge of sparse directed Erdős–Rényi graphs"
+    authors:
+      - "Simon Coste"
+      - "Yizhe Zhu"
+    id: "arXiv:2609.18369"
+    type: "article"
+    location: "Theorem 1, Corollary (Spectral edge), eq. (1.6), Sections 4–6"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Accompanying manuscript in manuscript/main3.tex (SHA-256 aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811)."
+  - title: "The limiting spectral law for sparse iid matrices"
+    authors:
+      - "Ashwin Sah"
+      - "Julian Sahasrabudhe"
+      - "Mehtaab Sawhney"
+    id: "arXiv:2310.17635"
+    type: "article"
+    location: "Theorem 1.1 (sparse i.i.d. Ber(d/n) case, fixed d > 1)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      The small-singular-value window estimate and weak convergence of the
+      empirical spectral measure are proved unconditionally in Lean for the
+      i.i.d. Ber(d/n) model (d > 1), adapting the expansion and singular-value
+      walk strategy of Sections 8 and 12–13 without importing external axioms.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Astra 6.3"
+      prompting_notes: >-
+        Lean 4 formalization produced by Astra 6.3, then audited and upgraded
+        to Lean v4.36.0 / Mathlib v4.36.0 with Palomar Challenge/Solution/Comparator
+        packaging.
+
+status:
+  scope: >-
+    Unconditional proof (sole hypothesis 1 < d) of existence and uniqueness of
+    the limiting empirical spectral measure μ_d, Theorem 1 (full disk support
+    and outer radius √d), the spectral-edge corollary for every fixed j ≥ 2,
+    the positive-proportion estimate, rotational invariance, and the zero-atom
+    lower bound exp(-d). The operator-theoretic von Neumann algebra and Brown
+    measure identification of Sections 2–4 and 7 are not formalized; instead,
+    the radial CDF identification is derived directly via finite resolvents and
+    regularized log potentials.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "SpectralEdge.Challenge.unique_limit"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralEdge.Challenge.theorem_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralEdge.Challenge.spectral_edge"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralEdge.Challenge.positive_proportion"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralEdge.Challenge.zero_atom"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SpectralEdge.Challenge.rotational_invariance"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    (1) For the finitely many matrix sizes n < d, the Bernoulli parameter d/n
+    is clipped to min(1, d/n) = 1; this does not affect any n → ∞ limit.
+    (2) The formalization bypasses the paper's von Neumann algebra, affiliated
+    unbounded adjacency operator, and Brown-measure construction (Sections 2–4
+    and Lemma 12), instead establishing weak convergence, rotational invariance,
+    and the tree radial-CDF identity directly from finite-matrix resolvents and
+    log potentials.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Simon Coste"
+    - "Yizhe Zhu"
+  notes: >-
+    Audited for statement/definition fidelity against main3.tex (arXiv:2609.18369),
+    built cleanly on Lean v4.36.0 + Mathlib v4.36.0, and checked with
+    `lake comparator`.

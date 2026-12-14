@@ -52,7 +52,7 @@ private theorem decouple {α β : Type} [MeasurableSpace α] [MeasurableSpace β
 private theorem varying {α β : Type} [MeasurableSpace α] [MeasurableSpace β]
     (n : α → ℕ) (hn : Measurable n) (g : ℕ → α → β)
     (hg : ∀ k, Measurable (g k)) : Measurable (fun z => g (n z) z) := by
-  have hm : Measurable (fun p : α × ℕ => g p.2 p.1) := measurable_from_prod_countable hg
+  have hm : Measurable (fun p : α × ℕ => g p.2 p.1) := measurable_from_prod_countable_left hg
   exact hm.comp (measurable_id.prodMk hn)
 
 theorem total_measurable (η : Vec) (hn : Measurable N) (hy : ∀ i, Measurable (Y i)) :
@@ -69,7 +69,7 @@ private theorem mixture (h : Marked P d N Y V) (g : ℕ → (ℕ → Vec) → �
   have hm : Measurable (fun p : ℕ × (ℕ → Vec) => g p.1 p.2) :=
     varying Prod.fst measurable_fst (fun n p => g n p.2)
       (fun n => (hg n).comp measurable_snd)
-  have he := decouple h.measN (measurable_pi_lambda _ h.measY) h.independent _ hm
+  have he := decouple h.measN (measurable_pi_iff.mpr h.measY) h.independent _ hm
   let k (n : ℕ) := ∫⁻ ω, g n (fun i => Y i ω) ∂P
   refine he.trans ?_
   change (∫⁻ ω, k (N ω) ∂P) = _
@@ -88,7 +88,6 @@ private theorem count_recursion (h : Marked P d N Y V) (n : ℕ) :
     have hc : ((n+1 : ℕ) : ℝ) ≠ 0 := by positivity
     have hn : (n.factorial : ℝ) ≠ 0 := by positivity
     field_simp
-    ring
   have hp := congrArg ENNReal.ofReal hr
   rw [ENNReal.ofReal_mul measureReal_nonneg, ENNReal.ofReal_mul h.hd,
     ofReal_measureReal, ofReal_measureReal, ENNReal.ofReal_natCast] at hp
@@ -99,8 +98,8 @@ private theorem exchange (h : Marked P d N Y V) {k : ℕ} (σ : Equiv.Perm (Fin 
     IdentDistrib (fun ω (i : Fin k) => Y i.val ω)
       (fun ω (i : Fin k) => Y (σ i).val ω) P P := by
   have hm (i : Fin k) := (h.measY i.val).aemeasurable (μ := P)
-  refine ⟨(measurable_pi_lambda _ (fun i : Fin k => h.measY i.val)).aemeasurable,
-    (measurable_pi_lambda _ (fun i => h.measY (σ i).val)).aemeasurable, ?_⟩
+  refine ⟨(measurable_pi_iff.mpr (fun i : Fin k => h.measY i.val)).aemeasurable,
+    (measurable_pi_iff.mpr (fun i => h.measY (σ i).val)).aemeasurable, ?_⟩
   have hi := h.iid.precomp (Fin.val_injective (n := k))
   rw [(iIndepFun_iff_map_fun_eq_pi_map hm).mp hi,
     (iIndepFun_iff_map_fun_eq_pi_map (fun i => hm (σ i))).mp (hi.precomp σ.injective)]
@@ -152,9 +151,9 @@ private theorem fresh (h : Marked P d N Y V) (η : Vec)
     (∫⁻ ω, f (partialSum η n (fun j => Y j ω), Y n ω) ∂P) =
       ∫⁻ ω, ∫⁻ ω', f (partialSum η n (fun j => Y j ω), Y 0 ω') ∂P ∂P := by
   let A := fun ω => partialSum η n (fun j => Y j ω)
-  have hA : Measurable A := (partial_meas η n).comp (measurable_pi_lambda _ h.measY)
+  have hA : Measurable A := (partial_meas η n).comp (measurable_pi_iff.mpr h.measY)
   have hi : IndepFun A (Y n) P := by
-    have hi' := h.iid.indepFun_finset_sum_of_not_mem h.measY
+    have hi' := h.iid.indepFun_finsetSum_of_notMem h.measY
       (show n ∉ Finset.range n by simp)
     have he : A = (fun x : Vec => η + x) ∘ (∑ i ∈ Finset.range n, Y i) := by
       funext ω
@@ -182,10 +181,10 @@ private theorem fixed (h : Marked P d N Y V) (η : Vec)
       ((n+1 : ℕ) : ℝ≥0∞) * ∫⁻ ω, ∫⁻ ω',
         f (partialSum η n (fun j => Y j ω), Y 0 ω') ∂P ∂P := by
   let a (i : ℕ) (ω : Ω) := f (partialSum η (n+1) (fun j => Y j ω) - Y i ω, Y i ω)
-  have hm := (partial_meas η (n+1)).comp (measurable_pi_lambda _ h.measY)
+  have hm := (partial_meas η (n+1)).comp (measurable_pi_iff.mpr h.measY)
   have ha (i : ℕ) : Measurable (a i) := hf.comp ((hm.sub (h.measY i)).prodMk (h.measY i))
   unfold removed
-  rw [lintegral_finset_sum _ (f := a) (fun i _ => ha i), ← fresh h η f hf n]
+  rw [lintegral_finsetSum _ (f := a) (fun i _ => ha i), ← fresh h η f hf n]
   have he := Finset.sum_congr (rfl : Finset.range (n+1) = Finset.range (n+1))
     (fun i hi => swap_last h η f hf n i hi)
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at he
@@ -221,7 +220,7 @@ private theorem auxiliary (h : Marked P d N Y V)
   have hk : Measurable k :=
     varying (fun z : Vec × ℕ × (ℕ → Vec) => z.2.1) measurable_snd.fst (fun n z => g n (z.2.2, z.1))
       (fun n => (hg n).comp (measurable_snd.snd.prodMk measurable_fst))
-  exact decouple h.measV (h.measN.prodMk (measurable_pi_lambda _ h.measY))
+  exact decouple h.measV (h.measN.prodMk (measurable_pi_iff.mpr h.measY))
     h.independentV.symm k hk
 
 /-- Marked Poisson deletion formula for nonnegative functions,

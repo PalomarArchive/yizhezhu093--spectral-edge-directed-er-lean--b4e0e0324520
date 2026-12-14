@@ -23,7 +23,7 @@ private theorem draw_uniform (E : Set (Ω n)) (k : ℕ) (S : Finset (Fin n))
     have hp : 0 < ((remaining S).card : ℝ) := Nat.cast_pos.mpr (card_pos.mpr hs)
     rw [draw_step d q k S hs E,div_le_iff₀ hp,mul_comm δ,← nsmul_eq_mul,← sum_const]
     refine sum_le_sum fun i hi => ?_
-    have hc := card_insert_of_not_mem (mem_sdiff.mp hi).2
+    have hc := card_insert_of_notMem (mem_sdiff.mp hi).2
     exact ih _ (by omega) (fun T hT => h _ (by omega))
 
 theorem bad_limit (hd : 1 < d) (E : ∀ n, Set (Ω n)) (err : ℕ → ℝ)
@@ -44,7 +44,8 @@ theorem bad_limit (hd : 1 < d) (E : ∀ n, Set (Ω n)) (err : ℕ → ℝ)
     refine add_le_add ?_ ?_
     · apply draw_uniform _ (depth n) ∅ (by rw [card_empty]; omega)
       intro T hT
-      exact hn T (by simpa only [card_empty,zero_add] using hT)
+      rw [card_empty, zero_add] at hT
+      exact hn T hT
     · rw [← sub_le_iff_le_add']
       apply le_trans (le_abs_self _)
       rw [abs_sub_comm]

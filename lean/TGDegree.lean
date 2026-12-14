@@ -18,8 +18,7 @@ theorem mem_meas (m : ℕ) (v : Word) : MeasurableSet {τ | v ∈ ball τ m} := 
       (motive := fun w => MeasurableSet {τ | w ∈ ball τ (m+1)}) v (by simp) ?_
     rintro u ⟨b,j⟩ _
     simp only [mem_snoc, Set.setOf_and]
-    exact (ih u).inter ((measurable_pi_apply (u,b)) (show MeasurableSet {x : ℕ | j < x}
-      from Set.to_countable _ |>.measurableSet))
+    exact (ih u).inter (measurableSet_lt measurable_const (measurable_pi_apply (u,b)))
 
 def degree (m : ℕ) (τ : Ω) :=
   (((ball τ m).sup (fun w => max (τ (w,false)) (τ (w,true))) : ℕ) : ℝ)
@@ -79,7 +78,7 @@ theorem degree_bound (hK : 0 < K) (h : Good K τ) (m : ℕ) :
   rw [GoodAt] at h0
   simp only [count_subtree] at h0
   exact (max_le (h0 _) (h0 _)).trans (mul_le_mul_of_nonneg_left
-    (add_le_add_right (Nat.cast_le.mpr (length_le hv)) _) hK.le)
+    (add_le_add_left (Nat.cast_le.mpr (length_le hv)) _) hK.le)
 
 def step (m : ℕ) : ℝ := 1 / ((m:ℝ)+1)
 
@@ -103,9 +102,7 @@ theorem err_limit (hd : 1 < d) (he : 0 < η) :
   have hh := degree_bound hK h m
   dsimp only [step, charge]
   field_simp
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  linarith only [mul_le_mul_of_nonneg_right hh
-    (show 0 ≤ η^4*((m:ℝ)+1) by positivity)]
+  linarith only [hh]
 
 end SpectralEdge.TreeGreen
 end

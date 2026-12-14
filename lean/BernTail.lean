@@ -32,7 +32,7 @@ theorem coefficient_norm (hd : 0 < d) (n k : ℕ) :
   rw [integral_const_mul, integral_add Integrable.of_finite Integrable.of_finite, integral_const,
     measureReal_def, measure_univ, ENNReal.toReal_one, one_smul] at hint
   apply le_of_mul_le_mul_left _ (show 0 < 2*b by positivity)
-  refine le_trans hint (le_trans (add_le_add_right (coefficient_sq hd.le n k) _) ?_)
+  refine le_trans hint (le_trans (add_le_add_left (coefficient_sq hd.le n k) _) ?_)
   change (1 + (k:ℝ)*d) * d^k + d^k ≤ 2*b*((1+(k:ℝ)*d)*b)
   rw [← hb2]
   nlinarith [show 0 ≤ (k:ℝ)*d*b^2 by positivity]
@@ -72,7 +72,7 @@ theorem expected_overhead (hd : 0 < d) (hr : 0 ≤ r) (hs : Real.sqrt d*r < 1)
     (m n : ℕ) :
     (∫ ω, overhead r m ω ∂law d n) ≤ ∑' k, envelope d r (k+m) := by
   unfold overhead
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   have hsum := (summable_nat_add_iff m).mpr (envelope_summable hr hs)
   refine le_trans ?_ (hsum.sum_le_tsum (range (n+1)) (fun k _ => by
     dsimp [envelope]; positivity))
@@ -109,7 +109,7 @@ theorem uniform_approximation (hd : 0 < d) (hr : 0 ≤ r) (hs : Real.sqrt d*r < 
     Tendsto (fun m => ⨆ n, law d n (badTail r ε m n)) atTop (𝓝 0) := by
   have h := ENNReal.tendsto_ofReal ((tendsto_sum_nat_add (envelope d r)).div_const ε)
   rw [zero_div,ENNReal.ofReal_zero] at h
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h (fun _ => zero_le _)
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h (fun _ => zero_le)
     (fun m => iSup_le (badTail_probability hd hr hs hε m))
 
 end

@@ -30,7 +30,7 @@ theorem rotation [IsProbabilityMeasure μ] (hd : 1 < d) (hw : ModelEdge.Weak d �
   intro u hu S hS
   have hm : Measurable (fun w : ℂ => u*w) := by fun_prop
   let ν := μ.map (fun w => u*w)
-  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_map hm.aemeasurable
+  have : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   have hup := ModelEdge.actual_upper hd
   have hμ := LogKernel.support_bound hw hup
   have hν : ∀ᵐ w ∂ν, ‖w‖ ≤ Real.sqrt d + 1 := by

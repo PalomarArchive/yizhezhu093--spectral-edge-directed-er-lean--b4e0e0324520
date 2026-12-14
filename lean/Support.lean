@@ -91,7 +91,7 @@ theorem rotate_into_ball {w z : ℂ} {ε : ℝ} (hrot : rotational μ)
     congr 1
     calc
       _ = u / v * ((‖w‖ : ℂ) * v) := congrArg (u / v * ·) hwv
-      _ = _ := by field_simp; ring
+      _ = _ := by field_simp
   have hx : w ∈ (fun y : ℂ => u/v * y) ⁻¹' ball z ε := by
     change dist (u/v * w) z < ε
     rwa [dist_eq_norm, hm, norm_mul, hu, mul_one, Complex.norm_real, Real.norm_eq_abs]

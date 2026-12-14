@@ -58,7 +58,7 @@ theorem point_loss (hδ : 0 < δ) (hR : 1 ≤ R) (he : 0 < η)
   have hb := ((le_min_iff.mp hη).2).trans (mul_le_mul_of_nonneg_left (not_lt.mp ht) hδ.le)
   suffices h : value η t - Real.log t ≤ δ by
     rw [ENNReal.ofReal_of_nonpos (sub_nonpos.mpr h)]
-    exact zero_le _
+    exact zero_le
   rw [value, ← Real.log_sqrt (by positivity : 0 ≤ t^2+η^2), ← Real.log_abs t]
   have hs : Real.sqrt (t^2+η^2) ≤ |t| + η :=
     Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith [sq_abs t, mul_nonneg ha.le he.le]⟩

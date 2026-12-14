@@ -71,7 +71,7 @@ private theorem count_eq {l : ℕ} {a : ℕ → Fin n} {b : ℕ → Fin n}
     (h : Set.range (fun j : Fin k => a j.val) = Set.range (fun j : Fin l => b j.val)) :
     k = l ∧ ∀ j < k, a j = b j := by
   have eq := (Equiv.ofInjective _ ha.injective).trans
-    ((Equiv.setCongr h).trans (Equiv.ofInjective _ hb.injective).symm)
+    ((Equiv.cast (congrArg (fun S => {x // x ∈ S}) h)).trans (Equiv.ofInjective _ hb.injective).symm)
   have e : k = l := by simpa using Fintype.card_congr eq
   subst l
   exact ⟨rfl, fun j hj => congrFun ((ha.range_inj hb).mp h) ⟨j,hj⟩⟩

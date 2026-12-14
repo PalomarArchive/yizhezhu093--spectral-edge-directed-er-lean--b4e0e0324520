@@ -38,7 +38,7 @@ theorem polynomial_det (A : Sq) (p : ℂ[X]) :
       rw [Multiset.map_cons, Multiset.prod_cons]
       exact hmul _ _ (hlin z) ih
   change P p
-  rw [eq_prod_roots_of_splits_id (IsAlgClosed.splits p)]
+  rw [(IsAlgClosed.splits p).eq_prod_roots]
   exact hmul _ _ (hC _) (hprod _)
 
 theorem reverse_eval (A : Sq) (z : ℂ) :
@@ -123,14 +123,14 @@ theorem at_most_one (n : ℕ) (ω : Ω n) {r : ℝ} (hr : 0 < r)
       rw [prod_eq_zero (mem_erase.mpr ⟨hba,mem_univ _⟩) hfb, zero_mul]
     have hdf (j : Fin n) : Differentiable ℂ (f j) := by unfold f; fun_prop
     have hdW : Differentiable ℂ W :=
-      (Differentiable.finset_prod (f := f) (u := univ.erase a) (fun j _ => hdf j)).mul hH
+      (Differentiable.fun_finsetProd (f := f) (u := univ.erase a) (fun j _ => hdf j)).mul hH
     have hFW : F = fun z => f a z * W z := by
       ext z : 1
       unfold W
       rw [he, product, ← mul_assoc, mul_prod_erase _ (fun j => f j z) (mem_univ a)]
     rw [Metric.mem_closedBall, dist_zero_right] at ha'
     apply hs (t a) ha'
-    rw [hFW, deriv_mul (hdf a (t a)) (hdW (t a)), hfa, hw, mul_zero, zero_mul, add_zero]
+    rw [hFW, deriv_fun_mul (hdf a (t a)) (hdW (t a)), hfa, hw, mul_zero, zero_mul, add_zero]
   · rw [ModelEdge.radius, dif_neg hn]
     positivity
 

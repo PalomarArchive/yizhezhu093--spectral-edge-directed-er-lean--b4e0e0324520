@@ -48,7 +48,7 @@ theorem good_event (hd : 1 < d) {A : ∀ n, Set (Ω n)}
   have hu := h.add (actual_upper hd 1 one_pos)
   rw [add_zero] at hu
   apply hA
-  apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hu (fun _ => zero_le _)
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hu (fun _ => zero_le)
   intro n
   refine (measure_mono ?_).trans (measure_union_le _ _)
   intro ω hω

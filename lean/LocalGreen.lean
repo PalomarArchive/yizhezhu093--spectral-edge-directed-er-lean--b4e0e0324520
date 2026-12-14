@@ -35,7 +35,7 @@ theorem row_energy (A : Mat n) (hη : 0 < η) (i : Doubled n) :
     energy_unit, neg_sq] at h
   have hle := (le_add_of_nonneg_left (energy_nonneg _)).trans_eq h.symm
   rw [le_div_iff₀ (sq_pos_of_pos hη), mul_comm]
-  simpa only [Matrix.mulVec_single_one, energy, Matrix.transpose_apply, Matrix.conjTranspose_apply, norm_star] using hle
+  simpa only [Matrix.mulVec_single_one, energy, Matrix.col_apply, Matrix.conjTranspose_apply, norm_star] using hle
 
 def defect (A : Mat n) (B : Mat m) (J : Cut n m) : Cut n m :=
   H A * J - J * H B

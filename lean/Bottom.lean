@@ -58,7 +58,7 @@ private theorem finite_window (s : Fin n → ℝ) (hs : ∀ i, 0 < s i)
       sum_le_sum_of_subset_of_nonneg hsub fun i _ _ => padding hT (hs i)
     _ ≤ _ := by
       rw [sum_add_distrib,sum_add_distrib,sum_const,hi,nsmul_eq_mul,← sum_div]
-      exact add_le_add (add_le_add_right (h I hi) _) (div_le_div_of_nonneg_right
+      exact add_le_add (add_le_add_left (h I hi) _) (div_le_div_of_nonneg_right
         (sum_le_sum_of_subset_of_nonneg (subset_univ _) fun _ _ _ => sq_nonneg _) hT.le)
 
 private theorem empirical_tail (ω : Ω n) (hd : (shifted z ω).det ≠ 0) (hr : 0 < R) :
@@ -73,7 +73,7 @@ private theorem empirical_tail (ω : Ω n) (hd : (shifted z ω).det ≠ 0) (hr :
       (fun i => singular (shifted z ω) i < Real.exp (-R))) :
       Real.log (singular (shifted z ω) i) ≤ 0 :=
     ((Real.log_lt_iff_lt_exp (hp i)).mpr (mem_filter.mp hi).2).le.trans (neg_nonpos.mpr hr.le)
-  rw [ν, lintegral_smul_measure, lintegral_finset_sum_measure]
+  rw [ν, lintegral_smul_measure, lintegral_finsetSum_measure]
   simp_rw [lintegral_dirac]
   rw [smul_eq_mul,one_div,← inv_mul_eq_div,ENNReal.ofReal_mul (by positivity),
     ENNReal.ofReal_sum_of_nonneg (fun i hi => neg_nonneg.mpr (ht i hi)),sum_filter]

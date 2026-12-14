@@ -53,7 +53,7 @@ theorem Along.endpoint (h : Along L p S) (hs : 0 < s)
       Tendsto (fun t => (1 - S.y (c/t))*S.y (t/k)) f
         (𝓝 (exp (-(d*y)) * (1-exp (-(d*x))))) := by
     have ht := ((hy.comp (hflip c hc)).const_sub 1).mul (hy'.comp (hscale k hk))
-    simpa only [poisson, sub_sub_cancel] using ht
+    simpa only [Function.comp_def, poisson, sub_sub_cancel] using ht
   refine le_antisymm ?_ (le_of_tendsto_of_tendsto
     (htest 2 (2*s) (by norm_num) (by positivity)) hlim (hp.mono (h.lower hs)))
   have hub (c : ℝ) (hc : 0 < c) :

@@ -47,7 +47,6 @@ theorem step {j : ℕ} (hq : 0 < q) (hq' : q < 1) (ht : 1 ≤ t)
         have hu := mul_le_mul_of_nonneg_left hj ht₀.le
         have hv := mul_nonneg (show 0 ≤ (j:ℝ)+1 by positivity) hq₀.le
         field_simp
-        rw [div_le_iff₀ ht₀]
         nlinarith [mul_pos ht₀ hq]
       _ ≤ _ := by gcongr
   apply le_of_mul_le_mul_right _ (show 0 < (((k+j:ℕ):ℝ)+1)*(1-q) by positivity)

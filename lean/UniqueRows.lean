@@ -35,7 +35,7 @@ theorem mass_nonneg (a : Fin n → ℝ) (σ : Row n) : 0 ≤ mass a σ :=
 theorem row_product (d q : ℝ) (T : Finset (Fin n)) (g : Fin n → Row n → ℝ) :
     (∫ ω, ∏ i, g i (fun j => ω (i,j)) ∂fixed d q T) =
       ∏ i, avg (fun j => rate d q T (i,j)) (g i) := by
-  rw [integral_fintype _ Integrable.of_finite]
+  rw [integral_fintype Integrable.of_finite]
   unfold avg
   rw [Fintype.prod_sum]
   refine Fintype.sum_equiv (Equiv.curry _ _ _) _ _ ?_
@@ -66,7 +66,7 @@ private theorem prob_no_hit (a : Fin n → ℝ) (S : Finset (Fin n)) :
     · have hh : hits S σ = 0 := by
         rw [hits,card_eq_zero]
         ext j
-        simp only [mem_filter,not_mem_empty,iff_false]
+        simp only [mem_filter,notMem_empty,iff_false]
         exact fun he => h ⟨j,he⟩
       rw [if_pos hh]
       exact (prod_eq_one fun j _ => if_neg (fun e => h ⟨j,e⟩)).symm

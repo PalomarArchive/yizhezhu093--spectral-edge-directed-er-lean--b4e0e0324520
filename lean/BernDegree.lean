@@ -64,7 +64,7 @@ private theorem shift_one (d : ℝ) (S : Finset (Fin n)) :
     simpa using sum_mul_sq_le_sq_mul_sq T (fun _ => (1:ℝ))
       (fun j => minor d S (insert j S) ω)
   apply (integral_mono Integrable.of_finite Integrable.of_finite h).trans
-  rw [integral_const_mul, integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_const_mul, integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   let b := ((S.card+1).factorial:ℝ) * (prob d n)^S.card
   have hb : 0 ≤ b := mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (prob_nonneg d n) _)
   refine le_trans (b := T.card * ∑ _j ∈ T, b) ?_ ?_
@@ -78,7 +78,7 @@ private theorem shift_one (d : ℝ) (S : Finset (Fin n)) :
       exact mem_singleton.mpr ((mem_insert.mp (mem_sdiff.mp hi).1).resolve_right
         (mem_sdiff.mp hi).2)
     have hm := minor_sq d hx
-    rwa [card_insert_of_not_mem hj'] at hm
+    rwa [card_insert_of_notMem hj'] at hm
   · rw [sum_const,nsmul_eq_mul,← mul_assoc,← sq]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _) ht _) hb
 
@@ -125,7 +125,7 @@ theorem core_shift_ortho (d : ℝ) (n k : ℕ) :
     have ht := (mem_powersetCard.mp hT).2
     rw [he,ht] at hs
     omega
-  simp_rw [mul_sum, integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  simp_rw [mul_sum, integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   exact sum_eq_zero fun _ _ => minor_ortho d hst _ _
 
 end

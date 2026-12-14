@@ -136,7 +136,7 @@ theorem two_stage_limit {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)]
   have h4 := ENNReal.tendsto_ofReal (h3.add h2)
   simp only [ENNReal.toReal_zero,zero_add,ENNReal.ofReal_zero] at h4
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h4
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [h] with n hn
   simpa only [Measure.real, ENNReal.ofReal_toReal (measure_ne_top _ _),Function.comp_apply]
     using ENNReal.ofReal_le_ofReal hn.terminal

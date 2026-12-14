@@ -16,7 +16,7 @@ variable {r η K : ℝ} {k : ℕ} {ω : Ω}
 theorem branchSum_meas {f : Ω → ℝ} (hf : Measurable f) (η : ℝ) (b : Bool) :
     Measurable (branchSum η f b) := by
   have hm : Measurable (fun z : Ω × ℕ => η + ∑ i ∈ range z.2, f (branch (b,i) z.1)) :=
-    measurable_from_prod_countable fun k => measurable_const.add
+    measurable_from_prod_countable_left fun k => measurable_const.add
       ((range k).measurable_sum (f := fun i ω => f (branch (b,i) ω))
         (fun i _ => hf.comp (branch_meas (b,i))))
   exact hm.comp (measurable_id.prodMk (count_meas b))

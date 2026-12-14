@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectralEdge.Challenge.unique_limit",
+    "SpectralEdge.Challenge.theorem_one",
+    "SpectralEdge.Challenge.spectral_edge",
+    "SpectralEdge.Challenge.positive_proportion",
+    "SpectralEdge.Challenge.zero_atom",
+    "SpectralEdge.Challenge.rotational_invariance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

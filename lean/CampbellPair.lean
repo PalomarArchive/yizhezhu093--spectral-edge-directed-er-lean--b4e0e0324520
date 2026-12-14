@@ -42,7 +42,6 @@ private theorem add_mark {u v y : ℝ} (hs : 0 < s)
   have h₃ : 0 < 1 + v/(s+u*v)*y := by positivity
   unfold message
   field_simp
-  left
   ring
 
 private theorem x_meas (S : Moment.Samples d s η) : Measurable S.X :=
@@ -107,9 +106,9 @@ private theorem conditional (h : PoissonRoot S F) (hs : 0 < s) (hη : 0 < η)
     (∫ ω, (S.U ω - η) * g (message s (S.U ω) v) ∂S.P) =
       d * ∫ ω, other S g (message s (S.U ω) v) ∂S.P := by
   let f (u : ℝ) := g (message s (max 0 u) v)
-  have hf : Measurable f :=
-    hg.comp (measurable_const.div
-      (measurable_const.add ((measurable_const.max measurable_id).mul measurable_const)))
+  have hf : Measurable f := by
+    unfold f message
+    fun_prop
   have hf' (u : ℝ) : |f u| ≤ v / s := by
     have hn : 0 ≤ max 0 u := le_max_left _ _
     have ht : 0 ≤ message s (max 0 u) v := by unfold message; positivity

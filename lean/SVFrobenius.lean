@@ -57,7 +57,7 @@ theorem projection_row (M : Mat n m) (ℓ : ℕ) (i : Fin m) :
     energy (projection M ℓ i) ≤ 1 := by
   have he := projection_contract M ℓ (Pi.single i 1)
   rw [mulVec_single_one] at he
-  have hs : (projection M ℓ)ᵀ i = star (projection M ℓ i) := by
+  have hs : col (projection M ℓ) i = star (projection M ℓ i) := by
     funext j
     exact congrArg (fun P : Mat m m => P j i) (projection_hermitian M ℓ).symm
   rw [hs,energy_star] at he

@@ -26,7 +26,7 @@ private theorem id_prod (S T : Finset (Fin n)) (σ : Perm (Fin n)) :
     apply Finset.prod_eq_one
     intro i hi
     obtain ⟨hi',ht⟩ := mem_sdiff.mp hi
-    have hd : σ i = i := Perm.not_mem_support.mp (fun hp =>
+    have hd : σ i = i := Perm.notMem_support.mp (fun hp =>
       (mem_union.mp (he hp)).elim (mem_sdiff.mp hi').2 ht)
     change (1 : Matrix (Fin n) (Fin n) ℂ[X]) (σ i) i = 1
     rw [Matrix.one_apply, if_pos hd]
@@ -129,7 +129,7 @@ theorem coefficient (d : ℝ) (ω : Ω n) (k : ℕ) :
       ((core d (k+1) ω + prob d n * shift d k ω : ℝ) : ℂ) := by
   rw [rev_expand d]
   simp_rw [on_support]
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   simp only [coeff_add, coeff_neg_X, Nat.succ_inj, Finset.sum_add_distrib, core, shift,
     Complex.ofReal_add, Complex.ofReal_sum, Complex.ofReal_mul, mul_add, mul_sum,
     powersetCard_eq_filter, sum_filter,Complex.ofReal_zero, apply_ite Complex.ofReal, mul_ite,

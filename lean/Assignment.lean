@@ -51,7 +51,6 @@ def assignment (he : 0 < η) (hr : 0 < r) (hU : 0 < U) (hV : 0 < V)
     change η * msg r U V + (pair r U V + ∑ i : Fin n, msg r U V * Y i.val) = 1
     rw [← mul_sum, Fin.sum_univ_eq_sum_range]
     have ha := congrArg (fun x => msg r U V * x) hs
-    dsimp only at ha
     linarith only [ha, sum_rule hr hU hV]
   Yp := by
     intro i

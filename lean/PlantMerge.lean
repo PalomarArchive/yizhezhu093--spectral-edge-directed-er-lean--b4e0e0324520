@@ -22,7 +22,7 @@ private theorem rectangle (B : Heavy.Index n → ℝ) (G : Index n → Fin n →
 private theorem grid_tensor (d q : ℝ) (T : Finset (Fin n)) (G : Index n → Fin n → Bool → ℝ) :
     (∫ g, ∏ i, ∏ j, G i j (g i j) ∂gridLaw d q T) =
       ∏ i, ∏ j, ∑ b, atom (intensityAt d q T i) n b * G i j b := by
-  rw [integral_fintype _ Integrable.of_finite]
+  rw [integral_fintype Integrable.of_finite]
   have he (i : Index n) := avg_product (a := fun _ => intensityAt d q T i) (g := G i)
   simp_rw [← he]
   unfold avg
@@ -80,7 +80,7 @@ theorem merged_expected (A : Split d D n) (q : ℝ) (T V C : Finset (Fin n))
   have hf {X : Type} [Fintype X] [MeasurableSpace X] [MeasurableSingletonClass X]
       (P : Measure X) [IsProbabilityMeasure P] (g : Ω n → X → ℝ) :
       (∫ x, ∑ σ, g σ x ∂P) = ∑ σ, ∫ x, g σ x ∂P :=
-    integral_finset_sum _ fun _ _ => Integrable.of_finite
+    integral_finsetSum _ fun _ _ => Integrable.of_finite
   rw [funext he]
   simp_rw [hf,integral_const_mul,merged_tensor d q T V C hd]
 

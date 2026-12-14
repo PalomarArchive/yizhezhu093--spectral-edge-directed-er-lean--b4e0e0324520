@@ -46,7 +46,7 @@ private lemma double_count {w g : Ω × Ω → ℝ} {h : Ω → ℝ} {A : Set Ω
     (((hf.add hs).add hw).add (hb.mul_prod hb)) cmp
   rw [integral_add' hg hg.swap, integral_add' ((hf.add hs).add hw) (hb.mul_prod hb),
     integral_add' (hf.add hs) hw, integral_add' hf hs, integral_fun_fst h,
-    integral_fun_snd h, integral_prod_mul b b, measureReal_univ_eq_one, one_smul] at hi
+    integral_fun_snd h, integral_prod_mul b b, probReal_univ, one_smul] at hi
   have he : (∫ z, (g ∘ Prod.swap) z ∂P.prod P) = ∫ z, g z ∂P.prod P :=
     integral_prod_swap g
   have he' : (∫ ω, b ω ∂P) = P.real A := by
@@ -217,7 +217,7 @@ lemma root (hs : 0 < s) (hη : 0 < η) (hU : ∀ ω, η ≤ L.U ω) :
       simp only [Pi.add_apply]
       linarith only [he ω, mul_nonneg hη.le (L.X_nonneg hs ω)]
     have hi := integral_mono (ha.add hb) hc h
-    rw [integral_add' ha hb, integral_const, measureReal_univ_eq_one, one_smul] at hi
+    rw [integral_add' ha hb, integral_const, probReal_univ, one_smul] at hi
     exact hi
   · let A := {ω | 1 < L.X ω}
     let B := {ω | L.X ω ≤ 1}
@@ -237,7 +237,7 @@ lemma root (hs : 0 < s) (hη : 0 < η) (hU : ∀ ω, η ≤ L.U ω) :
     rw [integral_add' (((hc.indicator hm).add ht).add (ha.indicator hn)) (hb.indicator hn),
       integral_add' ((hc.indicator hm).add ht) (ha.indicator hn),
       integral_add' (hc.indicator hm) ht, integral_indicator_const _ hm, smul_eq_mul,
-      mul_one, integral_const, integral_const, measureReal_univ_eq_one, one_smul, one_smul] at hi
+      mul_one, integral_const, integral_const, probReal_univ, one_smul, one_smul] at hi
     exact hi
 
 /-- Finite-η balance. The two Campbell equalities are for all ordinary

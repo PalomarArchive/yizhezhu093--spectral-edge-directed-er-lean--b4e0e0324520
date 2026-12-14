@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
@@ -237,7 +238,7 @@ theorem tail_pointwise {R : ℝ} (hR : 0 < R) (x : ℝ) :
   · rw [if_pos hsmall]
     split
     · exact le_self_add
-    · exact zero_le _
+    · exact zero_le
   rw [if_neg hsmall, zero_add]
   have hx : 0 < x := (Real.exp_pos _).trans_le (not_lt.mp hsmall)
   rw [absLog, if_neg hx.ne']
@@ -258,7 +259,7 @@ theorem tail_pointwise {R : ℝ} (hR : 0 < R) (x : ℝ) :
       Real.log x ≤ x := by linarith [Real.log_le_sub_one_of_pos hx]
       _ ≤ Real.exp (-R) * x * x := by simpa using mul_le_mul_of_nonneg_right h1 hx.le
       _ = Real.exp (-R) * power 1 x := by unfold power; ring
-  next => exact zero_le _
+  next => exact zero_le
 
 theorem log_tail_integral {R : ℝ} (hR : 0 < R) (h2 : Integrable (power 1) μ) :
     (∫⁻ x, logTail R x ∂μ) ≤ (∫⁻ x, smallLog R x ∂μ) +
@@ -328,12 +329,15 @@ theorem log_uniform_integrability {C : ℝ} (h2 : FiniteMoment P ν 1)
   have ht := (hsmall δ hδ).add hlim
   rw [add_zero] at ht
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ht
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with R hR
   let q (n : ℕ) := P {ω | ENNReal.ofReal δ < ∫⁻ x, smallLog R x ∂(ν n ω)}
   have heq : ε = δ + δ := (add_halves ε).symm
   change _ ≤ limsup q atTop + bound R
-  rw [← limsup_add_const atTop q (bound R) (by isBoundedDefault) (by isBoundedDefault)]
+  have hadd : limsup (fun n => q n + bound R) atTop ≤ limsup q atTop + bound R := by
+    rw [Filter.limsup_eq, Filter.limsup_eq, ENNReal.sInf_add]
+    exact le_iInf₂ fun b hb => sInf_le (hb.mono fun n hn => add_le_add_left hn (bound R))
+  refine le_trans ?_ hadd
   refine limsup_le_limsup ?_
   filter_upwards with n
   rw [heq]
@@ -351,7 +355,7 @@ theorem poisson_factorial (d : ℝ) (r : ℕ) :
     apply Finset.sum_eq_zero
     intro n hn
     simp [f, Nat.descFactorial_of_lt (Finset.mem_range.mp hn)]
-  have hs := (NormedSpace.expSeries_div_hasSum_exp ℝ d).mul_left (d^r * Real.exp (-d))
+  have hs := (NormedSpace.expSeries_div_hasSum_exp d).mul_left (d^r * Real.exp (-d))
   rw [← Real.exp_eq_exp_ℝ, mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one] at hs
   have hshift : HasSum (fun n => f (n+r)) (d^r) := by
     apply hs.congr_fun
@@ -383,7 +387,7 @@ theorem injective_ratio (v : ℕ) :
     rw [sub_zero, one_mul] at hlim
     apply hlim.congr'
     filter_upwards [eventually_gt_atTop v] with n hn
-    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (lt_of_le_of_lt (Nat.zero_le _) hn).ne'
+    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (lt_of_le_of_lt (Nat.zero_le v) hn).ne'
     rw [Nat.descFactorial_succ, Nat.cast_mul, Nat.cast_sub hn.le, pow_succ,
       show 1 - (v : ℝ) / n = ((n : ℝ) - v) / n by rw [sub_div, div_self hn'],
       div_mul_div_comm, mul_comm (n : ℝ) ((n : ℝ)^v)]
@@ -425,7 +429,7 @@ theorem tree_pattern_limit {ι : Type*} (s : Finset ι) (v e : ι → ℕ) (w : 
     Tendsto (fun n => ∑ i ∈ s, w i * (labelingWeight (v i) (e i) n : ℂ))
       atTop (𝓝 (∑ i ∈ s.filter (fun i => v i = e i + 1), w i)) := by
   rw [Finset.sum_filter]
-  apply tendsto_finset_sum
+  apply tendsto_finsetSum
   intro i hi
   have hlim := (tendsto_ofReal_iff.mpr (labeling_limit (h i hi))).const_mul (w i)
   by_cases he : v i = e i + 1

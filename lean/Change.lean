@@ -49,14 +49,17 @@ theorem msgs_meas (R : Vec) : Measurable (fun z : Vec × Vec => messages R z.1 z
 def integrand (i j : Bool) (t : ℝ) (R S V y : Vec) :=
   flow (coord i (messages R S V)) (coord i y) (change i j t (messages R S V) y)
 
-set_option maxHeartbeats 1000000 in
 theorem integrand_meas (i j : Bool) (t : ℝ) (R : Vec) :
     Measurable (fun z : Vec × Vec × Vec => integrand i j t R z.1 z.2.1 z.2.2) := by
   have hm : Measurable (fun z : Vec × Vec × Vec => messages R z.1 z.2.1) :=
     (msgs_meas R).comp (measurable_fst.prodMk (measurable_fst.comp measurable_snd))
   have hy : Measurable (fun z : Vec × Vec × Vec => z.2.2) := measurable_snd.comp measurable_snd
-  exact ((((coord_meas i).comp hm).log.sub ((coord_meas i).comp hy).log).div_const 2).mul
-    ((ch_meas i j t).comp (hm.prodMk hy))
+  have hflow : Measurable (fun p : (ℝ × ℝ) × ℝ => flow p.1.1 p.1.2 p.2) := by
+    unfold flow
+    exact (((measurable_fst.comp measurable_fst).log.sub
+      (measurable_snd.comp measurable_fst).log).div_const 2).mul measurable_snd
+  exact hflow.comp ((((coord_meas i).comp hm).prodMk ((coord_meas i).comp hy)).prodMk
+    ((ch_meas i j t).comp (hm.prodMk hy)))
 
 variable {t a b : ℝ}
 theorem absChange (ht : 0 ≤ t) (ht' : t ≤ 1)

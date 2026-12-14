@@ -41,7 +41,7 @@ private theorem abs_mean (n : ℕ) (f : Ω n → ℝ) (b t c : ℝ)
     simp_rw [sub_sq]
     rw [integral_add Integrable.of_finite Integrable.of_finite,
       integral_sub Integrable.of_finite Integrable.of_finite, integral_mul_const,
-      integral_const_mul, integral_const, measureReal_univ_eq_one, one_smul]
+      integral_const_mul, integral_const, probReal_univ, one_smul]
     change (∫ ω, f ω ^ 2 ∂law d n) - 2*M*b + b^2 ≤ 8*B^2
     change (∫ ω, f ω ^ 2 ∂law d n) ≤ M^2+c*M+1 at hv
     nlinarith
@@ -49,7 +49,7 @@ private theorem abs_mean (n : ℕ) (f : Ω n → ℝ) (b t c : ℝ)
     nlinarith [sq_nonneg (|f ω-b| - 3*B), sq_abs (f ω-b)]
   have hi := integral_mono (μ := law d n) Integrable.of_finite Integrable.of_finite hp
   rw [integral_const_mul, integral_add Integrable.of_finite Integrable.of_finite,
-    integral_const, measureReal_univ_eq_one, one_smul] at hi
+    integral_const, probReal_univ, one_smul] at hi
   rw [mul_assoc 3 c t]
   change _ ≤ 3*B
   exact le_of_mul_le_mul_left (a := 2*(3*B)) (by nlinarith) (by linarith)

@@ -24,7 +24,7 @@ theorem expectation (d : ℝ) :
     (∫ ω, T.count ω ∂law d n) = ((n-1).descFactorial (k-1) : ℝ) *
       (prob d n)^(k-1) * (1-prob d n)^(2*m*n-c) := by
   unfold count
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   have h (a : Labels i k) :
       (∫ ω, (constraints (T.present a) (T.absent a)).indicator (1 : Ω n → ℝ) ω
         ∂law d n) = (prob d n)^(k-1) * (1-prob d n)^(2*m*n-c) := by

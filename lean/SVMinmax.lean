@@ -46,8 +46,9 @@ theorem value_le (M : Mat n m) (i : Fin m) (B : Vec m →ₗ[ℂ] Vec k)
   rcases le_or_gt j i with hj | hj
   · exact mul_le_mul_of_nonneg_right (value_antitone M hj) (Complex.normSq_nonneg _)
   · have he : u j = 0 := by
-      have hlt : ¬j.val < i.val+1 := Nat.not_lt.mpr hj
-      simp [u,extend,hlt]
+      have hlt : ¬j.val < i.val+1 := Nat.not_lt.mpr (Nat.succ_le_of_lt hj)
+      change (if h : j.val < i.val + 1 then y ⟨j.val, h⟩ else 0) = 0
+      exact dif_neg hlt
     simp [he]
 
 /-- The first i coordinates in the right singular basis. -/

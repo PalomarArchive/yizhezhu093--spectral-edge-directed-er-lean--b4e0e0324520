@@ -29,7 +29,7 @@ theorem window_pos_iff (M : Mat n m) (k ℓ : ℕ) :
 
 theorem log_window (M : Mat n m) (h : 0 < window M k ℓ) :
     Real.log (window M k ℓ) = 2 * ∑ i ∈ Ico k ℓ, Real.log (singular M i) := by
-  rw [window, Real.log_prod _ _ (Finset.prod_ne_zero_iff.mp h.ne'), Finset.mul_sum]
+  rw [window, Real.log_prod (Finset.prod_ne_zero_iff.mp h.ne'), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   simp [Real.log_pow]

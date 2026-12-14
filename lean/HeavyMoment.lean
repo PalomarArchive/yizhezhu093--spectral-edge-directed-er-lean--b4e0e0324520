@@ -18,7 +18,7 @@ private theorem product_bound (d q : ℝ) (T : Finset (Fin n)) (g : Index n → 
     (hb : ∀ e, (∑ b, atom (rate d q T e) n b * g e b) ≤ if e ∈ S then B else 1) :
     (∫ ω, ∏ e, g e (ω e) ∂fixed d q T) ≤ B^S.card := by
   rw [tensor]
-  refine (prod_le_prod (fun e _ => sum_nonneg fun b _ =>
+  refine (Finset.prod_le_prod₀ (fun e _ => sum_nonneg fun b _ =>
     mul_nonneg (show 0 ≤ atom _ n b from measureReal_nonneg) (hg e b)) (fun e _ => hb e)).trans_eq ?_
   rw [← prod_filter, show univ.filter (fun e => e ∈ S) = S by ext; simp,prod_const]
 
@@ -85,7 +85,6 @@ theorem fractional (T : Finset (Fin n)) (i : Fin n) :
     push_cast
     have hn := h.n_pos.ne'
     field_simp
-    ring
   · intro e
     by_cases ht : e ∈ touched T i
     · have hs := (mem_filter.mp ht).2.2.2

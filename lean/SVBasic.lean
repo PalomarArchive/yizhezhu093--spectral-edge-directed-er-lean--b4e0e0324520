@@ -113,7 +113,8 @@ def addRow (M : Mat n m) (X : Vec m) : Mat (n+1) m :=
 theorem energy_addRow (M : Mat n m) (X x : Vec m) :
     energy (addRow M X *ᵥ x) = Complex.normSq (X ⬝ᵥ x) + energy (M *ᵥ x) := by
   rw [energy, Fin.sum_univ_succ]
-  simp only [energy, addRow, mulVec, of_apply, Fin.cons_zero, Fin.cons_succ]
+  simp only [energy, addRow, mulVec, of_apply]
+  congr 1
 
 end SpectralEdge.SingularUpdate
 end

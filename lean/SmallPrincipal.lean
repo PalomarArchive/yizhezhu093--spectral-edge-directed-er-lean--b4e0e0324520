@@ -29,7 +29,7 @@ theorem principal_bound (h : Sep z B) (ω : Ω n) (x : Fin n → ℂ)
   have hs' (g : Fin n → ℂ) : ∑ i ∈ S, g i = ∑ j, g (e j) :=
     (congrArg (fun A => ∑ i ∈ A, g i) he'.symm).trans (sum_map _ _ _)
   have ha (j) : (shifted z W *ᵥ v) j = restricted ω z S x (e j) := by
-    rw [restricted,if_pos (he j),hs',shifted,Matrix.sub_mulVec,Matrix.smul_mulVec_assoc,
+    rw [restricted,if_pos (he j),hs',shifted,Matrix.sub_mulVec,Matrix.smul_mulVec,
       Matrix.one_mulVec,Pi.sub_apply,Pi.smul_apply,Matrix.mulVec,dotProduct]
     simp [Bernoulli.matrix,W,v,ite_mul]
   obtain ⟨l,_,rfl⟩ := mem_map.mp (show i ∈ univ.map e by rw [he']; exact hi)

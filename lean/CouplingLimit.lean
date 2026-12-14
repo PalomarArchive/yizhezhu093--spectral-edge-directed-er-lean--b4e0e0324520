@@ -83,7 +83,7 @@ theorem Link.estimate (L : Link P Q R) {X : Ω → ℝ} {Y e : Ξ → ℝ}
     by_cases h : p ∈ L.bad
     · rw [Set.indicator_of_mem h]
       exact hp.trans (le_add_of_nonneg_left (le_min (by positivity) (abs_nonneg _)))
-    · rw [Set.indicator_of_not_mem h, add_zero]
+    · rw [Set.indicator_of_notMem h, add_zero]
       exact le_min hp ((local_bound _ _ (L.good p h)).trans (le_abs_self _))
   have dh : |(∫ p, x p ∂L.joint) - ∫ p, y p ∂L.joint| ≤ ∫ p, g p + b p ∂L.joint := by
     rw [← integral_sub ix iy, ← Real.norm_eq_abs]
@@ -109,7 +109,6 @@ private theorem average_bound {n : ℕ} (hn : 0 < n)
     nsmul_eq_mul, ← Finset.sum_mul]
   apply le_of_eq
   field_simp
-  ring
 
 theorem clipped_limit [IsProbabilityMeasure Q] {e : ℕ → Ξ → ℝ} (hB : 0 ≤ B)
     (he : ∀ m, Measurable (e m)) (hz : ∀ᵐ τ ∂Q, Tendsto (fun m => e m τ) atTop (𝓝 0)) :
@@ -147,7 +146,7 @@ theorem average [IsProbabilityMeasure Q]
   have hb := (hbad m).mul_const (2*B)
   rw [zero_mul] at hb
   filter_upwards [eventually_gt_atTop (0 : ℕ), hb.eventually_lt_const hhalf] with n hn h
-  rw [Real.dist_eq, integral_div, integral_finset_sum _
+  rw [Real.dist_eq, integral_div, integral_finsetSum _
     (fun i _ => bounded_int (hx n i) (bx n i))]
   exact (average_bound hn (fun i => ∫ ω, X n i ω ∂μ n)
     (fun i => (L m n i).failure) (∫ τ, Y τ ∂Q) (∫ τ, clipped B (e m τ) ∂Q) (2*B)
@@ -188,7 +187,6 @@ private theorem tree_bounds (hd : 1 < d) (hr : 0 < r) (hη : 0 < η) :
   have eq : Star.pair r U V / r = r / (r^2+U*V) := by
     unfold Star.pair
     field_simp
-    ring
   rw [eq, div_le_div_iff₀ (by positivity) hη]
   nlinarith [mul_le_mul hu hv hη.le hp.le, sq_nonneg (r-η), sq_nonneg r, sq_nonneg η]
 

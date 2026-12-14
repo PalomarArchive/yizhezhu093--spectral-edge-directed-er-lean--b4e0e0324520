@@ -25,7 +25,7 @@ theorem compact {K : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K]
   have lim (u : C_c(K,ℝ)) :
       Tendsto (fun n => ∫ z, u z ∂P (s n)) atTop (𝓝 (L u.toContinuousMap)) :=
     hL u.toContinuousMap
-  let Λ : C_c(K,ℝ) →ₗ[ℝ] ℝ :=
+  let Λ : C_c(K,ℝ) →ₚ[ℝ] ℝ :=
     { toFun := fun u => L u.toContinuousMap
       map_add' := by
         intro u v
@@ -36,26 +36,32 @@ theorem compact {K : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K]
         intro c u
         apply tendsto_nhds_unique (lim (c • u))
         exact ((lim u).const_mul c).congr' (Eventually.of_forall fun n =>
-          (integral_const_mul c (μ := P (s n)) u).symm) }
-  have hΛ : ∀ u, 0 ≤ u → 0 ≤ Λ u := by
-    intro u hu
-    exact ge_of_tendsto (lim u) (Eventually.of_forall fun _ => integral_nonneg hu)
+          (integral_const_mul c (μ := P (s n)) u).symm)
+      monotone' := by
+        intro u v huv
+        have hpos : 0 ≤ L (v - u).toContinuousMap :=
+          ge_of_tendsto (lim (v - u)) (Eventually.of_forall fun _ => integral_nonneg (sub_nonneg.mpr huv))
+        have hsub : L (v - u).toContinuousMap = L v.toContinuousMap - L u.toContinuousMap := by
+          apply tendsto_nhds_unique (lim (v - u))
+          exact ((lim v).sub (lim u)).congr' (Eventually.of_forall fun n =>
+            (integral_sub (hi n v) (hi n u)).symm)
+        linarith }
   let e : C_c(K,ℝ) := ⟨1, HasCompactSupport.of_compactSpace _⟩
   have he : Λ e = 1 := by
     apply tendsto_nhds_unique (lim e)
     change Tendsto (fun n => ∫ _ : K, (1:ℝ) ∂P (s n)) atTop (𝓝 1)
     simp
-  have hp : IsProbabilityMeasure (RealRMK.rieszMeasure hΛ) := by
+  have hp : IsProbabilityMeasure (RealRMK.rieszMeasure Λ) := by
     constructor
-    have h₁ := RealRMK.le_rieszMeasure_tsupport_subset hΛ
+    have h₁ := RealRMK.le_rieszMeasure_tsupport_subset Λ
       (f := e) (fun _ => ⟨zero_le_one, le_rfl⟩) (Set.subset_univ _)
-    have h₂ := RealRMK.rieszMeasure_le_of_eq_one hΛ
+    have h₂ := RealRMK.rieszMeasure_le_of_eq_one Λ
       (f := e) (fun _ => zero_le_one) isCompact_univ (fun _ _ => rfl)
     simpa [he] using le_antisymm h₂ h₁
   refine ⟨_,hp,s,hs,fun f hf => ?_⟩
   let u : C_c(K,ℝ) := ⟨⟨f,hf⟩, HasCompactSupport.of_compactSpace _⟩
-  change Tendsto (fun n => ∫ z, u z ∂P (s n)) atTop (𝓝 (∫ z, u z ∂RealRMK.rieszMeasure hΛ))
-  rw [RealRMK.integral_rieszMeasure hΛ u]
+  change Tendsto (fun n => ∫ z, u z ∂P (s n)) atTop (𝓝 (∫ z, u z ∂RealRMK.rieszMeasure Λ))
+  rw [RealRMK.integral_rieszMeasure Λ u]
   exact lim u
 
 theorem extract {R : ℝ} (P : ℕ → Measure ℂ) [∀ n, IsProbabilityMeasure (P n)]
@@ -75,11 +81,11 @@ theorem extract {R : ℝ} (P : ℕ → Measure ℂ) [∀ n, IsProbabilityMeasure
     Measurable.dite (f := fun y : D => y) (g := fun _ => ⟨x,h0⟩)
       measurable_id measurable_const hm
   let Q (n : ℕ) := (P n).map proj
-  haveI : ∀ n, IsProbabilityMeasure (Q n) :=
-    fun _ => isProbabilityMeasure_map hproj.aemeasurable
+  have : ∀ n, IsProbabilityMeasure (Q n) :=
+    fun _ => (Measure.isProbabilityMeasure_map_iff hproj.aemeasurable).mpr inferInstance
   obtain ⟨ν,hν,s,hs,ht⟩ := compact Q
   have hv : Measurable (Subtype.val : D → ℂ) := measurable_subtype_coe
-  refine ⟨ν.map Subtype.val,isProbabilityMeasure_map hv.aemeasurable,s,hs,?_,?_⟩
+  refine ⟨ν.map Subtype.val, (Measure.isProbabilityMeasure_map_iff hv.aemeasurable).mpr hν, s, hs, ?_, ?_⟩
   · refine (ae_map_iff hv.aemeasurable (measurableSet_le measurable_norm measurable_const)).mpr ?_
     exact Eventually.of_forall fun y => by simpa only [D, Metric.mem_closedBall, dist_zero_right] using y.property
   intro f hf

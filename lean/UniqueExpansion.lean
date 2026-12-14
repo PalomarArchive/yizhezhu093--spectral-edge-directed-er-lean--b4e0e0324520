@@ -60,11 +60,11 @@ theorem Setup.extra (g : Setup d q δ κ C T) :
   rw [show S.erase h ∪ {h} = S by rw [union_comm,← insert_eq,insert_erase hs],if_pos rfl]
   have he : counted (S.erase h) C S ω = ∅ := by
     ext i
-    simp only [counted,mem_inter,mem_union,mem_sdiff,mem_erase,not_mem_empty,iff_false]
+    simp only [counted,mem_inter,mem_union,mem_sdiff,mem_erase,notMem_empty,iff_false]
     rintro ⟨hi,h'⟩
     have ht := hbad i hi
     subst i
-    exact h'.elim (fun h₀ => h₀.1 rfl) (fun h₀ => h₀.2 hs)
+    exact h'.elim (fun h₀ => h₀.1 rfl) (fun h₀ => (mem_sdiff.mp h₀).2 hs)
   change ((counted (S.erase h) C S ω).card:ℝ) ≤ threshold n S.card
   rw [he,card_empty,Nat.cast_zero]
   unfold threshold

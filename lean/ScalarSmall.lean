@@ -28,7 +28,7 @@ private theorem atom (hp : 0 < p) (hp' : p ≤ 1 / 2) (ω : ι → Bool) :
     cases x
     · simp [Measure.real,bit_false,he,ENNReal.toReal_ofReal (show 0 ≤ 1-p by linarith)]
     · simp [Measure.real,bit_true,he,ENNReal.toReal_ofReal hp.le]
-  have hc := filter_card_add_filter_neg_card_eq_card (s := univ) (fun i => ω i = true)
+  have hc := Finset.card_filter_add_card_filter_not (s := univ) (fun i => ω i = true)
   rw [card_univ] at hc
   rw [Measure.real,bits, ← Set.univ_pi_singleton ω,Measure.pi_pi,ENNReal.toReal_prod]
   change (∏ i, (bit p 1).real {ω i}) = _
@@ -38,7 +38,7 @@ private theorem atom (hp : 0 < p) (hp' : p ≤ 1 / 2) (ω : ι → Bool) :
 theorem prob_eq_sum {Ω : Type} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (E : Ω → Prop) [DecidablePred E] :
     μ.real {ω | E ω} = ∑ ω ∈ univ.filter E, μ.real {ω} := by
-  rw [← integral_indicator_one (Set.to_countable _).measurableSet,integral_fintype _ Integrable.of_finite,
+  rw [← integral_indicator_one (Set.to_countable _).measurableSet,integral_fintype Integrable.of_finite,
     sum_filter]
   refine sum_congr rfl fun ω _ => ?_
   by_cases h : E ω <;> simp [Set.indicator,h]
@@ -55,7 +55,7 @@ private theorem scalar_base (v : ι → ℝ) (z : ℝ)
     obtain ⟨ω,hω,rfl⟩ := mem_image.mp h
     rw [support,sum_filter]
     exact (mem_filter.mp hω).2
-  have ha : IsAntichain (· ⊆ ·) (A.image support).toSet := by
+  have ha : IsAntichain (· ⊆ ·) (A.image support : Set (Finset ι)) := by
     intro s hs' t ht' hne hst
     have ht : ¬t ⊆ s := fun h => hne (Subset.antisymm hst h)
     obtain ⟨i,hi,hi'⟩ := not_subset.mp ht

@@ -18,7 +18,7 @@ private theorem paired (D : ℝ) (f : Fin n → Bool → Bool → ℝ) :
     refine Fintype.sum_equiv (Equiv.boolArrowEquivProd Bool) _ _ ?_
     intro s
     simp [g,mul_comm]
-  rw [integral_fintype _ Integrable.of_finite]
+  rw [integral_fintype Integrable.of_finite]
   simp_rw [he]
   rw [Fintype.prod_sum]
   refine Fintype.sum_equiv (Equiv.curry _ _ _) _ _ ?_
@@ -59,7 +59,7 @@ private theorem mgf (D : ℝ) (V : Finset (Fin n)) :
       linarith only [mul_le_mul_of_nonneg_left exp_bound (sq_nonneg (chance D))]
     simp [f,hi,coin_true,coin_false]
     nlinarith
-  refine (prod_le_prod (fun _ _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ =>
+  refine (prod_le_prod₀ (fun _ _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ =>
     mul_nonneg (mul_nonneg measureReal_nonneg measureReal_nonneg) (hp _ _ _))
     (fun i _ => hb i)).trans_eq ?_
   rw [← prod_filter,show univ.filter (fun i => i ∈ V) = V by ext; simp]
@@ -97,23 +97,23 @@ theorem transfer {d D : ℝ} (A : Split d D n) (q : ℝ) (T V C : Finset (Fin n)
   have hf : (∫ t, f t ∂tags D n) ≤ ε + exp (-(chance D)^2 * V.card / 10) := by
     unfold f
     rw [integral_add Integrable.of_finite Integrable.of_finite,integral_const,
-      measureReal_univ_eq_one,one_smul,integral_indicator_one (Set.Finite.measurableSet
+      probReal_univ,one_smul,integral_indicator_one (Set.Finite.measurableSet
         (Set.toFinite S))]
     exact add_le_add le_rfl (shortage D V)
   rw [← merged A q T V C hd E]
   refine le_trans (integral_mono Integrable.of_finite Integrable.of_finite ?_) hf
   intro t
   refine (integral_mono Integrable.of_finite (integrable_const (f t)) ?_).trans_eq
-    (by rw [integral_const,measureReal_univ_eq_one,one_smul])
+    (by rw [integral_const,probReal_univ,one_smul])
   intro base
   by_cases ht : t ∈ S
   · unfold f
     rw [Set.indicator_of_mem ht,Pi.one_apply]
     exact (measureReal_mono (Set.subset_univ _)).trans
-      (measureReal_univ_eq_one.trans_le (le_add_of_nonneg_left he))
+      (probReal_univ.trans_le (le_add_of_nonneg_left he))
   have h : chance D ^ 2 * V.card / 2 ≤ (accepted V t).card := le_of_not_gt ht
   unfold f
-  rw [Set.indicator_of_not_mem ht,add_zero]
+  rw [Set.indicator_of_notMem ht,add_zero]
   exact hg t (Nat.cast_le.mp (hN.trans h)) base
 
 

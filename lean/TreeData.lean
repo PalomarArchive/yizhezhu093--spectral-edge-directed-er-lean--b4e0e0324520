@@ -31,7 +31,7 @@ private def readMarks (f g : Ω → ℝ) (z : ℕ × (ℕ → Ω)) (k : ℕ) : V
 
 private theorem readMarks_meas {f g : Ω → ℝ} (hf : Measurable f) (hg : Measurable g) :
     Measurable (readMarks f g) :=
-  measurable_pi_lambda _ fun k =>
+  measurable_pi_iff.mpr fun k =>
     (hf.prodMk hg).comp ((measurable_pi_apply k).comp measurable_snd)
 
 private def readSums (η : ℝ) (f g : Ω → ℝ) : (ℕ × (ℕ → Ω)) → Vec :=
@@ -55,7 +55,7 @@ private theorem marked (hd : 0 ≤ d) (η : ℝ) {f g : Ω → ℝ}
     (branch_law d (false,0)).symm).comp (hf.prodMk hg)
   independent := by
     have hm : Measurable (fun z : ℕ → Ω => fun k => (f (z k), g (z k))) :=
-      measurable_pi_lambda _ fun k => (hf.prodMk hg).comp (measurable_pi_apply k)
+      measurable_pi_iff.mpr fun k => (hf.prodMk hg).comp (measurable_pi_apply k)
     exact (count_branches_indep d false).comp measurable_id hm
   independentV := (sides_independent d).comp
     (measurable_fst.prodMk (readMarks_meas hf hg)) (readSums_meas η hf hg)

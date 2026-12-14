@@ -31,8 +31,7 @@ theorem big_entry (M : Mat p q) (f : Fin q ↪ Fin n) (hl : ℓ < q) :
   have h₂ : (n:ℝ)*(q*((1:ℝ)/n)^2) ≤ 1 := by
     have : (q:ℝ) ≤ n := by exact_mod_cast hqn
     field_simp
-    rw [div_le_iff₀ (by positivity)]
-    nlinarith
+    exact this
   exact (not_lt.mpr (show (1:ℝ) ≤ ((q-ℓ:ℕ):ℝ) by exact_mod_cast (by omega : 1 ≤ q-ℓ)))
     (h₁.trans_le h₂)
 

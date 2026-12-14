@@ -20,7 +20,7 @@ private theorem square_mean (f : Ω n → ℝ) (d : ℝ) :
     by nlinarith only [sq_nonneg (a-|f ω|),sq_abs (f ω)]
   have hi := integral_mono (μ := law d n) Integrable.of_finite Integrable.of_finite h
   rw [integral_const_mul,integral_add Integrable.of_finite Integrable.of_finite,
-    integral_const,measureReal_univ_eq_one,one_smul] at hi
+    integral_const,probReal_univ,one_smul] at hi
   unfold a at hi
   linarith only [hi]
 
@@ -32,8 +32,7 @@ theorem deviation_bound (hd : 0 ≤ d) (he : 0 < η) (hn : 0 < n) (z : ℂ) :
   have h := n_prob hd n
   have hp : 0 < (n:ℝ) := by positivity
   field_simp
-  rw [mul_pow,div_le_div_iff₀ (by positivity) (by positivity)]
-  linarith only [mul_le_mul_of_nonneg_right h (show 0 ≤ η^2 * (n:ℝ)^2 by positivity)]
+  exact h
 
 theorem concentrate (hd : 1 < d) (he : 0 < η) (z : ℂ) :
     Tendsto (fun n => ∫ ω, |val η z ω - mean d η z n| ∂law d n) atTop (𝓝 0) := by

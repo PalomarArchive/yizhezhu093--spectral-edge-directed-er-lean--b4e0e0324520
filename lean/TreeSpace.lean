@@ -1,6 +1,6 @@
 import JointProjection
 import Mathlib.Probability.ProductMeasure
-import Mathlib.Probability.Distributions.Poisson
+import Mathlib.Probability.Distributions.Poisson.Basic
 
 /-!
 ## Independent directed Poisson trees
@@ -31,7 +31,7 @@ def branch (a : Letter) (ω : Ω) : Ω := fun j => ω (below a j)
 theorem count_meas (b : Bool) : Measurable (count b) := measurable_pi_apply _
 
 theorem branch_meas (a : Letter) : Measurable (branch a) :=
-  measurable_pi_lambda _ fun j => measurable_pi_apply (below a j)
+  measurable_pi_iff.mpr fun j => measurable_pi_apply (below a j)
 
 private def info (S : Set Address) : MeasurableSpace Ω :=
   ⨆ j ∈ S, MeasurableSpace.comap (fun ω : Ω => ω j) inferInstance
@@ -117,7 +117,7 @@ theorem coordinate_map (d : ℝ) (j : Address) :
   rw [Measure.map_apply (measurable_pi_apply j) hs]
   have h := Measure.infinitePi_pi (fun _ : Address => poissonMeasure d.toNNReal)
     (s := {j}) (t := fun _ => s) (fun _ _ => hs)
-  simpa only [Set.pi_def, Finset.coe_singleton, Set.biInter_singleton, Finset.prod_singleton,
+  simpa only [law, Set.pi_def, Finset.coe_singleton, Set.biInter_singleton, Finset.prod_singleton,
     Function.eval] using h
 
 theorem coordinates_independent (d : ℝ) :
@@ -140,11 +140,11 @@ private theorem infinite_product_law {ι α : Type} [MeasurableSpace α]
   apply Measure.eq_infinitePi
   intro s E hE
   have he : MeasurableSet (Set.pi (s : Set ι) E) := MeasurableSet.pi
-    (Finset.countable_toSet s) hE
-  rw [Measure.map_apply (measurable_pi_lambda _ hX) he, Set.pi_def]
+    (Finset.countable_toSet s) (fun i _ => hE i)
+  rw [Measure.map_apply (measurable_pi_iff.mpr hX) he, Set.pi_def]
   simp only [Set.preimage_iInter]
-  refine (hi.measure_inter_preimage_eq_mul s hE).trans (Finset.prod_congr rfl fun i his => ?_)
-  rw [← hm i, Measure.map_apply (hX i) (hE i his)]
+  refine (hi.measure_inter_preimage_eq_mul s (fun i _ => hE i)).trans (Finset.prod_congr rfl fun i _ => ?_)
+  rw [← hm i, Measure.map_apply (hX i) (hE i)]
 
 theorem branch_map (d : ℝ) (a : Letter) : (law d).map (branch a) = law d := by
   have hi : Function.Injective (below a) := by
@@ -174,10 +174,13 @@ theorem count_law {d : ℝ} (hd : 0 ≤ d) (b : Bool) (n : ℕ) :
     (law d).real {ω | count b ω = n} =
       Real.exp (-d) * d^n / (n.factorial : ℝ) := by
   have h := Measure.map_apply (μ := law d) (count_meas b) (measurableSet_singleton n)
-  rw [count_map, poissonMeasure, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton n)] at h
-  change ENNReal.ofReal (poissonPMFReal d.toNNReal n) = law d {ω | count b ω = n} at h
-  rw [measureReal_def, ← h, ENNReal.toReal_ofReal poissonPMFReal_nonneg,
-    poissonPMFReal, Real.coe_toNNReal d hd]
+  rw [count_map, poissonMeasure, Measure.sum_apply _ (measurableSet_singleton n)] at h
+  rw [tsum_eq_single n (fun k hk => by simp [Measure.dirac_apply' _ (measurableSet_singleton n), hk])] at h
+  simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply' _ (measurableSet_singleton n),
+    Set.indicator_of_mem (Set.mem_singleton n), Pi.one_apply, mul_one] at h
+  change ENNReal.ofReal (Real.exp (-↑d.toNNReal) * ↑d.toNNReal ^ n / ↑n.factorial) =
+    law d {ω | count b ω = n} at h
+  rw [measureReal_def, ← h, ENNReal.toReal_ofReal (by positivity), Real.coe_toNNReal d hd]
 
 private theorem count_lintegral {d : ℝ} (hd : 0 ≤ d) (b : Bool) :
     (∫⁻ ω, ENNReal.ofReal (count b ω : ℝ) ∂law d) = ENNReal.ofReal d := by
@@ -199,7 +202,6 @@ private theorem count_lintegral {d : ℝ} (hd : 0 ≤ d) (b : Bool) :
       have hc : ((n+1 : ℕ) : ℝ) ≠ 0 := by positivity
       have hn : (n.factorial : ℝ) ≠ 0 := by positivity
       field_simp
-      ring
     have hp := congrArg ENNReal.ofReal hr
     rw [ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_mul hd,
       ofReal_measureReal, ofReal_measureReal] at hp
@@ -246,7 +248,7 @@ def side (b : Bool) (ω : Ω) : ℕ × (ℕ → Ω) :=
   (count b ω, fun i => branch (b,i) ω)
 
 theorem side_meas (b : Bool) : Measurable (side b) :=
-  (count_meas b).prodMk (measurable_pi_lambda _ fun i => branch_meas (b,i))
+  (count_meas b).prodMk (measurable_pi_iff.mpr fun i => branch_meas (b,i))
 
 theorem side_iid (d : ℝ) (b : Bool) :
     iIndepFun (fun i : ℕ => branch (b,i)) (law d) :=
@@ -282,7 +284,7 @@ theorem side_map (d : ℝ) (b : Bool) :
     (law d).map (side b) =
       (poissonMeasure d.toNNReal).prod (Measure.infinitePi (fun _ : ℕ => law d)) := by
   have hm : Measurable (fun ω (i : ℕ) => branch (b,i) ω) :=
-    measurable_pi_lambda _ (fun i => branch_meas (b,i))
+    measurable_pi_iff.mpr (fun i => branch_meas (b,i))
   have he := (indepFun_iff_map_prod_eq_prod_map_map
     (count_meas b).aemeasurable hm.aemeasurable).mp (count_branches_indep d b)
   rw [count_map, infinite_product_law (law d) (fun i : ℕ => branch_meas (b,i))

@@ -1,12 +1,15 @@
-import Mathlib.Probability.Variance
+import Mathlib.Probability.Moments.Variance
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Tactic
 
 namespace SpectralEdge.Bernoulli
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped ENNReal
 noncomputable section
+open Classical in
+section
 
 abbrev Ω (n : ℕ) := (Fin n × Fin n) → Bool
 
@@ -127,7 +130,7 @@ def rowIndicator (i : Fin n) : Ω n → ℝ :=
 
 theorem rowIndicator_apply (ω : Ω n) (i : Fin n) :
     rowIndicator i ω = if ∀ j, matrix ω i j = 0 then 1 else 0 := by
-  simp [rowIndicator, emptyRow, Set.indicator]
+  simp only [rowIndicator, emptyRow, Set.indicator, Set.mem_setOf_eq, Pi.one_apply]
 
 theorem row_sum (ω : Ω n) :
     (∑ i : Fin n, rowIndicator i) ω = (zeroRows ω : ℝ) := by
@@ -135,12 +138,13 @@ theorem row_sum (ω : Ω n) :
   simp only [rowIndicator_apply, Finset.sum_boole, zeroRows]
 
 theorem rowLp (d : ℝ) (i : Fin n) : MemLp (rowIndicator i) 2 (law d n) :=
-  memLp_indicator_const 2 (Set.to_countable _).measurableSet 1 (Or.inr (measure_ne_top _ _))
+  memLp_indicator_const 2 (MeasurableSet.of_discrete (s := emptyRow i)).nullMeasurableSet 1
+    (Or.inr (measure_ne_top _ _))
 
 theorem row_mean (d : ℝ) (i : Fin n) :
     (∫ ω, rowIndicator i ω ∂law d n) = (1-prob d n)^n := by
   unfold rowIndicator
-  rw [integral_indicator_one (Set.to_countable _).measurableSet, row_probability]
+  rw [integral_indicator_one (MeasurableSet.of_discrete (s := emptyRow i)), row_probability]
 
 theorem independent_rows (d : ℝ) {i j : Fin n} (hne : i ≠ j) :
     IndepFun (rowIndicator i) (rowIndicator j) (law d n) := by
@@ -161,12 +165,12 @@ theorem independent_rows (d : ℝ) {i j : Fin n} (hne : i ≠ j) :
 
 theorem zeroRowsLp (d : ℝ) (n : ℕ) : MemLp (fun ω => (zeroRows ω : ℝ)) 2 (law d n) := by
   simp_rw [← row_sum]
-  exact memLp_finset_sum' _ fun i _ => rowLp d i
+  exact memLp_finsetSum' _ fun i _ => rowLp d i
 
 theorem zeroRows_mean (d : ℝ) (n : ℕ) :
     (∫ ω, (zeroRows ω : ℝ) ∂law d n) = n * (1-prob d n)^n := by
   simp_rw [← row_sum, Finset.sum_apply]
-  rw [integral_finset_sum _ (fun i _ => (rowLp d i).integrable one_le_two)]
+  rw [integral_finsetSum _ (fun i _ => (rowLp d i).integrable one_le_two)]
   simp [row_mean]
 
 theorem rowVariance (d : ℝ) (i : Fin n) :
@@ -175,7 +179,7 @@ theorem rowVariance (d : ℝ) (i : Fin n) :
     ext ω
     rw [Pi.pow_apply, rowIndicator_apply]
     split <;> norm_num
-  rw [variance_def' (rowLp d i), hsq, row_mean]
+  rw [variance_eq_sub (rowLp d i), hsq, row_mean]
   ring
 
 theorem zeroRows_variance (d : ℝ) (n : ℕ) :
@@ -206,11 +210,11 @@ theorem zeroRows_tail (d : ℝ) {ε : ℝ} (hε : 0 < ε) (hn : 0 < n) :
     rw [← abs_of_pos hn', ← abs_mul] at ht
     simpa [abs_of_pos hn', sub_mul, hn'.ne', mul_comm ((1 - prob d n)^n)] using ht.le
   · refine (div_le_div_of_nonneg_right (zeroRows_variance_le d n) (sq_nonneg _)).trans ?_
-    exact le_of_eq (by field_simp; ring)
+    exact le_of_eq (by field_simp)
 
 theorem row_prob_limit {d : ℝ} (hd : 0 ≤ d) :
     Tendsto (fun n : ℕ => (1 - prob d n)^n) atTop (𝓝 (Real.exp (-d))) := by
-  refine (tendsto_one_plus_div_pow_exp (-d)).congr' ?_
+  refine (Real.tendsto_one_add_div_pow_exp (-d)).congr' ?_
   filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop d),
     eventually_gt_atTop (0 : ℕ)] with n hdn hn
   rw [prob_eq hd hdn hn, neg_div, sub_eq_add_neg]
@@ -236,5 +240,6 @@ theorem zeroRows_concentration {d : ℝ} (hd : 1 < d) (ε : ℝ) (hε : 0 < ε) 
 
 
 
+end
 end
 end SpectralEdge.Bernoulli

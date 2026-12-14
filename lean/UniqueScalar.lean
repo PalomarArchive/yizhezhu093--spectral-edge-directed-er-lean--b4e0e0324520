@@ -116,7 +116,7 @@ theorem scalar {S A : Finset (Fin n)} (ha : A ⊆ S)
       (hld.trans (le_mul_of_one_le_left hl.le (by linarith))))
   have hu' := mul_le_mul_of_nonneg_right (g.outer hs hu) hl.le
   have hlog : log ((1+δ)*l/z) ≤ δ + log d + (l/(d*z)-1) := by
-    rw [show (1+δ)*l/z = (1+δ)*d*(l/(d*z)) by field_simp; ring,Real.log_mul (by positivity)
+    rw [show (1+δ)*l/z = (1+δ)*d*(l/(d*z)) by field_simp,Real.log_mul (by positivity)
       (by positivity),Real.log_mul (by positivity) hd.ne']
     have h₁ := Real.log_le_sub_one_of_pos (show 0 < 1+δ by positivity)
     linarith only [h₁,Real.log_le_sub_one_of_pos (div_pos hl (mul_pos hd hz))]
@@ -126,7 +126,6 @@ theorem scalar {S A : Finset (Fin n)} (ha : A ⊆ S)
       unfold l; linarith only [load_exact g.params T S]]
     unfold z
     field_simp
-    ring
   have ha' : ((A.card:ℝ)*log ((1+δ)*l/z)) ≤ (S.card:ℝ)*log ((1+δ)*l/z) :=
     mul_le_mul_of_nonneg_right (by exact_mod_cast card_le_card ha) (Real.log_nonneg hrat)
   have hcoeff : 1/d ≤ 1-5*δ := by
@@ -138,7 +137,6 @@ theorem scalar {S A : Finset (Fin n)} (ha : A ⊆ S)
   have hgap := mul_le_mul_of_nonneg_right g.m.hm hp.le
   have hmean : l*n = d*S.card+(q-d)*(S ∩ T).card := load_exact g.params T S
   have he₁ := congrArg (fun x : ℝ => (1-4*δ)*x) hmean
-  dsimp only at he₁
   have hab : 2*δ*S.card + (A.card:ℝ)*log ((1+δ)*l/z) +
       (-((1-u)*(1-l)*l)*(C \ S).card) ≤
       -((1+2*δ)*S.card)-δ*(q-d)*(S ∩ T).card := by

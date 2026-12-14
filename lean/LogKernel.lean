@@ -96,7 +96,10 @@ theorem cost_tends_zero : Tendsto cost atTop (𝓝 0) := by
     simpa [c, cost] using (cost_finite 0).ne
   have he : Tendsto (fun R : ℝ => ENNReal.ofReal (Real.exp (-R)^2)) atTop (𝓝 0) := by
     simpa using ENNReal.tendsto_ofReal (Real.tendsto_exp_neg_atTop_nhds_zero.pow 2)
-  simpa [cost, c] using ENNReal.Tendsto.mul_const (b := c) he (Or.inr hc)
+  have h1 : Tendsto (fun R : ℝ => ENNReal.ofReal (Real.exp (-R)^2) * c) atTop (𝓝 (0 * c)) :=
+    ENNReal.Tendsto.mul_const (b := c) he (Or.inr hc)
+  rw [zero_mul] at h1
+  exact h1
 
 /-- The L¹ cost is exponentially small, uniformly in the location w. -/
 theorem loss_bound (R : ℝ) (w : ℂ) :

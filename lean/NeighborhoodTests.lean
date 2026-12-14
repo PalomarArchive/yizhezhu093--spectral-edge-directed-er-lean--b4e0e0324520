@@ -83,7 +83,7 @@ theorem absent_card (a : Lab m τ i) :
     Fintype.card_fin, show s.card = _ from hi] at h
   have hh : (tested a).card + (ball τ m).card*(ball τ m).card = 2*(ball τ m).card*n :=
     h.trans (by ring)
-  rw [absent, Finset.card_sdiff (present_sub a), present_card, ← hh, ← Nat.sub_sub,
+  rw [absent, Finset.card_sdiff_of_subset (present_sub a), present_card, ← hh, ← Nat.sub_sub,
     Nat.add_sub_cancel]
 
 private theorem edge_ne (a : Lab m τ i) (t : Slot m τ) :

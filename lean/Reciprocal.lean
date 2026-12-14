@@ -45,25 +45,24 @@ theorem finite_T (hs : 0 < s) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
   have eq : message s x y = (x + s*y⁻¹)⁻¹ := by
     unfold message
     field_simp
-    left
     ring
   rw [eq, ENNReal.ofReal_inv_of_pos hv, ENNReal.ofReal_add hx (by positivity),
     ENNReal.ofReal_mul hs.le, ENNReal.ofReal_inv_of_pos h]
   rfl
 
-def push (s : ℝ) (μ : ProbabilityMeasure K) :=
-  (iid μ).map (continuous_T s).measurable.aemeasurable
+def push (s : ℝ) (μ : ProbabilityMeasure K) : ProbabilityMeasure K :=
+  (iid μ).map (T s)
 
 theorem continuous_push (s : ℝ) : Continuous (push s) :=
   (ProbabilityMeasure.continuous_map (continuous_T s)).comp continuous_iid
 
 def Udist (L : Law d s η F) : ProbabilityMeasure K :=
   ⟨L.P.map (fun ω => ENNReal.ofReal (L.U ω)),
-    isProbabilityMeasure_map L.measU.ennreal_ofReal.aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff L.measU.ennreal_ofReal.aemeasurable).mpr inferInstance⟩
 
 def Xdist (L : Law d s η F) : ProbabilityMeasure K :=
   ⟨L.P.map (fun ω => ENNReal.ofReal (L.X ω)),
-    isProbabilityMeasure_map L.X_meas.ennreal_ofReal.aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff L.X_meas.ennreal_ofReal.aemeasurable).mpr inferInstance⟩
 
 theorem recursion (hs : 0 < s) (L : Law d s η F) :
     Xdist L = push s (Udist L) := by
@@ -105,8 +104,8 @@ theorem masses (hs : 0 < s) {μ ν : ProbabilityMeasure K} (h : ν = push s μ) 
     ext p
     exact T_nonzero hs p
   subst ν
-  unfold push iid
-  simp only [ProbabilityMeasure.toMeasure_map, Measure.map_apply (continuous_T s).measurable
+  rw [push, ProbabilityMeasure.toMeasure_map]
+  simp only [iid, Measure.map_apply (continuous_T s).measurable
     (measurableSet_singleton _), Measure.map_apply (continuous_T s).measurable
     (measurableSet_singleton _).compl, ht, hn]
   exact ⟨Measure.prod_prod _ _, Measure.prod_prod _ _⟩

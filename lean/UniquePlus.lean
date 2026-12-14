@@ -73,7 +73,7 @@ private theorem plus_cost (hk : 0 < S.card) (hs : (S.card:ℝ) ≤ κ*n) :
     by_cases hω : ω ∈ deficit C S
     · rw [Set.indicator_of_mem hω, Pi.one_apply]
       exact g.plus_point hk hs hω
-    · rw [Set.indicator_of_not_mem hω]
+    · rw [Set.indicator_of_notMem hω]
       exact mul_nonneg (sq_nonneg _) (mul_nonneg (exp_pos _).le (score_nn _ _ _ (sq_nonneg _) _))
   have he := integral_mono (μ := fixed d q T) Integrable.of_finite Integrable.of_finite h
   rw [integral_indicator_one (Set.to_countable _).measurableSet,
@@ -143,7 +143,7 @@ theorem rectangular {r : ℕ} (hr : 0 < r) :
   have hh := ha.sum_le_tsum (range (n+1)) (fun _ _ => pow_nonneg (exp_pos _).le _)
   rw [tsum_geometric_of_lt_one (exp_pos _).le hp] at hh
   refine (measureReal_mono (μ := fixed d q T)
-    (show _ ⊆ ⋃ j ∈ range (n+1), F j from ?_)).trans
+    (show _ ⊆ ⋃ j ∈ range (n+1), F j from ?_) (measure_ne_top _ _)).trans
     ((measureReal_biUnion_finset_le _ _).trans ((sum_le_sum (fun j _ => hb j)).trans ?_))
   · intro ω hw
     change ¬goodPlus C r κ ω at hw

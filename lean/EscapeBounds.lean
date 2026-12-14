@@ -85,12 +85,12 @@ theorem small_ball (_hδ : 0 < δ) (ha : 0 < a) :
     · rw [Set.indicator_of_mem hω]
       exact sub_le_sub_left ((cap_le_linear _ _).trans
         (mul_le_mul_of_nonneg_left hω ha.le)) _
-    · rw [Set.indicator_of_not_mem hω]
+    · rw [Set.indicator_of_notMem hω]
       exact sub_nonneg.mpr (cap_le_one _ _)
   have hi := integral_mono ((integrable_const _).indicator hm) (hc.sub (L.intU ha)) h
   simp only [Pi.sub_apply] at hi
   rw [integral_indicator_const _ hm, smul_eq_mul, integral_sub hc (L.intU ha),
-    integral_const, measureReal_univ_eq_one, one_smul, cap_mean_U] at hi
+    integral_const, probReal_univ, one_smul, cap_mean_U] at hi
   exact hi
 
 theorem largeX (hs : 0 < s) : L.P.real {ω | 1 < L.X ω} ≤ L.u 1 + 6 * (L.u 2 - L.u 1) := by
@@ -102,7 +102,7 @@ theorem largeX (hs : 0 < s) : L.P.real {ω | 1 < L.X ω} ≤ L.u 1 + 6 * (L.u 2 
     by_cases hω : ω ∈ A
     · rw [Set.indicator_of_mem hω]
       exact big_cap_gap (le_of_lt hω)
-    · rw [Set.indicator_of_not_mem hω]
+    · rw [Set.indicator_of_notMem hω]
       exact add_nonneg (cap_nonneg one_pos (L.X_nonneg hs ω))
         (mul_nonneg (by norm_num) (diff_nonneg (L.X_nonneg hs ω) (by norm_num)))
   have h₁ := L.intX hs one_pos
@@ -123,7 +123,7 @@ theorem smallU : L.P.real {ω | L.U ω < 1} ≤ 1 - L.y 1 + 6 * (L.y 2 - L.y 1) 
     · rw [Set.indicator_of_mem hω]
       dsimp only
       linarith only [small_cap_gap (L.nonnegU ω) (le_of_lt hω), cap_le_linear 1 (L.U ω)]
-    · rw [Set.indicator_of_not_mem hω]
+    · rw [Set.indicator_of_notMem hω]
       exact add_nonneg (sub_nonneg.mpr (cap_le_one _ _))
         (mul_nonneg (by norm_num) (diff_nonneg (L.nonnegU ω) (by norm_num)))
   have h₁ := L.intU one_pos
@@ -133,7 +133,7 @@ theorem smallU : L.P.real {ω | L.U ω < 1} ≤ 1 - L.y 1 + 6 * (L.y 2 - L.y 1) 
   have hi := integral_mono (hc.indicator hm) ((hc.sub h₁).add h₃) h
   rw [integral_indicator_const _ hm, smul_eq_mul, mul_one, integral_add' (hc.sub h₁) h₃,
     integral_const_mul, integral_sub' h₂ h₁, integral_sub' hc h₁, integral_const,
-    measureReal_univ_eq_one, one_smul, cap_mean_U, cap_mean_U] at hi
+    probReal_univ, one_smul, cap_mean_U, cap_mean_U] at hi
   exact hi
 
 theorem truncX (hs : 0 < s) :
@@ -179,7 +179,7 @@ theorem truncInv (ht : 0 < t) (ht' : t < 1) :
     · exact add_nonneg ht.le (mul_nonneg (by norm_num) (diff_nonneg (L.nonnegU ω) (by linarith)))
   have hi := integral_mono_of_nonneg hnon (hc.add h₃) (Filter.Eventually.of_forall h)
   rw [integral_add' hc h₃, integral_const_mul, integral_sub' h₂ h₁, integral_const,
-    measureReal_univ_eq_one, one_smul, cap_mean_U, cap_mean_U] at hi
+    probReal_univ, one_smul, cap_mean_U, cap_mean_U] at hi
   exact hi
 
 end

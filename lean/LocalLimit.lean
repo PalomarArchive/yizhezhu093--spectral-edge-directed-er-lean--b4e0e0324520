@@ -34,7 +34,7 @@ private lemma mean_bound {p q ab bc ac : Ω → ℝ} (ht : 0 < t) (ha : 0 < α)
   rw [integral_const_mul, integral_sub' hr hq, mean_raised hp, hpF, hqG,
     integral_add' hf (hcost.div_const 2), integral_div, integral_sub' (hab.add hbc) hac, integral_add' hab hbc,
     hab₀, hbc₀, hac₀, integral_add' hc (hm.const_mul _), integral_const_mul (t^(1+α)/α),
-    integral_const, measureReal_univ_eq_one, one_smul, Real.rpow_add ht, Real.rpow_one] at hi
+    integral_const, probReal_univ, one_smul, Real.rpow_add ht, Real.rpow_one] at hi
   have hb := mul_le_mul_of_nonneg_left hmB (show 0 ≤ t*t^α/α by positivity)
   unfold raised at hi
   simp only [div_eq_mul_inv] at hi hb ⊢

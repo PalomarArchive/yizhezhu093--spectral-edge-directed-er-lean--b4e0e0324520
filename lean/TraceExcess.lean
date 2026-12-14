@@ -102,7 +102,6 @@ private theorem rank_bound (hd : 0 ≤ d) (hn : 0 < n) (hn' : d ≤ (n:ℝ))
   rw [prob_eq hd hn' hn, div_pow, pow_succ (n:ℝ)]
   have hne : (n:ℝ) ≠ 0 := by positivity
   field_simp
-  ring
 
 theorem bad_bound (hd : 0 ≤ d) (s : α → α) :
     ∀ᶠ n : ℕ in atTop, (∑ w : α → Fin n, bad d s w) ≤ 1 := by

@@ -51,7 +51,7 @@ private theorem det_bound (ω : Ω k) (z : ℂ) (i : Fin k) :
     ‖(shifted z ω).det‖ ≤ sv (shifted z ω) i * Real.exp ((k:ℝ)^2 * (1+‖z‖)) := by
   rw [det_sv, ← Finset.mul_prod_erase _ _ (mem_univ i)]
   apply mul_le_mul_of_nonneg_left _ (sv_nonneg _ _)
-  apply (prod_le_prod (fun _ _ => sv_nonneg _ _) (fun j _ => sv_bound ω z j)).trans
+  apply (prod_le_prod₀ (fun _ _ => sv_nonneg _ _) (fun j _ => sv_bound ω z j)).trans
   rw [prod_const, ← Real.exp_nat_mul]
   apply Real.exp_le_exp.mpr
   rw [sq, mul_assoc (k:ℝ)]
@@ -65,7 +65,7 @@ private theorem small_sv (ω : Ω k) (hk : 0 < k)
     1 ≤ Real.exp (((s:ℝ)+3+‖z‖)*(k:ℝ)^3) * sv (shifted z ω) i := by
   have hdet : radius s k ^ k ≤ ‖(shifted z ω).det‖ := by
     rw [shifted, Hermitization.shift_norm]
-    simpa using (prod_le_prod (s := univ) (fun (_ : Fin k) _ => (Real.exp_pos _).le)
+    simpa [radius] using (prod_le_prod₀ (s := univ) (fun (_ : Fin k) _ => (Real.exp_pos _).le)
       (fun i _ => hd i))
   have hb := hdet.trans (det_bound ω z i)
   unfold radius at hb

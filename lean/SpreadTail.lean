@@ -49,7 +49,7 @@ theorem tail_bound (x d : Fin n → ℝ) (hd : ∀ i, 0 ≤ d i)
   have h₃ := degree_charge (B \ A) d D hD
   have h₄ : ∑ i ∈ B \ A, exp (d i) ≤ K*n :=
     (sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun i _ _ => (exp_pos _).le)).trans hK
-  rw [card_sdiff hs, Nat.cast_sub (card_le_card hs)] at h₃
+  rw [card_sdiff_of_subset hs, Nat.cast_sub (card_le_card hs)] at h₃
   have h₅ := h₃.trans (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left h₄ (exp_pos (-D)).le))
   have he : univ \ A = (B \ A) ∪ (univ \ B) := by

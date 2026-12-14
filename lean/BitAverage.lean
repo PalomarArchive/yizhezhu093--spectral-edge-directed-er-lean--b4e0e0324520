@@ -44,7 +44,7 @@ theorem mean_same (d : ℝ) (e : Index n) (f : Ω n → ℝ) :
   let F (p : Ω n × Bool) := (law d n).real {p.1} * (bit d n).real {p.2} * f p.1
   have h := Equiv.sum_comp (Involutive.toPerm _ (invol e)) F
   rw [Fintype.sum_prod_type,Fintype.sum_prod_type] at h
-  rw [integral_fintype _ Integrable.of_finite,integral_fintype _ Integrable.of_finite]
+  rw [integral_fintype Integrable.of_finite,integral_fintype Integrable.of_finite]
   simp only [smul_eq_mul]
   refine Eq.trans ?_ (h.trans ?_)
   · apply sum_congr rfl

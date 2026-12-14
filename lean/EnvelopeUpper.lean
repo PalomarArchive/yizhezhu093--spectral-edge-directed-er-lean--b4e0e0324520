@@ -49,7 +49,7 @@ theorem from_above (hd : 0 ≤ d)
     · rw [indicator_of_mem h, Pi.one_apply, mul_one]
       unfold B
       linarith [(val_bounds hn he hT z ω).2, neg_le_abs (Hole.L μ z), (le_min_iff.mp hη).1]
-    rw [indicator_of_not_mem h, mul_zero, add_zero]
+    rw [indicator_of_notMem h, mul_zero, add_zero]
     have hf : |average (floored R z) ω - cut μ R z| ≤ δ := not_lt.mp (not_or.mp h).1
     have hl := good_sample hn ω (hdet n ω) hδ hS he hη (not_lt.mp (not_or.mp h).2) R
     have hnn : 0 ≤ (∫ t, t^2 ∂ν z ω)/T :=

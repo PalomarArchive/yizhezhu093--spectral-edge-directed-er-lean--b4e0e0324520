@@ -2,7 +2,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.MeanInequalitiesPow
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Probability.IdentDistrib
-import Mathlib.Probability.Integration
+import Mathlib.Probability.Independence.Integration
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic
@@ -29,7 +29,6 @@ theorem endpoint_rescale {d a b : ℝ}
         exp (-(d*b)) * (1 - exp (-(d*a))) * exp (d*a + d*b) := by
           rw [exp_neg, exp_neg, exp_add]
           field_simp [(exp_pos (d*a)).ne', (exp_pos (d*b)).ne']
-          exact Or.inl (mul_comm _ _)
     _ = a * exp (d*a + d*b) := by rw [← h]
 
 /-- If infinity has positive mass a, then X lives on {0, ∞}.
@@ -91,7 +90,6 @@ theorem poisson_mark (d : ℝ) (k : ℕ) :
   rw [Nat.factorial_succ, pow_succ]
   push_cast
   field_simp
-  ring
 
 /-- An ordinary or pair edge belongs to one of three classes. -/
 theorem endpoint_cover {n : ℕ} (x y w : Fin n → ℝ)
@@ -291,7 +289,7 @@ theorem absorb {d s c δ η α x u : ℝ} (hs : 0 < s) (hc : 0 < c) (hη : 0 < �
     (hsub : u ≤ η^α + d*x) :
     x ≤ (δ^(-α) + c*s^(-α)) / (1 - d*c*s^(-α)) := by
   have hsub' : u ≤ 1 + d*x :=
-    hsub.trans (add_le_add_right (rpow_le_one hη.le hη'.le hα.le) _)
+    hsub.trans (add_le_add_left (rpow_le_one hη.le hη'.le hα.le) _)
   have hc' : 0 ≤ c*s^(-α) := mul_nonneg hc.le (rpow_pos_of_pos hs _).le
   apply (le_div_iff₀ (sub_pos.mpr hslack)).mpr
   linarith only [hsplit, mul_le_mul_of_nonneg_left hsub' hc']
@@ -392,7 +390,7 @@ theorem sum_subadd {η α : ℝ} (hη : 0 ≤ η) (hα : 0 ≤ α) (hα' : α �
     rw [Finset.sum_range_succ, Finset.sum_range_succ, ← add_assoc, ← add_assoc]
     have hsum := Finset.sum_nonneg (s := Finset.range n) (fun i _ => hf i)
     exact (rpow_add_le_add_rpow (add_nonneg hη hsum) (hf n) hα hα').trans
-      (add_le_add_right ih _)
+      (add_le_add_left ih _)
 
 namespace Samples
 
@@ -446,18 +444,18 @@ theorem truncated_expectation (hs : 0 < s) (hη : 0 < η) (hα : 0 < α)
     ((measurable_id (α := ℝ)).pow_const α)
   have hcount : (∫ ω, ∑ i ∈ Finset.range k, I i (S.N ω) ∂S.P) ≤ d := by
     refine le_trans ?_ S.count_mean.le
-    exact integral_mono (integrable_finset_sum (Finset.range k) (fun i _ => hi i)) S.count_int
+    exact integral_mono (integrable_finsetSum (Finset.range k) (fun i _ => hi i)) S.count_int
       (fun ω => count_cutoff (S.N ω) k)
   have hnon : 0 ≤ S.xMoment α :=
     integral_nonneg (fun ω => rpow_nonneg (S.x_nonneg hs ω) _)
   refine le_trans ?_ (mul_le_mul_of_nonneg_right hcount hnon)
-  rw [integral_finset_sum (Finset.range k)
+  rw [integral_finsetSum (Finset.range k)
       (f := fun i ω => (if i < S.N ω then (1:ℝ) else 0) * S.Y i ω ^ α)
       (fun i _ => (hind i).integrable_mul (hi i) (hyi i)),
-    integral_finset_sum (Finset.range k) (f := fun i ω => I i (S.N ω)) (fun i _ => hi i),
+    integral_finsetSum (Finset.range k) (f := fun i ω => I i (S.N ω)) (fun i _ => hi i),
     Finset.sum_mul]
   refine le_of_eq (Finset.sum_congr rfl (fun i _ => ?_))
-  refine ((hind i).integral_mul_of_integrable (hi i) (hyi i)).trans ?_
+  refine ((hind i).integral_fun_mul_eq_mul_integral (hi i).aestronglyMeasurable (hyi i).aestronglyMeasurable).trans ?_
   exact congrArg (fun z => (∫ ω, I i (S.N ω) ∂S.P) * z) (hy i).integral_eq.symm
 
 /-- The domination here may depend on η. It is used at fixed η only.
@@ -471,7 +469,7 @@ theorem marked_sum (hs : 0 < s) (hη : 0 < η) (hα : 0 < α) :
   have hm : ∀ k, AEStronglyMeasurable (F k) S.P := by
     intro k
     apply Integrable.aestronglyMeasurable
-    refine integrable_finset_sum (Finset.range k)
+    refine integrable_finsetSum (Finset.range k)
       (f := fun i ω => (if i < S.N ω then (1:ℝ) else 0) * S.Y i ω ^ α) (fun i _ => ?_)
     have hi := ((S.mark_law i).comp ((measurable_id (α := ℝ)).pow_const α)).integrable_snd
       (S.x_int hs hη hα)
@@ -521,7 +519,7 @@ theorem u_bound (hs : 0 < s) (hη : 0 < η) (hα : 0 < α) (hα' : α < 1) :
       exact hb ω
   refine ⟨h, (integral_mono h hi hb).trans ?_⟩
   simp only [Pi.add_apply, integral_add (integrable_const _) hI, integral_const,
-    measureReal_univ_eq_one, one_smul]
+    probReal_univ, one_smul]
   exact add_le_add le_rfl hle
 
 /-- The splitting event only involves U, so the integral of the product
@@ -554,15 +552,15 @@ theorem split_bound (hs : 0 < s) (hη : 0 < η) (hα : 0 < α) (hα' : α < 1)
       refine (rpow_le_rpow (S.x_nonneg hs ω) hdiv hα.le).trans ?_
       rw [div_rpow (S.nonnegV ω) hs.le, rpow_neg hs.le, div_eq_mul_inv, mul_comm]
       exact le_add_of_nonneg_left (rpow_pos_of_pos hδ _).le
-    · simp only [I, Set.indicator_of_not_mem (show S.U ω ∉ Set.Iic δ from hu),
+    · simp only [I, Set.indicator_of_notMem (show S.U ω ∉ Set.Iic δ from hu),
         zero_mul, mul_zero, add_zero]
       rw [rpow_neg hδ.le, ← inv_rpow hδ.le, ← one_div]
       exact rpow_le_rpow (S.x_nonneg hs ω) (S.x_bound hs hδ ω (le_of_not_ge hu)) hα.le
   refine (integral_mono (S.x_int hs hη hα)
     ((integrable_const (δ^(-α))).add (hi.const_mul (s^(-α)))) hb).trans ?_
   simp only [Pi.add_apply, integral_add (integrable_const _) (hi.const_mul _),
-    integral_const, measureReal_univ_eq_one, one_smul, integral_const_mul]
-  rw [hInd.integral_mul_of_integrable hIint hv, hc, ← same.integral_eq]
+    integral_const, probReal_univ, one_smul, integral_const_mul]
+  rw [hInd.integral_mul_eq_mul_integral hIint.aestronglyMeasurable hv.aestronglyMeasurable, hc, ← same.integral_eq]
   change δ^(-α) + s^(-α) * (S.cdf δ * S.uMoment α) ≤ _
   exact le_of_eq (by ring)
 
@@ -599,8 +597,8 @@ theorem pair_bound (hs : 0 < s) (hη : 0 < η) (hα : 0 < α) (hα' : α < 1) :
       exact hb ω
   refine ⟨hp, (integral_mono hp hmaj hb).trans ?_⟩
   simp only [Pi.add_apply, integral_add (integrable_const _) (hi.const_mul _),
-    integral_const, measureReal_univ_eq_one, one_smul, integral_const_mul]
-  rw [hInd.integral_mul_of_integrable hu hv, ← same.integral_eq, sq]
+    integral_const, probReal_univ, one_smul, integral_const_mul]
+  rw [hInd.integral_mul_eq_mul_integral hu.aestronglyMeasurable hv.aestronglyMeasurable, ← same.integral_eq, sq]
   exact le_rfl
 
 

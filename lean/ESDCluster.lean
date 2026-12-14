@@ -26,7 +26,7 @@ private def empirical (ω : Ω n) : Measure ℂ :=
 private theorem empirical_integral (hn : 0 < n) (ω : Ω n) (f : ℂ → ℝ) :
     (∫ z, f z ∂empirical ω) = (∑ i, f (inside ω i)) / n := by
   rw [empirical, if_neg hn.ne', integral_smul_measure,
-    integral_finset_sum_measure (fun _ _ => integrable_dirac),
+    integral_finsetSum_measure (fun _ _ => integrable_dirac (by simp)),
     ENNReal.toReal_ofReal (by positivity), smul_eq_mul, one_div, inv_mul_eq_div]
   simp
 
@@ -46,7 +46,7 @@ private theorem empirical_support (ω : Ω n) (hω : radius ω 1 ≤ Real.sqrt d
   split
   · simpa using h0
   refine Measure.ae_smul_measure ?_ _
-  rw [ae_iff, Measure.finset_sum_apply]
+  rw [ae_iff, Measure.finsetSum_apply]
   apply Finset.sum_eq_zero
   intro i _
   have hi : ‖inside ω i‖ ≤ Real.sqrt d + 1 := by
@@ -133,7 +133,7 @@ private theorem small_errors (μ : Measure ℂ) [IsProbabilityMeasure μ] (x : �
     have h := cost_tends_zero.comp (tendsto_natCast_atTop_atTop (R := ℝ))
     simpa using h.add h
   apply (lintegral_eq_zero_iff (Measurable.liminf hgm)).mp
-  apply le_antisymm _ (zero_le _)
+  apply le_antisymm _ (zero_le)
   apply (lintegral_liminf_le hgm).trans
   rw [← hc.liminf_eq]
   exact liminf_le_liminf (Eventually.of_forall hgb)
@@ -169,7 +169,7 @@ private theorem log_subseq [IsProbabilityMeasure μ] (hs : StrictMono s) (x : �
       Tendsto (fun n => average (kernel z) (x (t n))) atTop (𝓝 (Hole.L μ z)) := by
   filter_upwards [small_errors μ x] with z hz
   suffices MapClusterPt (Hole.L μ z) atTop (fun n => average (kernel z) (x n)) from
-    TopologicalSpace.FirstCountableTopology.tendsto_subseq this
+    this.tendsto_subseq
   refine mapClusterPt_iff_frequently.mpr fun S hS => ?_
   obtain ⟨ε,hε,hsub⟩ := Metric.mem_nhds_iff.mp hS
   have hδ : 0 < ε/4 := by positivity

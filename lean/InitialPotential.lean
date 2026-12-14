@@ -77,7 +77,7 @@ theorem uniform_probability (hd : 1 < d) (he : 0 < η) (hz : z ≠ 0) :
   have hp := norm_pos_iff.mpr hz
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
     (mean_probability hd he (show 0 < 1/(2*‖z‖) by positivity))
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
   exact measure_mono fun ω hω => lt_of_not_ge fun h => hω (fun _ hm e => uniform he hz ω hn h e hm)
 

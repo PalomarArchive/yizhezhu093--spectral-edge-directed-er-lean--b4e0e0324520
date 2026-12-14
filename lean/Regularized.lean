@@ -92,7 +92,7 @@ theorem second_moment (hd : 0 ≤ d) (hw : WeakShift d z μ) :
       (eventually_ge_atTop (t^2))] with k hk
     unfold g
     rw [min_eq_right hk, Real.enorm_eq_ofReal (sq_nonneg _)]
-  have hlim := lintegral_liminf_le (μ := μ) hm
+  have hlim := lintegral_liminf_le (μ := μ) (u := atTop) hm
   simp_rw [he] at hlim
   have h : (∫⁻ t, ‖t^2‖ₑ ∂μ) ≤ ENNReal.ofReal (C d z) :=
     hlim.trans ((liminf_le_limsup (by isBoundedDefault) (by isBoundedDefault)).trans
@@ -101,7 +101,7 @@ theorem second_moment (hd : 0 ≤ d) (hw : WeakShift d z μ) :
     ⟨by fun_prop, h.trans_lt ENNReal.ofReal_lt_top⟩
   refine ⟨hi, (ENNReal.ofReal_le_ofReal_iff (by positivity : 0 ≤ 2 * (d+‖z‖^2))).mp ?_⟩
   rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun t => sq_nonneg t)]
-  simpa only [Real.enorm_eq_ofReal (sq_nonneg _)] using h
+  simpa only [C, Real.enorm_eq_ofReal (sq_nonneg _)] using h
 
 theorem value_continuous (hη : 0 < η) : Continuous (value η) := by
   unfold value

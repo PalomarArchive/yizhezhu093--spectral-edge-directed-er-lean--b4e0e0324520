@@ -42,7 +42,9 @@ theorem cylinder_prob {d : ℝ} (hd : 0 ≤ d) (m : ℕ) (τ : Ω) :
   rw [Finset.prod_div_distrib, Finset.prod_mul_distrib, Finset.prod_const,
     Finset.prod_pow_eq_pow_sum, ← Real.exp_nat_mul, Finset.card_univ]
   have he : Fintype.card (Family m τ) = (ball τ m).card * 2 := by
-    simp [Family, coords]
+    unfold Family coords
+    rw [Fintype.card_coe, Finset.card_product]
+    simp
   have hf : Fintype.card (Slot m τ) = ∑ j : Family m τ, size j := by
     simp [Slot, Fintype.card_sigma]
   rw [he, hf, orders, Nat.cast_prod, Nat.cast_mul, Nat.cast_ofNat]

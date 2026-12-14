@@ -36,7 +36,7 @@ lemma continuous_average {T : Type*} [TopologicalSpace T]
   have h := norm_integral_le_of_norm_le_const (μ := (μ u : Measure K))
     (f := fun x => f u x - f t x) (C := ‖F u - F t‖)
     (Eventually.of_forall fun x => ContinuousMap.norm_coe_le_norm (F u - F t) x)
-  rw [measureReal_univ_eq_one, mul_one] at h
+  rw [probReal_univ, mul_one] at h
   exact h.trans_lt hu'
 
 def iid (μ : ProbabilityMeasure K) : ProbabilityMeasure (K × K) :=

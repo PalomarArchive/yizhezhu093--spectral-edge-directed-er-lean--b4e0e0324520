@@ -25,19 +25,26 @@ def expose (M : Mat n n) (Y : Vec n) (X : Vec (n+1)) : Mat (n+1) (n+1) :=
   addRow (addCol M Y) X
 
 @[simp] theorem addCol_zero (M : Mat n m) (Y : Vec n) (i : Fin n) : addCol M Y i 0 = Y i := by
-  simp [addCol,addRow]
+  change (starRingEnd ℂ) (star Y i) = Y i
+  simp
 
 @[simp] theorem addCol_succ (M : Mat n m) (Y : Vec n) (i : Fin n) (j : Fin m) :
-    addCol M Y i j.succ = M i j := by simp [addCol,addRow]
+    addCol M Y i j.succ = M i j := by
+  change (starRingEnd ℂ) (Mᴴ j i) = M i j
+  simp
 
 @[simp] theorem expose_zero (M : Mat n n) (Y : Vec n) (X : Vec (n+1)) (j : Fin (n+1)) :
-    expose M Y X 0 j = X j := by simp [expose,addRow]
+    expose M Y X 0 j = X j := rfl
 
 @[simp] theorem expose_succ_zero (M : Mat n n) (Y : Vec n) (X : Vec (n+1)) (i : Fin n) :
-    expose M Y X i.succ 0 = Y i := by simp [expose,addRow]
+    expose M Y X i.succ 0 = Y i := by
+  change addCol M Y i 0 = Y i
+  exact addCol_zero M Y i
 
 @[simp] theorem expose_succ_succ (M : Mat n n) (Y : Vec n) (X : Vec (n+1)) (i j : Fin n) :
-    expose M Y X i.succ j.succ = M i j := by simp [expose,addRow]
+    expose M Y X i.succ j.succ = M i j := by
+  change addCol M Y i j.succ = M i j
+  exact addCol_succ M Y i j
 
 theorem expose_submatrix (A : Mat (n+1) (n+1)) :
     expose (A.submatrix Fin.succ Fin.succ) (fun i => A i.succ 0) (A 0) = A := by
@@ -58,7 +65,7 @@ theorem window_adjoint (M : Mat n m) (k ℓ : ℕ) : window Mᴴ k ℓ = window 
 theorem window_mono {p q : ℕ} {M : Mat n m} {N : Mat p q}
     (h : ∀ i, singular M i ≤ singular N i) (k ℓ : ℕ) :
     window M k ℓ ≤ window N k ℓ :=
-  prod_le_prod (fun _ _ => sq_nonneg _) (fun _ _ => pow_le_pow_left₀
+  prod_le_prod₀ (fun _ _ => sq_nonneg _) (fun _ _ => pow_le_pow_left₀
     (singular_nonneg _ _) (h _) 2)
 
 theorem window_row (M : Mat n m) (X : Vec m) (k ℓ : ℕ) :

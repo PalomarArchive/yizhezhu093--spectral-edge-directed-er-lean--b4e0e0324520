@@ -53,11 +53,11 @@ private theorem initial_bound (M : Mat n m) (X : Vec m) (h : ℓ ≤ m) (hk : k 
   have htop : singular T 0 ^ 2 ≤ energy X + singular M k ^ 2 := by
     have hc := bound_top (cap M k ℓ) (cap_le M k) (compressed h (X ᵥ* basis M))
     rw [compressed_energy, row_energy] at hc
-    simpa only [← singular_fin, Fin.val_zero] using hc
+    simpa only [T, triangle, ← singular_fin, Fin.val_zero] using hc
   have hrest : window T 1 (k+1) ≤ (singular M k ^ 2)^k := by
     calc
       _ ≤ ∏ _i ∈ Ico 1 (k+1), singular M k ^ 2 := by
-        apply Finset.prod_le_prod (fun _ _ => sq_nonneg _)
+        apply Finset.prod_le_prod₀ (fun _ _ => sq_nonneg _)
         intro i hi
         let j : Fin (ℓ+1) := ⟨i, by have := mem_Ico.mp hi; omega⟩
         have hc := bound_rest (cap M k ℓ) (cap_le M k) (compressed h (X ᵥ* basis M))
@@ -72,7 +72,7 @@ private theorem tail_bound (M : Mat n m) (X : Vec m) (h : ℓ < m) (k : ℕ)
     (hp : 0 < energy (projection M ℓ *ᵥ star X)) :
     window (triangle M X h.le (cap M k ℓ)) (k+1) (ℓ+1) ≤
       window (addRow M X) (k+1) (ℓ+1) := by
-  apply Finset.prod_le_prod (fun _ _ => sq_nonneg _)
+  apply Finset.prod_le_prod₀ (fun _ _ => sq_nonneg _)
   intro i hi
   let j : Fin (ℓ+1) := ⟨i,(mem_Ico.mp hi).2⟩
   have hc := triangle_le M X h (cap M k ℓ) hp (cap_value M k h.le) j

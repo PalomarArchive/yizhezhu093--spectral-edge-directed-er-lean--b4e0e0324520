@@ -91,7 +91,7 @@ theorem mean_probability (hd : 1 < d) (he : 0 < η) {δ : ℝ} (hδ : 0 < δ) :
   have ht := ENNReal.tendsto_ofReal ((mean_limit hd he).div_const δ)
   rw [zero_div, ENNReal.ofReal_zero] at ht
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ht
-    (fun _ => zero_le _) fun n => ?_
+    (fun _ => zero_le) fun n => ?_
   have hm := mul_meas_ge_le_integral_of_nonneg (μ := Bernoulli.law d n)
     (f := mean η) (Eventually.of_forall (mean_nonneg he)) Integrable.of_finite δ
   rw [mul_comm] at hm

@@ -65,13 +65,13 @@ private theorem average_bound (hd : 0 ≤ d) (hη : 0 < η) (hT : 0 < T)
     · rw [Set.indicator_of_mem h]
       exact (sample_bound hη hT hn z c ω).trans
         (add_le_add (le_add_of_nonneg_left hε.le) le_rfl)
-    · rw [Set.indicator_of_not_mem h, add_zero]
+    · rw [Set.indicator_of_notMem h, add_zero]
       exact (le_of_not_gt h).trans (le_add_of_nonneg_right
         (div_nonneg (integral_nonneg (fun t => sq_nonneg _)) hT.le))
   refine (integral_mono Integrable.of_finite Integrable.of_finite hb).trans ?_
   rw [integral_add Integrable.of_finite Integrable.of_finite, integral_div,
     integral_add Integrable.of_finite Integrable.of_finite, integral_const,
-    integral_indicator_const _ hm, measureReal_univ_eq_one, one_smul, smul_eq_mul]
+    integral_indicator_const _ hm, probReal_univ, one_smul, smul_eq_mul]
   exact add_le_add le_rfl (div_le_div_of_nonneg_right (second_moment_bound hd z n) hT.le)
 
 variable [IsProbabilityMeasure σ]
@@ -115,7 +115,7 @@ theorem matrix_limit (hd : 0 ≤ d) (hw : WeakShift d z σ) (hη : 0 < η) :
   let a (ω : Ω n) := ∫ t, Regularized.value η t ∂ν z ω
   have he : (∫ ω, a ω ∂law d n) - c = ∫ ω, a ω - c ∂law d n := by
     rw [integral_sub Integrable.of_finite (integrable_const _), integral_const,
-      measureReal_univ_eq_one, one_smul]
+      probReal_univ, one_smul]
   have hb := norm_integral_le_integral_norm (μ := law d n) (fun ω => a ω - c)
   rw [← he] at hb
   simpa only [Real.dist_eq, Real.norm_eq_abs, a, c, integral_ν] using hb

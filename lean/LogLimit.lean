@@ -190,7 +190,7 @@ theorem abs_log_finite (hd : 0 ≤ d) (hw : WeakShift d z μ) (hsmall : SmallLog
     exact h
   have he (t) : liminf (fun k => f k t) atTop = absLog t :=
     (clip_limit_abs t).liminf_eq
-  have hfatou := lintegral_liminf_le (μ := μ) hm
+  have hfatou := lintegral_liminf_le (μ := μ) (u := atTop) hm
   simp_rw [he] at hfatou
   refine (hfatou.trans ?_).trans_lt (ENNReal.ofReal_lt_top (r := B))
   exact (liminf_le_limsup).trans (limsup_le_of_le (by isBoundedDefault)
@@ -280,11 +280,11 @@ private theorem zero_forces_tail (hn : 0 < n) (ω : Ω n)
   have he := (det_singular (shifted z ω)).symm
   rw [hdet, norm_zero, Finset.prod_eq_zero_iff] at he
   obtain ⟨i, hi, hi'⟩ := he
-  rw [ν, lintegral_smul_measure, lintegral_finset_sum_measure]
+  rw [ν, lintegral_smul_measure, lintegral_finsetSum_measure]
   simp_rw [lintegral_dirac]
   have htop : (∑ j, logTail R (singular (shifted z ω) j)) = ∞ := by
     apply top_unique
-    apply le_trans _ (Finset.single_le_sum (fun _ _ => zero_le _) hi)
+    apply le_trans _ (Finset.single_le_sum (fun _ _ => zero_le) hi)
     simp [hi', logTail, absLog]
   rw [htop, smul_eq_mul, ENNReal.mul_top (by positivity)]
 
@@ -315,9 +315,9 @@ theorem regular_identity (ω : Ω n) (hdet : (shifted z ω).det ≠ 0) :
   rw [det_singular] at hs
   rw [shifted, shift_norm] at he
   constructor
-  · rw [shifted, shift_norm, Real.log_prod _ _ (Finset.prod_ne_zero_iff.mp he)]
+  · rw [shifted, shift_norm, Real.log_prod (Finset.prod_ne_zero_iff.mp he)]
     rfl
-  · rw [integral_ν, det_singular, Real.log_prod _ _ (Finset.prod_ne_zero_iff.mp hs)]
+  · rw [integral_ν, det_singular, Real.log_prod (Finset.prod_ne_zero_iff.mp hs)]
 
 private theorem transfer_regular (hd : 0 ≤ d) (hw : WeakShift d z μ)
     (hsmall : SmallLog d z) (f : ∀ n, Ω n → ℝ)
@@ -328,7 +328,7 @@ private theorem transfer_regular (hd : 0 ≤ d) (hw : WeakShift d z μ)
   have h := (singular_probability hd hsmall).add (singular_log_limit hd hw hsmall ε hε)
   rw [add_zero] at h
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards with n
   apply le_trans _ (measure_union_le _ _)
   apply measure_mono

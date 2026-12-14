@@ -35,7 +35,8 @@ theorem stream_adjoint (h : p ≤ n) :
   rw [conjTranspose_apply,Plant.block_apply σ h,block,submatrix_apply,shifted_star]
   by_cases hij : i = j
   · subst j; rfl
-  simp [Unique.trans,shifted,Bernoulli.matrix,Matrix.one_apply,hij,Ne.symm hij]
+  by_cases hω : ω (Plant.embed σ p h j, Plant.embed σ p h i) = true <;>
+    simp [Unique.trans, shifted, Bernoulli.matrix, Matrix.one_apply, hij, Ne.symm hij, hω]
 
 theorem stream_rect (h : p+1 ≤ n) :
     addCol (Plant.block σ p (shifted z ω)) (column (Plant.block σ (p+1) (shifted z ω))) =

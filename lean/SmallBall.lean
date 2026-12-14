@@ -15,8 +15,7 @@ private theorem scale {x y : ℝ} (hp : 0 < p) (hx : 0 < x) (hxy : x ≤ y) :
       t * (10 / Real.sqrt (t*p)) = 10 * Real.sqrt (t*p) / p := by
     have h : 0 < Real.sqrt (t*p) := by positivity
     field_simp
-    rw [← Real.sqrt_mul ht.le]
-    linarith [Real.sq_sqrt (show 0 ≤ t*p by positivity)]
+    exact (Real.sq_sqrt (by positivity)).symm
   rw [he _ hx,he _ hy]
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left
     (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_right hxy hp.le)) (by norm_num)) hp.le
@@ -103,13 +102,13 @@ theorem bound (v : Fin n → Fin m → ℂ) (z : Fin m → ℂ)
     · rw [Set.indicator_of_mem hω,Pi.one_apply,mul_one]
       simpa only [Set.indicator,S,Set.mem_setOf_eq,Pi.one_apply] using
         projection_transfer v J hb hv (y ω) hω
-    · rw [Set.indicator_of_not_mem hω,mul_zero]
+    · rw [Set.indicator_of_notMem hω,mul_zero]
       refine sum_nonneg fun σ _ => mul_nonneg (Nat.cast_nonneg _) ?_
       simp only [Set.indicator,Pi.one_apply]
       split <;> norm_num
   have hi := integral_mono (μ := μ) Integrable.of_finite Integrable.of_finite h
   rw [integral_const_mul, integral_indicator_one (Set.to_countable _).measurableSet,
-    integral_finset_sum _ (fun _ _ => Integrable.of_finite)] at hi
+    integral_finsetSum _ (fun _ _ => Integrable.of_finite)] at hi
   have hj : 0 < (J.card : ℝ) := by exact_mod_cast card_pos.mpr hJ
   have hm : 0 < (Fintype.card (Signs m) : ℝ) := by positivity
   apply le_of_mul_le_mul_left _ (show 0 < L from mul_pos hj (div_pos hm (by norm_num)))

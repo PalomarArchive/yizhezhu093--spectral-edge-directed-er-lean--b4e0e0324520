@@ -103,7 +103,7 @@ theorem upper_error (hR : ‖z‖ + (Real.sqrt d + 1) ≤ R) {ε : ℝ} (hε : 0
       exact (sub_le_self _ hR').trans (htop.trans hlog)
     · rw [min_eq_right h, sub_self]
       positivity
-  rw [average, average, ← sub_div, ← Finset.sum_sub_distrib, abs_div,
+  rw [ModelEdge.average, ModelEdge.average, ← sub_div, ← Finset.sum_sub_distrib, abs_div,
     abs_of_nonneg (Nat.cast_nonneg n : 0 ≤ (n:ℝ)), div_le_iff₀ (by positivity : 0 < (n:ℝ))]
   change |∑ i, g i| ≤ _
   rw [Finset.sum_eq_single k hzero (by simp)]
@@ -157,18 +157,17 @@ theorem bounded_limit (hw : Weak d μ) (hR : 0 < R) (z : ℂ)
   have he : (∫ w, f w ∂μ) = ((∫ w, bounded R z w ∂μ) + R) / (2*R) := by
     unfold f
     rw [integral_div, integral_add (bounded_int hR.le μ z) (integrable_const _),
-      integral_const, measureReal_univ_eq_one, one_smul]
+      integral_const, probReal_univ, one_smul]
   have he' {n : ℕ} (hn : 0 < n) (ω : Ω n) :
       average f ω = (average (bounded R z) ω + R) / (2*R) := by
-    unfold average f
+    unfold ModelEdge.average f
     rw [← Finset.sum_div, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul]
     have hp : (n : ℝ) ≠ 0 := by positivity
     field_simp
-    ring
   have hlim := hw f hf hb (ε/(2*R)) (div_pos hε h2)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
   apply measure_mono
   intro ω h
@@ -184,7 +183,7 @@ theorem floor_limit (hw : Weak d μ) (hu : Upper d) (hR : ‖z‖ + (Real.sqrt d
   have hlim := (hu 1 zero_lt_one).add (bounded_limit hw hp z (half_pos hε))
   rw [add_zero] at hlim
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [upper_error hR (half_pos hε)] with n hn
   apply le_trans _ (measure_union_le _ _)
   apply measure_mono

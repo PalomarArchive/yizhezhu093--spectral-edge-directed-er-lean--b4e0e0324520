@@ -44,11 +44,10 @@ private theorem derivative_single (d : ℝ) (a : Fin n → ℂ) (k : ℕ) (z : �
   convert h using 1
   push_cast
   field_simp
-  ring
 
 private theorem derivative_part (d : ℝ) (a : Fin n → ℂ) (m : ℕ) (z : ℂ) :
     HasDerivAt (logPart d a m) ((∑ i, geo (a i) m z) - geo d m z) z := by
-  have h := HasDerivAt.sum (u := range m) (fun k _ => derivative_single d a k z)
+  have h := HasDerivAt.fun_sum (u := range m) (fun k _ => derivative_single d a k z)
   have he : (∑ k ∈ range m, power d a k * z^k) =
       (∑ i, geo (a i) m z) - geo d m z := by
     simp only [power, sub_mul, sum_sub_distrib, sum_mul, geo, mul_sum, mul_pow]
@@ -71,9 +70,13 @@ private def others (a : Fin n → ℂ) (i : Fin n) (z : ℂ) :=
 private theorem q_deriv (a : Fin n → ℂ) (z : ℂ) :
     HasDerivAt (q a) (∑ i, others a i z * (-a i)) z := by
   have hf (i : Fin n) : HasDerivAt (fun w => 1 - a i*w) (-a i) z := by
-    simpa using ((hasDerivAt_const z (1:ℂ)).sub ((hasDerivAt_id' z).const_mul (a i)))
-  simpa only [smul_eq_mul] using
-    (HasDerivAt.finset_prod (u := univ) (fun i _ => hf i))
+    have h1 : HasDerivAt (fun w : ℂ => 1 - a i * w) (0 - a i * 1) z :=
+      (hasDerivAt_const z (1:ℂ)).sub ((hasDerivAt_id' z).const_mul (a i))
+    simpa using h1
+  have hprod := HasDerivAt.fun_finsetProd (u := univ) (fun i _ => hf i)
+  unfold q
+  convert hprod using 1
+  exact Finset.sum_congr rfl fun i _ => by simp only [others, smul_eq_mul, mul_comm]
 
 private def remainder (a : Fin n → ℂ) (m : ℕ) (z : ℂ) :=
   ∑ i, others a i z * (-(a i)^(m+1))

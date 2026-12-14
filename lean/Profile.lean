@@ -47,7 +47,7 @@ theorem shape_exists (L : ∀ n, Law d s (η n) (F n)) (hs : 0 < s)
     · refine ⟨(L n).u_nonneg hs ht, ?_⟩
       have hi := integral_mono ((L n).intX hs ht)
         (integrable_const (μ := (L n).P) (1:ℝ)) (fun _ => cap_le_one _ _)
-      rw [integral_const, measureReal_univ_eq_one, one_smul] at hi
+      rw [integral_const, probReal_univ, one_smul] at hi
       exact hi
     · exact ⟨le_rfl, zero_le_one⟩
   have hex (t : ℝ) : ∃ x ∈ Set.Icc (0:ℝ) 1, Tendsto (g t) p (𝓝 x) := by
@@ -55,7 +55,8 @@ theorem shape_exists (L : ∀ n, Law d s (η n) (F n)) (hs : 0 < s)
       (P.map (g t)) (by
         rw [Ultrafilter.coe_map, le_principal_iff, Filter.mem_map]
         exact Filter.mem_of_superset Filter.univ_mem (fun n _ => hg t n))
-    simpa only [Ultrafilter.coe_map] using h
+    rcases h with ⟨x, hx, hlim⟩
+    exact ⟨x, hx, hlim⟩
   choose f hf hlim using hex
   have mon : Monotone f := by
     intro a b h

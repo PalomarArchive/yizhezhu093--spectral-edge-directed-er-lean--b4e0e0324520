@@ -62,7 +62,7 @@ private theorem expected_gauge (hR : 0 < R) (hs : Real.sqrt d * R < 1)
     (eventually_all_finset _).mpr fun k _ => h k
   filter_upwards [hv] with n hn
   unfold EdgeSeries.gauge
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   refine le_trans ?_ ((weight_sum hR hs C a).sum_le_tsum (range m) fun _ _ => by
     dsimp [weight]; positivity)
   apply sum_le_sum
@@ -83,7 +83,7 @@ private theorem upper_at (hd : 0 < d) (hr : 0 < r) (h1 : 1 < d*r)
       tendsto_const_nhds.div_atTop tendsto_id
     simpa only [ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal ht
   rw [tendsto_order]
-  refine ⟨fun b hb => False.elim ((not_lt_of_ge (zero_le b)) hb), ?_⟩
+  refine ⟨fun b hb => False.elim ((not_lt_of_ge zero_le) hb), ?_⟩
   intro b hb
   obtain ⟨B,hB,hb'⟩ := ((eventually_gt_atTop 0).and (hlim.eventually_lt_const hb)).exists
   obtain ⟨m,hm⟩ := (exclusion hd hr h1 hR B).exists
@@ -130,7 +130,7 @@ theorem of_power_estimate (hd : 1 < d)
   have hr0 := (div_pos zero_lt_one hp).trans ((le_max_left _ _).trans_lt hr)
   have h4 : 1/r ≤ Real.sqrt d + ε := (div_le_iff₀ hr0).mpr (by rw [mul_comm] at h3; exact h3.le)
   have hu := upper_at hp hr0 (by rwa [mul_comm]) hR (by rwa [mul_comm]) hC ha
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hu (fun _ => zero_le _)
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hu (fun _ => zero_le)
     (fun _ => measure_mono fun _ he => h4.trans_lt he)
 
 end

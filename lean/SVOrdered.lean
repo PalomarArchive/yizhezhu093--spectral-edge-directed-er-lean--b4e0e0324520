@@ -1,5 +1,5 @@
 import SVBasic
-import Mathlib.LinearAlgebra.Matrix.Spectrum
+import Mathlib.Analysis.Matrix.Spectrum
 
 /-! ## Right singular coordinates
 
@@ -47,11 +47,20 @@ set_option maxHeartbeats 1200000 in
 private theorem diagonalization (M : Mat n m) :
     ∃ U : Mat m m, Uᴴ * U = 1 ∧ U * Uᴴ = 1 ∧
       Uᴴ * (Mᴴ * M) * U = diagonal (fun i => (value M i : ℂ)) := by
-  let h := Matrix.isHermitian_transpose_mul_self M
+  let h := Matrix.isHermitian_conjTranspose_mul_self M
   let V : Mat m m := h.eigenvectorUnitary
   let u : Vec m := fun i => (h.eigenvalues i : ℂ)
-  have hv : Vᴴ * V = 1 := unitary.coe_star_mul_self h.eigenvectorUnitary
-  have he : Vᴴ * (Mᴴ * M) * V = diagonal u := h.star_mul_self_mul_eq_diagonal
+  have hv : Vᴴ * V = 1 := Unitary.coe_star_mul_self h.eigenvectorUnitary
+  have hv' : V * Vᴴ = 1 := Unitary.coe_mul_star_self h.eigenvectorUnitary
+  have he : Vᴴ * (Mᴴ * M) * V = diagonal u := by
+    have hs := h.spectral_theorem
+    rw [Unitary.conjStarAlgAut_apply] at hs
+    have hs' : Mᴴ * M = V * diagonal u * Vᴴ := by
+      simpa [V, u, Function.comp_def, Matrix.star_eq_conjTranspose] using hs
+    rw [hs']
+    calc Vᴴ * (V * diagonal u * Vᴴ) * V
+        = (Vᴴ * V) * diagonal u * (Vᴴ * V) := by simp only [Matrix.mul_assoc]
+      _ = diagonal u := by rw [hv, Matrix.one_mul, Matrix.mul_one]
   obtain ⟨e,hs⟩ := sort_equiv _ _ (diag_roots _ _ _ hv he)
   let U := V.submatrix id e
   have hu : Uᴴ * U = 1 := by

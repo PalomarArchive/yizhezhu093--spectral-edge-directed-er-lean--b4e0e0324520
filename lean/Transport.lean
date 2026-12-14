@@ -116,7 +116,6 @@ theorem expansion : m.change + m.cost = m.flux := by
   rw [sum_add_distrib, sum_add_distrib, ← mul_sum] at hs
   have hm := unused_change m.ηp m.Xp (m.xp none) (m.yp none) m.unused
   have hc := congrArg (fun z : ℝ => (-1-log m.X)*z) m.conservation
-  dsimp only at hc
   unfold change cost flux
   linarith only [hs, hm, hc]
 
@@ -208,7 +207,7 @@ theorem mean_raised [IsProbabilityMeasure ν] {p : Ω → ℝ} (hi : Integrable 
   have hs : Integrable (fun ω => 1 - p ω) ν := hc.sub hi
   unfold raised
   rw [integral_add hi (hs.const_mul t), integral_const_mul, integral_sub hc hi,
-    integral_const, measureReal_univ_eq_one, one_smul]
+    integral_const, probReal_univ, one_smul]
 
 
 /-! ### Identifying the cost of a trial transfer -/
@@ -256,7 +255,14 @@ theorem Root.transfer_cost {z : Root η r} {t : ℝ}
     z.cost = loss z.weights t + (z.minus.ordinary t - z.plus.ordinary t) / 2 := by
   rw [Root.cost, hp.cost, hm.cost, ← z.old_pair]
   unfold loss
-  simp only [Root.weights, Move.ordinary]
+  dsimp only [Root.weights]
+  change (remainder (z.plus.x (some 0)) (raised (z.plus.x (some 0)) t) + z.plus.ordinary t) / 2 +
+      D (z.plus.x none) ((1 - t) * z.plus.x none) +
+    ((remainder (z.plus.x (some 0)) (raised (z.plus.x (some 0)) t) + z.minus.ordinary t) / 2 +
+      D (z.minus.x none) ((1 - t) * z.minus.x none)) =
+    remainder (z.plus.x (some 0)) (raised (z.plus.x (some 0)) t) + z.plus.ordinary t +
+      D (z.plus.x none) ((1 - t) * z.plus.x none) + D (z.minus.x none) ((1 - t) * z.minus.x none) +
+    (z.minus.ordinary t - z.plus.ordinary t) / 2
   ring
 
 /-- Only the mass transport of the ordinary remainders is left to use.

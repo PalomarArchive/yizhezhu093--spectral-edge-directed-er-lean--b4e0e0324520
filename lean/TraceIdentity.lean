@@ -40,8 +40,7 @@ private theorem successor (x : Fin n) (w : Fin k → Fin n) (i : Fin (k+1)) :
   · simp [step]
   · intro j
     have e : j.castSucc + 1 = j.succ := by
-      rw [← nat_fin j.castSucc, ← Nat.cast_succ]
-      exact nat_fin j.succ
+      ext; simp [Fin.val_add, Nat.mod_eq_of_lt j.succ.isLt]
     simp [step,e]
 
 theorem trace_words (A : Matrix (Fin n) (Fin n) ℂ) (k : ℕ) :
@@ -90,7 +89,7 @@ private theorem prod_visits (ω : Ω n) (w : Fin k → Fin n) :
   by_cases h : ∀ i, ω (w i,w (step k i)) = true
   · rw [Set.indicator_of_mem (he.mpr h)]
     simp [matrix,h]
-  · rw [Set.indicator_of_not_mem (mt he.mp h),Complex.ofReal_zero]
+  · rw [Set.indicator_of_notMem (mt he.mp h),Complex.ofReal_zero]
     push_neg at h
     obtain ⟨j,hj⟩ := h
     exact prod_eq_zero (mem_univ j) (by simp [matrix,hj])
@@ -103,7 +102,7 @@ theorem trace_real (ω : Ω n) (l : ℕ) :
 theorem first_moment (d : ℝ) (k n : ℕ) [NeZero k] :
     (∫ ω, walks k ω ∂law d n) = ∑ w : Fin k → Fin n, weight d (step k) w := by
   unfold walks
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   exact sum_congr rfl fun _ _ => seen_mean d _
 
 theorem second_moment (d : ℝ) (k n : ℕ) [NeZero k] :
@@ -112,10 +111,10 @@ theorem second_moment (d : ℝ) (k n : ℕ) [NeZero k] :
         (es (step k) u ∪ es (step k) v).card := by
   unfold walks visits
   simp_rw [sq, Finset.sum_mul, Finset.mul_sum, seen_pair]
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   apply sum_congr rfl
   intro u _
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   exact sum_congr rfl fun _ _ => seen_mean d _
 
 end

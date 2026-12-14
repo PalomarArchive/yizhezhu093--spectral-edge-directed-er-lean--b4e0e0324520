@@ -110,7 +110,7 @@ theorem transfer (hr : 0 < r) (he : 0 < η) (hz : ‖z‖ = r) {l : Letter}
     (mul_nonneg (charge_nonneg he _) (degree_nonneg _ _))
   intro b hb
   rw [Nat.cast_add, Nat.cast_one, message_eq]
-  exact (h b hb).trans (add_le_add_left (cash he a hv) _)
+  exact (h b hb).trans (add_le_add_right (cash he a hv) _)
 
 end SpectralEdge.TreeGreen
 end

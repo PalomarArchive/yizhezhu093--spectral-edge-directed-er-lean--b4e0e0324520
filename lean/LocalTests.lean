@@ -51,13 +51,13 @@ theorem column (ω : W) : Integrable (A.K ω) Q ∧ (∫ τ, A.K ω τ ∂Q) ≤
       · rw [K, indicator_of_mem hs, ← A.sameE τ σ hs, indicator_of_mem hτ,
           den, den, ← A.sameC τ σ hs, ← A.sameE τ σ hs]
       · have hn : ω ∉ A.E σ := (Set.disjoint_left.mp (A.disjoint τ σ hs) hτ)
-        rw [K, indicator_of_not_mem hs, indicator_of_not_mem hn]
+        rw [K, indicator_of_notMem hs, indicator_of_notMem hn]
     rw [he]
     refine ⟨(integrable_const _).indicator (A.meas τ), ?_⟩
     rw [integral_indicator_const _ (A.meas τ), smul_eq_mul, ← mul_div_assoc, mul_one]
     exact (div_le_one (A.den_pos τ)).mpr (le_max_left _ _)
   · push_neg at h
-    have he : A.K ω = fun _ => 0 := funext fun τ => indicator_of_not_mem (h τ) _
+    have he : A.K ω = fun _ => 0 := funext fun τ => indicator_of_notMem (h τ) _
     rw [he]
     exact ⟨integrable_zero _ _ _, by simp⟩
 
@@ -80,11 +80,11 @@ theorem fold (X : W → ℝ) :
     Integrable (fun τ => ∫ ω, X ω * A.K ω τ ∂P) Q ∧
     (∫ τ, ∫ ω, X ω * A.K ω τ ∂P ∂Q) =
       ∫ ω, X ω * (∫ τ, A.K ω τ ∂Q) ∂P := by
-  simp_rw [integral_fintype (μ := P) _ Integrable.of_finite, smul_eq_mul]
+  simp_rw [integral_fintype (μ := P) Integrable.of_finite, smul_eq_mul]
   have hi (ω : W) : Integrable (fun τ => P.real {ω} * (X ω * A.K ω τ)) Q :=
     ((A.column ω).1.const_mul _).const_mul _
-  refine ⟨integrable_finset_sum _ (fun i _ => hi i), ?_⟩
-  rw [integral_finset_sum _ (fun i _ => hi i)]
+  refine ⟨integrable_finsetSum _ (fun i _ => hi i), ?_⟩
+  rw [integral_finsetSum _ (fun i _ => hi i)]
   simp_rw [integral_const_mul]
 
 theorem int_mass : Integrable A.mass Q := by

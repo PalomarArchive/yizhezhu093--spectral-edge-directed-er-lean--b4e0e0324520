@@ -83,7 +83,7 @@ theorem cost (ha : A ⊆ S) (hk : 0 < S.card) (hs : (S.card:ℝ) ≤ κ*n) :
     by_cases hω : ω ∈ few A C S
     · rw [Set.indicator_of_mem hω, Pi.one_apply]
       exact score_large ha hk hn hd (g.logarithm hk hs) hω
-    · rw [Set.indicator_of_not_mem hω]
+    · rw [Set.indicator_of_notMem hω]
       exact mul_nonneg (exp_pos _).le (score_nn _ _ _ (sq_nonneg _) _)
   have he := integral_mono (μ := P) Integrable.of_finite Integrable.of_finite h
   unfold F P at he

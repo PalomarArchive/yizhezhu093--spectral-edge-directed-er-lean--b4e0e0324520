@@ -37,7 +37,7 @@ private theorem clipped_first (hs : 0 < (S.card : ℝ)) (hb : 0 < B)
   have h := sum_le_sum (s := S) (fun i _ => hm i)
   rw [sum_const,nsmul_eq_mul] at h
   unfold clippedMean
-  rw [integral_div,integral_finset_sum _ (fun _ _ => Integrable.of_finite),
+  rw [integral_div,integral_finsetSum _ (fun _ _ => Integrable.of_finite),
     le_div_iff₀ hs,mul_comm]
   exact h
 
@@ -63,7 +63,7 @@ private theorem clipped_second (hs : 0 < (S.card : ℝ)) (hb : 0 < B)
           (hl _ _))).trans (hc i j h)
   have hm (i : Fin n) (hi : i ∈ S) : (∫ ω, ∑ j ∈ S, X i ω * X j ω ∂P) ≤
       S.card * (1 + 3*δ^2) + B := by
-    rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+    rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
     refine (sum_le_sum (fun j _ => hq i j)).trans_eq ?_
     rw [sum_add_distrib,sum_const,nsmul_eq_mul]
     simp [hi]
@@ -71,7 +71,7 @@ private theorem clipped_second (hs : 0 < (S.card : ℝ)) (hb : 0 < B)
   rw [sum_const,nsmul_eq_mul] at h
   change (∫ ω, ((∑ i ∈ S, X i ω)/S.card)^2 ∂P) ≤ _
   simp_rw [div_pow,sq,Finset.sum_mul,Finset.mul_sum]
-  rw [integral_div,integral_finset_sum _ (fun _ _ => Integrable.of_finite),
+  rw [integral_div,integral_finsetSum _ (fun _ _ => Integrable.of_finite),
     div_le_iff₀ (mul_pos hs hs)]
   apply h.trans
   have ha := mul_le_mul_of_nonneg_left ((div_le_iff₀ hs).mp hsz) hs.le
@@ -89,7 +89,7 @@ theorem clipped_absolute (hs : 0 < (S.card : ℝ)) (hb : 0 < B) (hd : 0 < δ)
   have h := integral_mono (μ := P) Integrable.of_finite Integrable.of_finite hp
   rw [integral_const_mul,integral_add Integrable.of_finite Integrable.of_finite,
     integral_sub Integrable.of_finite Integrable.of_finite,integral_const,
-    measureReal_univ_eq_one,one_smul,integral_const_mul] at h
+    probReal_univ,one_smul,integral_const_mul] at h
   apply le_of_mul_le_mul_left _ (show 0 < 6*δ by positivity)
   unfold g at h
   linarith only [h,clipped_first hs hb hl hu hf,clipped_second hs hb hsz hl hu hc,sq_nonneg δ]

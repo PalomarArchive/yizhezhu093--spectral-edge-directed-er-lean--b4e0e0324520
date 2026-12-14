@@ -45,7 +45,7 @@ private theorem diag_scalar (x : ℂ) :
 theorem square_blocks (B : Sq) (η : ℝ) :
     (base B η)ᴴ * base B η = fromBlocks (gram Bᴴ η) 0 0 (gram B η) := by
   rw [square, diag_scalar]
-  simp [H, gram, fromBlocks_multiply, fromBlocks_add]
+  simp [H, Jacobi.gram, fromBlocks_multiply, fromBlocks_add]
 
 private theorem gram_unit (B : Sq) (hη : 0 < η) : IsUnit (gram B η).det := by
   rw [gram_det]

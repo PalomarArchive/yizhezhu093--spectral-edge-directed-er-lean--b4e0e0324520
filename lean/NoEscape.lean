@@ -83,7 +83,9 @@ theorem impossible (L : ∀ n, Law d s (η n) (F n))
   have hgap := Moment.subcritical_atom hd' (h.positive hd hs hsd he) hx
   have hu := hz.mono_left hle
   have hc : Tendsto (fun n => 1 / (d + δ n)) p (𝓝 (1/d)) := by
-    simpa only [add_zero] using tendsto_const_nhds.div (hu.const_add d) (by simpa using hd'.ne')
+    have h1 : Tendsto (fun n => (1 : ℝ) / (d + δ n)) p (𝓝 (1 / (d + 0))) :=
+      tendsto_const_nhds.div (hu.const_add d) (by simpa using hd'.ne')
+    simpa only [add_zero] using h1
   have htest (a : ℝ) (ha : 0 < a) : 1/d ≤ 1 - S.y a := by
     have ht := (hu.const_mul a).const_sub 1
     have hl := hc.mul ht

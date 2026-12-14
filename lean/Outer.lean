@@ -24,7 +24,7 @@ theorem exterior_sum (S : Moment.Samples d s η) (hd : 0 < d)
   simp only [Real.rpow_one, Moment.Samples.xMoment] at hi hm
   have hu : (∫ ω, S.U ω ∂S.P) ≤ η + d * (∫ ω, S.X ω ∂S.P) := by
     simp_rw [S.sum_U]
-    rw [integral_add (integrable_const _) hi, integral_const, measureReal_univ_eq_one, one_smul]
+    rw [integral_add (integrable_const _) hi, integral_const, probReal_univ, one_smul]
     exact add_le_add le_rfl hm
   have hx : Integrable S.X S.P := by
     simpa only [Real.rpow_one] using S.x_int hs₀ he one_pos
@@ -49,7 +49,8 @@ theorem exterior_gap {S : Moment.Samples d s η} (law : PoissonRoot S F)
   have hu := Campbell.u_int S hs₀ he
   have hv := S.same.integrable_snd hu
   have hi := S.independent.integrable_mul hu hv
-  have hprod := S.independent.integral_mul_of_integrable hu hv
+  have hprod := S.independent.integral_mul_eq_mul_integral
+    hu.aestronglyMeasurable hv.aestronglyMeasurable
   rw [← S.same.integral_eq, ← sq] at hprod
   have hnn : 0 ≤ᵐ[S.P] (fun ω => Cavity.deficit s (S.U ω) (S.V ω)) := by
     refine Eventually.of_forall fun ω => ?_
@@ -90,9 +91,9 @@ theorem outer_from_recursion {μ : Measure ℂ} [IsProbabilityMeasure μ] {d : �
   have hm := exterior_limit A (zero_lt_one.trans hd) hr (hf hc)
   have hnull : μ (closedBall (0:ℂ) r)ᶜ = 0 := by
     apply (measureReal_eq_zero_iff (measure_ne_top _ _)).mp
-    rw [measureReal_compl measurableSet_closedBall, measureReal_univ_eq_one]
+    rw [measureReal_compl measurableSet_closedBall, probReal_univ]
     exact le_antisymm hm (by
-      rw [← measureReal_univ_eq_one (μ := μ)]
+      rw [← probReal_univ (μ := μ)]
       exact sub_nonneg.mpr (measureReal_mono (Set.subset_univ _)))
   have hmem : z ∈ (closedBall (0:ℂ) r)ᶜ := by
     simpa only [Set.mem_compl_iff, mem_closedBall, dist_zero_right, not_le] using hrz

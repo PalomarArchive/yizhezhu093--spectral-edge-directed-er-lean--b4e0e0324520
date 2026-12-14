@@ -16,7 +16,7 @@ variable {n : ℕ}
 def remaining (T : Finset (Fin n)) := univ \ T
 
 theorem remaining_card (T : Finset (Fin n)) : (remaining T).card = n - T.card := by
-  rw [remaining,card_sdiff (subset_univ _),card_univ,Fintype.card_fin]
+  rw [remaining,card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin]
 
 def draw (d q : ℝ) : ℕ → Finset (Fin n) → Measure (Ω n)
   | 0, T => fixed d q T
@@ -35,7 +35,7 @@ instance draw_prob (d q : ℝ) (k : ℕ) (T : Finset (Fin n)) :
     split
     next hs =>
       constructor
-      simp only [Measure.smul_apply,smul_eq_mul,Measure.finset_sum_apply,
+      simp only [Measure.smul_apply,smul_eq_mul,Measure.finsetSum_apply,
         measure_univ,sum_const,nsmul_eq_mul,mul_one]
       have hp : 0 < ((remaining T).card : ℝ) := by exact_mod_cast card_pos.mpr hs
       rw [← ENNReal.ofReal_natCast,← ENNReal.ofReal_mul (by positivity),
@@ -46,7 +46,7 @@ theorem draw_step (d q : ℝ) (k : ℕ) (T : Finset (Fin n)) (hs : (remaining T)
     (E : Set (Ω n)) :
     (draw d q (k+1) T).real E =
       (∑ i ∈ remaining T, (draw d q k (insert i T)).real E) / (remaining T).card := by
-  rw [Measure.real,draw,if_pos hs,Measure.smul_apply,smul_eq_mul,Measure.finset_sum_apply,
+  rw [Measure.real,draw,if_pos hs,Measure.smul_apply,smul_eq_mul,Measure.finsetSum_apply,
     ENNReal.toReal_mul,ENNReal.toReal_ofReal (by positivity),
     ENNReal.toReal_sum (fun _ _ => measure_ne_top _ _),one_div,inv_mul_eq_div]
   rfl

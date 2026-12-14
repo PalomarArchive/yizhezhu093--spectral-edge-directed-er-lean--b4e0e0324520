@@ -89,9 +89,9 @@ theorem project_shift {n : ℕ} (σ : Signs m) (z : Fin m → ℂ) (v : Fin n �
   have he : (fun j => z j + ∑ i ∈ I, if ω i then v i j else 0) =
       z + ∑ i, if ω i then (if i ∈ I then v i else 0) else 0 := by
     funext j
-    simp only [Pi.add_apply,sum_apply]
+    simp only [Pi.add_apply, Finset.sum_apply]
     congr 1
-    rw [← sum_subset (subset_univ I) (f := fun i =>
+    rw [← Finset.sum_subset (subset_univ I) (f := fun i =>
       (if ω i then (if i ∈ I then v i else 0) else 0) j)
       (fun i _ hi => by simp [hi])]
     refine sum_congr rfl fun i hi => ?_

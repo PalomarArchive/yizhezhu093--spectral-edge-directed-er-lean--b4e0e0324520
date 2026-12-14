@@ -43,7 +43,7 @@ private theorem chance (M : Mat r m) (ℓ : ℕ) (e : Fin m ↪ Fin n)
   rw [← mul_div_assoc,show (2:ℝ)*2000 = 4000 by norm_num]
   apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
   apply Real.sqrt_le_sqrt
-  rw [← show κ * (n:ℝ) * (d/n) = κ*d by field_simp; ring]
+  rw [← show κ * (n:ℝ) * (d/n) = κ*d by field_simp]
   exact mul_le_mul_of_nonneg_right hJ hp.le
 
 theorem chance_col (M : Mat k k) (j : ℕ) (e : Fin k ↪ Fin n)
@@ -58,7 +58,7 @@ theorem chance_col (M : Mat k k) (j : ℕ) (e : Fin k ↪ Fin n)
     intro ω hω
     exact le_of_not_gt (fun hh => hω.2 (fun _ => hh.le))
   have h : {ω | colFailure M (SmallBall.fresh e I z ω) j e I κ b} = ∅ :=
-    Set.eq_empty_of_forall_not_mem fun _ hω => hω.2 (fun h => (hsp (hω.1 h)).elim)
+    Set.eq_empty_of_forall_notMem fun _ hω => hω.2 (fun h => (hsp (hω.1 h)).elim)
   rw [h,measureReal_empty]
   positivity
 
@@ -74,7 +74,7 @@ theorem chance_row (M : Mat k k) (Y : Vec k) (j : ℕ) (e : Fin (k+1) ↪ Fin n)
     intro ω hω
     exact le_of_not_gt (fun hh => hω.2 (fun _ => by rw [SmallBall.fresh_star]; exact hh.le))
   have h : {ω | rowFailure M Y (SmallBall.fresh e I z ω) j e I κ b} = ∅ :=
-    Set.eq_empty_of_forall_not_mem fun _ hω => hω.2 (fun h => (hsp (hω.1 h)).elim)
+    Set.eq_empty_of_forall_notMem fun _ hω => hω.2 (fun h => (hsp (hω.1 h)).elim)
   rw [h,measureReal_empty]
   positivity
 

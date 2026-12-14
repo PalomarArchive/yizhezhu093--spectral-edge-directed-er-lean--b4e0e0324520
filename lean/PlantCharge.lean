@@ -73,7 +73,6 @@ theorem charge_budget (hB : 1 ≤ B) (hε : 0 < ε) (hn : P.m+(P.N+P.H) = n)
   rw [div_le_iff₀ (by positivity : 0 < B/ε)]
   apply ((P.M_bound x _ hn.le).trans hf).trans_eq
   field_simp
-  ring
 
 
 private theorem succeed (hB : 1 ≤ B) (hε : 0 < ε) (hn : P.m+(P.N+P.H) = n)

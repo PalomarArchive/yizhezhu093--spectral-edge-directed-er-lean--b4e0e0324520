@@ -24,7 +24,7 @@ def walsh (d : ℝ) (A : Finset (Fin n × Fin n)) (ω : Ω n) : ℝ :=
 
 private theorem bit_int (d : ℝ) (n : ℕ) (f : Bool → ℝ) :
     (∫ x, f x ∂bit d n) = prob d n * f true + (1-prob d n) * f false := by
-  rw [integral_fintype _ Integrable.of_finite]
+  rw [integral_fintype Integrable.of_finite]
   simp [measureReal_def, bit_true, bit_false, ENNReal.toReal_ofReal (prob_nonneg d n),
     ENNReal.toReal_ofReal (sub_nonneg.mpr (prob_le d n))]
 
@@ -44,8 +44,8 @@ theorem orthogonal (d : ℝ) (A B : Finset (Fin n × Fin n)) :
     simp_rw [h, ← prod_mul_distrib]
     letI : MeasureSpace Bool := ⟨bit d n⟩
     letI : IsProbabilityMeasure (volume : Measure Bool) := bit_probability d n
-    exact integral_fintype_prod_eq_prod (E := fun _ => Bool)
-      (Fin n × Fin n) (fun e b => f A e b * f B e b)
+    exact integral_fintype_prod_eq_prod
+      (f := fun e b => f A e b * f B e b)
   rw [hi]
   split
   · next he =>
@@ -91,7 +91,7 @@ theorem supported_count (U : Finset (Fin n)) :
     by_cases hi : i ∈ U
     · exact congrArg Subtype.val (Equiv.congr_fun h ⟨i,hi⟩)
     · have he (ρ : ↥(supportedPerms U)) : ρ.val i = i :=
-        Perm.not_mem_support.mp fun hp => hi ((mem_filter.mp ρ.property).2 hp)
+        Perm.notMem_support.mp fun hp => hi ((mem_filter.mp ρ.property).2 hp)
       rw [he σ, he τ]
   simpa [Fintype.card_perm] using Fintype.card_le_of_injective g hg
 
@@ -103,12 +103,13 @@ theorem edges_unique {S U : Finset (Fin n)} (hu : (U \ S).card ≤ 1)
     have hne : σ j ≠ τ j := by
       intro he
       apply Perm.mem_support.mp hj
-      rw [Perm.mul_apply, he, Perm.inv_apply_self]
+      rw [Perm.mul_apply, he]
+      simp
     apply mem_sdiff.mpr
     constructor
     · by_contra hn
       have hfix (ρ : Perm (Fin n)) (hr : ρ ∈ supportedPerms U) : ρ j = j :=
-        Perm.not_mem_support.mp fun hp => hn ((mem_filter.mp hr).2 hp)
+        Perm.notMem_support.mp fun hp => hn ((mem_filter.mp hr).2 hp)
       exact hne ((hfix σ hσ).trans (hfix τ hτ).symm)
     · intro hj'
       have hm : (σ j, j) ∈ edges S τ := h ▸ mem_image_of_mem _ hj'
@@ -128,7 +129,7 @@ theorem expect_mul_sum {ι κ : Type*} (d : ℝ) (s : Finset ι) (t : Finset κ)
     (a : ι → Ω n → ℝ) (b : κ → Ω n → ℝ) :
     (∫ ω, (∑ i ∈ s, a i ω) * (∑ j ∈ t, b j ω) ∂law d n) =
       ∑ i ∈ s, ∑ j ∈ t, ∫ ω, a i ω * b j ω ∂law d n := by
-  simp_rw [sum_mul, mul_sum, integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  simp_rw [sum_mul, mul_sum, integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
 
 theorem expect_sq_sum {ι : Type*} (d : ℝ) (s : Finset ι) (a : ι → Ω n → ℝ)
     (h : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → (∫ ω, a i ω * a j ω ∂law d n) = 0) :
@@ -176,7 +177,8 @@ theorem minor_sq (d : ℝ) {S U : Finset (Fin n)} (hu : (U \ S).card ≤ 1) :
 theorem minor_eq (d : ℝ) {S U : Finset (Fin n)} (hs : S ⊆ U) (ω : Ω n) :
     minor d S U ω = Matrix.det (fun i j => if j ∈ S then center (prob d n) (ω (i,j))
       else if j ∈ U then 1 else if i = j then 1 else 0 : Matrix (Fin n) (Fin n) ℝ) := by
-  rw [minor, supportedPerms, Matrix.det_apply', sum_filter]
+  rw [minor, supportedPerms, Matrix.det_apply' (M := (fun i j => if j ∈ S then center (prob d n) (ω (i,j))
+      else if j ∈ U then 1 else if i = j then 1 else 0 : Matrix (Fin n) (Fin n) ℝ)), sum_filter]
   apply sum_congr rfl
   intro σ _
   split
@@ -191,7 +193,7 @@ theorem minor_eq (d : ℝ) {S U : Finset (Fin n)} (hs : S ⊆ U) (ω : Ω n) :
         simp only [if_neg hj]
         split
         · rfl
-        · next hu => exact if_pos (Perm.not_mem_support.mp fun hp => hu (he hp)))]
+        · next hu => exact if_pos (Perm.notMem_support.mp fun hp => hu (he hp)))]
     exact prod_congr rfl fun j hj => (if_pos hj).symm
   · next he =>
     obtain ⟨j,hj,hu⟩ := Finset.not_subset.mp he

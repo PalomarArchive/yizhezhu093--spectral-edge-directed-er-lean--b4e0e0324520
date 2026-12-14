@@ -16,7 +16,8 @@ theorem transfer (ht : close d P) {A : ∀ n, Set (Ω n)}
     (h : Tendsto (fun n => P n (A n)) atTop (𝓝 0)) :
     Tendsto (fun n => law d n (A n)) atTop (𝓝 0) := by
   have h₁ : Tendsto (fun n => (P n).real (A n)) atTop (𝓝 0) := by
-    simpa [Measure.real] using (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
+    simpa only [Measure.real, Function.comp_def, ENNReal.toReal_zero] using
+      (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
   have ht' := ht.add h₁
   rw [add_zero] at ht'
   have h₂ : Tendsto (fun n => (law d n).real (A n)) atTop (𝓝 0) := by

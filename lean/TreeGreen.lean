@@ -28,7 +28,7 @@ theorem propagate (hr : 0 < r) (he : 0 < η) (hw : ‖w‖ = 1) (h : Match m i �
       Complex.ofReal_zero, zero_add]
     have hh := leaf he (step_nonneg m) (degree_nonneg m τ) (a v l.1) (a (v++[l]) false)
       (a (v++[l]) true) b hb
-    exact hh.trans (add_le_add_left (pay_here (cost_nn he a m τ) hv) _)
+    exact hh.trans (add_le_add_right (pay_here (cost_nn he a m τ) hv) _)
   | succ k ih =>
     have hv' := earlier hv (by simp; omega)
     have hz : ‖phase (r*w) (active (v++[l]))‖ = r := by

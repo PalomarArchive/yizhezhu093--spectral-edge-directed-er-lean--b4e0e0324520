@@ -79,7 +79,6 @@ theorem present_limit (d : ℝ) (k : ℕ) :
     rw [Nat.descFactorial_succ, Nat.cast_mul, Nat.sub_sub,
       Nat.cast_sub (show 1 + k ≤ n by omega), Nat.add_comm 1 k, pow_succ]
     field_simp
-    ring
 
 /-- A fixed correction to the number of tested absences does not affect
 the exponential limit. The zero-slope case uses natural subtraction. -/
@@ -92,7 +91,7 @@ theorem absent_limit (d : ℝ) (b c : ℕ) :
   have ht := hz.const_sub 1
   rw [sub_zero] at ht
   have hr : Tendsto (fun n : ℕ => (1 - d/n)^n) atTop (𝓝 (Real.exp (-d))) := by
-    simpa only [neg_div, sub_eq_add_neg] using tendsto_one_plus_div_pow_exp (-d)
+    simpa only [neg_div, sub_eq_add_neg] using Real.tendsto_one_add_div_pow_exp (-d)
   have h := (hr.pow b).div (ht.pow c) (by simp)
   rw [one_pow, div_one, ← Real.exp_nat_mul, mul_comm (b:ℝ)] at h
   refine h.congr' ?_

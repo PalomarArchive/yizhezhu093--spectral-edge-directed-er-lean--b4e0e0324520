@@ -21,8 +21,8 @@ def drv (d η : ℝ) (w : ℂ) (n : ℕ) (x : ℝ) :=
 theorem deriv (d : ℝ) {η : ℝ} (hη : 0 < η) (w : ℂ) (n : ℕ) (x : ℝ) :
     HasDerivAt (prof d η w n) (drv d η w n x) x := by
   change HasDerivAt (fun t => prof d η w n t) (drv d η w n x) x
-  simp_rw [prof, drv, integral_fintype _ Integrable.of_finite, smul_eq_mul]
-  apply HasDerivAt.sum
+  simp_rw [prof, drv, integral_fintype Integrable.of_finite, smul_eq_mul]
+  apply HasDerivAt.fun_sum
   intro ω _
   exact (BlockGreen.radial_hasDerivAt (Bernoulli.matrix ω) w x hη).const_mul _
 
@@ -32,7 +32,7 @@ theorem lip (d : ℝ) {η : ℝ} (hη : 0 < η) {w : ℂ} (hw : ‖w‖ = 1)
   rw [drv, drv, ← integral_sub Integrable.of_finite Integrable.of_finite,
     ← Real.norm_eq_abs]
   apply (norm_integral_le_of_norm_le_const (C := |x-y|/η^2) _).trans
-  · rw [measureReal_univ_eq_one, mul_one, one_div, inv_mul_eq_div]
+  · rw [probReal_univ, mul_one, one_div, inv_mul_eq_div]
   · refine Filter.Eventually.of_forall fun ω => ?_
     rw [Real.norm_eq_abs]
     exact BlockGreen.radial_lipschitz (Bernoulli.matrix ω) hw hη x y

@@ -38,9 +38,9 @@ theorem sampleLoss_bound (R : ℝ) (ω : Ω n) :
     unfold f loss floored kernel
     fun_prop
   unfold sampleLoss
-  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_finset_sum _ hm]
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_finsetSum _ hm]
   apply le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum
-    (fun i (_ : i ∈ Finset.univ) => loss_bound R (eig ω i))) (zero_le _))
+    (fun i (_ : i ∈ Finset.univ) => loss_bound R (eig ω i))) (zero_le))
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_assoc]
   have he : ENNReal.ofReal (1 / (n:ℝ)) * (n:ℝ≥0∞) ≤ 1 := by
     by_cases hn : n = 0
@@ -48,14 +48,14 @@ theorem sampleLoss_bound (R : ℝ) (ω : Ω n) :
     have h' : (n:ℝ) ≠ 0 := by positivity
     rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity),
       div_mul_cancel₀ _ h', ENNReal.ofReal_one]
-  exact (mul_le_mul_of_nonneg_right he (zero_le _)).trans_eq (one_mul _)
+  exact (mul_le_mul_of_nonneg_right he (zero_le)).trans_eq (one_mul _)
 
 theorem sampleLoss_majorant (R : ℝ) (z : ℂ) (ω : Ω n) :
     ENNReal.ofReal |average (floored R z) ω - average (kernel z) ω| ≤ sampleLoss R z ω := by
-  rw [average, average, ← sub_div, ← Finset.sum_sub_distrib, abs_div,
+  rw [ModelEdge.average, ModelEdge.average, ← sub_div, ← Finset.sum_sub_distrib, abs_div,
     abs_of_nonneg (Nat.cast_nonneg n : 0 ≤ (n:ℝ)), div_eq_inv_mul,
     ENNReal.ofReal_mul (by positivity), sampleLoss, one_div]
-  apply mul_le_mul_of_nonneg_left _ (zero_le _)
+  apply mul_le_mul_of_nonneg_left _ (zero_le)
   apply (ENNReal.ofReal_le_ofReal (Finset.abs_sum_le_sum_abs _ _)).trans
   rw [ENNReal.ofReal_sum_of_nonneg (fun _ _ => abs_nonneg _)]
   exact le_rfl
@@ -92,7 +92,7 @@ theorem joint_vanishes (d : ℝ) (μ : Measure ℂ) [IsProbabilityMeasure μ] :
     have h := cost_tends_zero.comp (tendsto_natCast_atTop_atTop (R := ℝ))
     simpa using h.add h
   apply (lintegral_eq_zero_iff (Measurable.liminf hm)).mp
-  apply le_antisymm _ (zero_le _)
+  apply le_antisymm _ (zero_le)
   apply (lintegral_liminf_le hm).trans
   rw [← hc.liminf_eq]
   exact liminf_le_liminf (Eventually.of_forall hb)
@@ -139,7 +139,7 @@ private theorem good_sample {δ : ℝ} (hδ : 0 < δ) {bad : Set (Ω n)}
   have hA : law d n A < 1/2 := by
     have h := (mul_meas_ge_le_lintegral (μ := law d n)
       (measurable_of_countable (sampleLoss R z)) (ENNReal.ofReal δ)).trans_lt he
-    exact lt_of_not_ge (fun ha => not_le.mpr h (mul_le_mul_of_nonneg_left ha (zero_le _)))
+    exact lt_of_not_ge (fun ha => not_le.mpr h (mul_le_mul_of_nonneg_left ha (zero_le)))
   have hu := (measure_union_le bad A).trans_lt (ENNReal.add_lt_add hbad hA)
   rw [ENNReal.add_halves] at hu
   have h : ¬ (Set.univ : Set (Ω n)) ⊆ bad ∪ A := by
@@ -166,7 +166,7 @@ theorem identify {σ : Measure ℝ} [IsProbabilityMeasure σ]
   have ha : 0 < a := ENNReal.mul_pos_iff.mpr
     ⟨ENNReal.ofReal_pos.mpr hδ, ENNReal.half_pos one_ne_zero⟩
   have hle : a ≤ ENNReal.ofReal δ := by
-    exact mul_le_of_le_one_right (zero_le _) (le_self_add.trans_eq (ENNReal.add_halves _))
+    exact mul_le_of_le_one_right (zero_le) (le_self_add.trans_eq (ENNReal.add_halves _))
   have hk := (tendsto_natCast_atTop_atTop (R := ℝ)).eventually
     (eventually_ge_atTop (‖z‖ + (Real.sqrt d + 1)))
   obtain ⟨k,hk',hkerr⟩ := (hk.and_frequently (frequently_lt_of_liminf_lt

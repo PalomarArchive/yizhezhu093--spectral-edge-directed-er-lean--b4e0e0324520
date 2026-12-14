@@ -17,7 +17,6 @@ theorem tiny_card (ha : 0 < a) (hK : 1 ≤ K) (hk : 0 < k)
   rw [sub_eq_add_neg, exp_add,show exp L = n/k by rw [he, exp_log (by positivity)]] at h
   convert mul_le_mul_of_nonneg_right h hk.le using 1
   field_simp
-  ring
 
 /-- Aggregated degree cost of the next layer. No bound on the maximum
 degree is needed. -/

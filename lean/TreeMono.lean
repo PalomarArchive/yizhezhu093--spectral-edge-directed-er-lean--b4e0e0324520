@@ -26,7 +26,7 @@ theorem regular_le (hd : 1 < d) (he : 0 < η) (hr : 0 < r) :
       (he.le.trans (A.lowerU false ω))
   rw [← hm]
   refine (integral_mono (A.intVal false he hr) (integrable_const _) hb).trans_eq ?_
-  rw [integral_const, measureReal_univ_eq_one, one_smul]
+  rw [integral_const, probReal_univ, one_smul]
 
 theorem regular_lt_one (hd : 1 < d) (he : 0 < η) (hr : 0 < r) :
     regular d r η < 1 := by

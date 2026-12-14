@@ -1,5 +1,6 @@
 import TraceExcess
 import Mathlib.Dynamics.PeriodicPts.Defs
+import Mathlib.Data.ZMod.Defs
 
 /-!
 # Functional words are repetitions of a cycle
@@ -17,21 +18,23 @@ noncomputable section
 variable {k n : ℕ} [NeZero k] {d : ℝ}
 def step (k : ℕ) [NeZero k] (i : Fin k) := i+1
 
-theorem nat_fin (i : Fin k) : ((i.val : ℕ) : Fin k) = i := by
+theorem nat_fin (i : Fin k) : Fin.ofNat k i.val = i := by
   ext
-  rw [Fin.val_natCast, Nat.mod_eq_of_lt i.isLt]
+  simp [Fin.ofNat, Nat.mod_eq_of_lt i.isLt]
 
 theorem trajectory {w : Fin k → Fin n} {f : Fin n → Fin n}
     (h : ∀ i, w (step k i) = f (w i)) (j : Fin k) (l : ℕ) :
-    w (j+(l:Fin k)) = f^[l] (w j) := by
+    w (j + Fin.ofNat k l) = f^[l] (w j) := by
   induction l with
-  | zero => simp
+  | zero => simp [Fin.ofNat]
   | succ l ih =>
-    rw [Nat.cast_succ, ← add_assoc, ← step, h, ih, Function.iterate_succ_apply']
+    have h1 : Fin.ofNat k (l + 1) = Fin.ofNat k l + 1 := by
+      ext; simp [Fin.ofNat, Fin.val_add, Nat.add_mod]
+    rw [h1, ← add_assoc, ← step, h, ih, Function.iterate_succ_apply']
 
 theorem orbit {w : Fin k → Fin n} {f : Fin n → Fin n}
     (h : ∀ i, w (step k i) = f (w i)) (l : ℕ) :
-    w (l:Fin k) = f^[l] (w 0) := by
+    w (Fin.ofNat k l) = f^[l] (w 0) := by
   simpa only [zero_add] using trajectory h 0 l
 
 theorem first_period {w : Fin k → Fin n} {f : Fin n → Fin n}
@@ -40,7 +43,7 @@ theorem first_period {w : Fin k → Fin n} {f : Fin n → Fin n}
       0 < minimalPeriod f (w 0) ∧ minimalPeriod f (w 0) ∣ k := by
   have hp : IsPeriodicPt f k (w 0) := by
     change f^[k] (w 0) = w 0
-    rw [← orbit h, Fin.natCast_self]
+    rw [← orbit h, show Fin.ofNat k k = 0 by ext; simp [Fin.ofNat]]
   have hpos := hp.minimalPeriod_pos (NeZero.pos k)
   let m := minimalPeriod f (w 0)
   let g (j : Fin m) := f^[j.val] (w 0)
@@ -91,7 +94,7 @@ theorem family_bound (n m : ℕ) (k : ℕ) [NeZero k] :
       card_le_card_of_surjOn _ hs
   · have he : ((family k n).filter fun w => (vs w).card = m) = ∅ := by
       ext w
-      simp only [Finset.not_mem_empty, iff_false]
+      simp only [Finset.notMem_empty, iff_false]
       intro hw
       obtain ⟨hf,hc⟩ := mem_filter.mp hw
       obtain ⟨f,hf⟩ := (mem_filter.mp hf).2

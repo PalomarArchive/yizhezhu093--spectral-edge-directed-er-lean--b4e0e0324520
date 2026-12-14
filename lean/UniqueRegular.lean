@@ -42,7 +42,6 @@ private theorem late_error (d : ℝ) (hδ : 0 < δ) :
   simp only [Function.comp_apply]
   rw [show -δ-δ*(intensity n-d) = -(δ*intensity n)+(-δ+δ*d) by ring,exp_add]
   field_simp
-  ring
 
 private theorem early_error (hδ : 0 < δ) :
     Tendsto (fun n : ℕ => (n:ℝ)^2 * exp (-δ*((pause n / 200 : ℕ):ℝ)) / (1-exp (-δ)))
@@ -71,8 +70,8 @@ private theorem early_error (hδ : 0 < δ) :
   refine (mul_le_mul_of_nonneg_left (exp_le_exp.mpr he) (sq_nonneg _)).trans_eq ?_
   rw [Real.exp_neg,show 3*log (n:ℝ) = (↑(3:ℕ):ℝ)*log n by norm_num,Real.exp_nat_mul,
     Real.exp_log hnp]
+  change (n:ℝ)^2 * ((n:ℝ)^3)⁻¹ = (n:ℝ)⁻¹
   field_simp
-  ring
 
 theorem regular (hd : 1 < d) :
     ∃ δ κ K : ℝ, 0 < δ ∧ 0 < κ ∧ κ * Real.exp 1 ≤ 1 ∧ 1 ≤ K ∧

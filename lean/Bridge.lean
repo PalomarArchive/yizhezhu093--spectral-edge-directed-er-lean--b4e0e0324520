@@ -74,9 +74,10 @@ def PoissonRoot.law {S : Moment.Samples d s η} (h : PoissonRoot S F) (hs : 0 < 
       unfold Cavity.deficit Moment.Samples.pair
       have hp := add_pos_of_pos_of_nonneg hs (hn ω)
       field_simp
+      ring
     simp_rw [he]
     rw [integral_sub (integrable_const _) hi, h.radial, integral_const,
-      measureReal_univ_eq_one, one_smul]
+      probReal_univ, one_smul]
 
 /-- At one radius: noncollapse implies that any extracted limiting law
 has positive mass away from zero. This compactness and Portmanteau step

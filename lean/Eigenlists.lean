@@ -8,6 +8,8 @@ open scoped Topology
 namespace SpectralEdge.Eigenlists
 open OrderStatistics
 noncomputable section
+open Classical in
+section
 
 variable {n : ℕ}
 
@@ -22,14 +24,6 @@ gives the deterministic estimate for the atom at zero.
 
 private def larger (z w : ℂ) : Prop := ‖w‖ ≤ ‖z‖
 
-private instance : DecidableRel larger := fun z w => inferInstanceAs (Decidable (‖w‖ ≤ ‖z‖))
-
-private instance : IsTrans ℂ larger where
-  trans _ _ _ h k := le_trans k h
-
-private instance : IsTotal ℂ larger where
-  total z w := le_total ‖w‖ ‖z‖
-
 def sortedRoots (A : Matrix (Fin n) (Fin n) ℂ) : List ℂ :=
   A.charpoly.roots.toList.mergeSort (fun z w => decide (larger z w))
 
@@ -38,8 +32,8 @@ theorem sortedRoots_multiset (A : Matrix (Fin n) (Fin n) ℂ) :
   exact (Multiset.coe_eq_coe.mpr (List.mergeSort_perm _ _)).trans (Multiset.coe_toList _)
 
 theorem sortedRoots_length (A : Matrix (Fin n) (Fin n) ℂ) : (sortedRoots A).length = n := by
-  have hs := Polynomial.natDegree_eq_card_roots (IsAlgClosed.splits A.charpoly)
-  rw [Polynomial.map_id, Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin] at hs
+  have hs := (IsAlgClosed.splits A.charpoly).natDegree_eq_card_roots
+  rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin] at hs
   exact (congrArg Multiset.card (sortedRoots_multiset A)).trans hs.symm
 
 def spectrum (A : Matrix (Fin n) (Fin n) ℂ) (i : Fin n) : ℂ :=
@@ -50,8 +44,15 @@ theorem ordered (A : Matrix (Fin n) (Fin n) ℂ) :
   intro i j hij
   rcases hij.eq_or_lt with h | h
   · exact le_of_eq (by rw [h])
-  · have hc : List.Pairwise larger (sortedRoots A) := List.sorted_mergeSort' larger _
-    exact List.pairwise_iff_get.mp hc _ _ ((Fin.cast_lt_cast (sortedRoots_length A).symm).mpr h)
+  · have hc : List.Pairwise (fun z w => decide (larger z w) = true) (sortedRoots A) :=
+      List.pairwise_mergeSort
+        (fun a b c hab hbc => decide_eq_true ((of_decide_eq_true hbc).trans (of_decide_eq_true hab)))
+        (fun a b => by
+          rcases le_total ‖b‖ ‖a‖ with h | h
+          · simp [decide_eq_true (show larger a b from h)]
+          · simp [decide_eq_true (show larger b a from h)]) _
+    have hlt := List.pairwise_iff_get.mp hc _ _ ((Fin.cast_lt_cast (sortedRoots_length A).symm).mpr h)
+    exact of_decide_eq_true hlt
 
 theorem spectrum_roots (A : Matrix (Fin n) (Fin n) ℂ) :
     (List.ofFn (spectrum A) : Multiset ℂ) = A.charpoly.roots := by
@@ -80,8 +81,7 @@ theorem multiplicity (A : Matrix (Fin n) (Fin n) ℂ) (z : ℂ) :
 each eigenvalue repeated according to algebraic multiplicity. -/
 theorem factorization (A : Matrix (Fin n) (Fin n) ℂ) :
     A.charpoly = ∏ i, (X - C (spectrum A i)) := by
-  have hs := Polynomial.natDegree_eq_card_roots (IsAlgClosed.splits A.charpoly)
-  rw [Polynomial.map_id] at hs
+  have hs := (IsAlgClosed.splits A.charpoly).natDegree_eq_card_roots
   have he := Polynomial.prod_multiset_X_sub_C_of_monic_of_roots_card_eq
     A.charpoly_monic hs.symm
   rw [← spectrum_multiset, Multiset.map_map] at he
@@ -150,5 +150,6 @@ theorem zero_atom [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (fun m ω => (Finset.univ.filter (fun i : Fin m => ∀ j, A m ω i j = 0)).card)
     _ (zero_rows_fraction A) hconv
 
+end
 end
 end SpectralEdge.Eigenlists

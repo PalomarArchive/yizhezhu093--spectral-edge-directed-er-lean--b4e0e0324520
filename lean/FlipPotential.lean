@@ -17,7 +17,7 @@ local notation "Sq" => Matrix (Fin n) (Fin n) ℂ
 private theorem tr_term (M D : Sq) (η : ℝ) :
     ((gram M η)⁻¹ * (Dᴴ * M + Mᴴ * D)).trace.re / 2 =
       (((gram M η)⁻¹ * Mᴴ) * D).trace.re := by
-  have hg : (gram M η)ᴴ = gram M η := by simp [gram, conjTranspose_smul]
+  have hg : (gram M η)ᴴ = gram M η := by simp [Jacobi.gram, conjTranspose_smul]
   have he : ((gram M η)⁻¹ * (Dᴴ * M)).trace =
       conj ((((gram M η)⁻¹ * Mᴴ) * D).trace) := by
     rw [← Complex.star_def, ← Matrix.trace_conjTranspose, conjTranspose_mul,

@@ -93,6 +93,7 @@ private theorem pot_meas (μ : Measure ℂ) [IsProbabilityMeasure μ] : Measurab
   have hm : Measurable (fun p : ℂ × ℂ => Real.log ‖p.1-p.2‖) := by fun_prop
   exact (hm.stronglyMeasurable.integral_prod_right' (ν := μ)).measurable
 
+set_option maxHeartbeats 800000 in
 private theorem shifted_eq (h : ∀ᵐ z : ℂ ∂volume, Hole.L μ z = Hole.L ν z + c) (r : ℝ) :
     ∀ᵐ w : ℂ ∂volume, ∀ᵐ θ ∂angles,
       Hole.L μ (w+r*phase θ) = Hole.L ν (w+r*phase θ) + c := by

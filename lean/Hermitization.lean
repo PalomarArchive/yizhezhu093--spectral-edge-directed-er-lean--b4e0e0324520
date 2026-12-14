@@ -21,8 +21,11 @@ local notation "Sq" => Matrix (Fin n) (Fin n) ℂ
 
 theorem eval_charpoly (M : Sq) (z : ℂ) :
     M.charpoly.eval z = (z • (1 : Sq) - M).det := by
-  rw [Matrix.charpoly, Matrix.eval_det, Matrix.matPolyEquiv_charmatrix,
-    eval_sub, eval_X, eval_C, Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
+  rw [Matrix.charpoly, ← Polynomial.coe_evalRingHom, RingHom.map_det]
+  congr 1
+  ext i j
+  simp [Matrix.charmatrix_apply, Matrix.diagonal_apply, Matrix.one_apply]
+  split_ifs <;> simp
 
 theorem shift_det (M : Sq) (z : ℂ) :
     (z • (1 : Sq) - M).det = ∏ i, (z - Eigenlists.spectrum M i) := by
@@ -42,7 +45,7 @@ theorem eigenvector (M : Sq) (i : Fin n) :
   have h := (Eigenlists.root_iff M (Eigenlists.spectrum M i)).mp ⟨i, rfl⟩
   rw [Polynomial.IsRoot, eval_charpoly] at h
   obtain ⟨v, hv, hk⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h
-  rw [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec, sub_eq_zero] at hk
+  rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, sub_eq_zero] at hk
   exact ⟨v, hv, hk.symm⟩
 
 private def energy (v : Fin n → ℂ) := ∑ i, Complex.normSq (v i)

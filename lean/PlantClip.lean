@@ -54,17 +54,17 @@ theorem finite_event {X : Type} [Fintype X] [MeasurableSpace X] [MeasurableSingl
     (P : Measure X) [IsFiniteMeasure P] (E : Set X) :
     P.real E = ∑ x, P.real {x} * E.indicator (fun _ => (1:ℝ)) x := by
   rw [← integral_indicator_one (Set.Finite.measurableSet (Set.toFinite E)),
-    integral_fintype _ Integrable.of_finite]
+    integral_fintype Integrable.of_finite]
   rfl
 
 private theorem build_measure (p : Row n → ℝ) (hp : ∀ x, 0 ≤ p x) (h : ∑ x, p x = 1) :
     ∃ P : Measure (Row n), IsProbabilityMeasure P ∧ ∀ x, P.real {x} = p x := by
   let P := ∑ x, ENNReal.ofReal (p x) • Measure.dirac x
   refine ⟨P,⟨?_⟩,?_⟩
-  · simp only [P,Measure.finset_sum_apply,Measure.smul_apply,smul_eq_mul,measure_univ,mul_one,
+  · simp only [P,Measure.finsetSum_apply,Measure.smul_apply,smul_eq_mul,measure_univ,mul_one,
       ← ENNReal.ofReal_sum_of_nonneg (fun i _ => hp i),h,ENNReal.ofReal_one]
   intro x
-  simp [P,Measure.real,Measure.finset_sum_apply,Set.indicator,ENNReal.toReal_ofReal (hp x)]
+  simp [P,Measure.real,Measure.finsetSum_apply,Set.indicator,ENNReal.toReal_ofReal (hp x)]
 
 private theorem clipped (h : Params d D n) :
     ∃ W : Row n → ℝ, 1/2 ≤ (∑ σ, W σ) ∧ ∀ σ, 0 ≤ W σ ∧ W σ ≤ mass (fun _ => D) σ ∧
@@ -99,13 +99,12 @@ private theorem clipped (h : Params d D n) :
   have hb' : (∑ σ, Q σ * L σ) ≤ exp (D^2) := by
     rw [show (∑ σ, Q σ * L σ) = _ from avg_product (fun _ : Fin n => D)
       (fun _ b => atom D n b / atom d n b)]
-    refine (prod_le_prod (fun _ _ => sum_nonneg fun b _ => mul_nonneg measureReal_nonneg
+    refine (prod_le_prod₀ (fun _ _ => sum_nonneg fun b _ => mul_nonneg measureReal_nonneg
       (div_nonneg measureReal_nonneg (h.pos b).le)) (fun _ _ => hb)).trans_eq ?_
     rw [prod_const,card_univ,Fintype.card_fin,← Real.exp_nat_mul]
     congr 1
     have hn := h.n_pos.ne'
     field_simp
-    ring
   let W := fun σ => min (Q σ) (M * P σ)
   refine ⟨W,?_,fun σ => ⟨le_min (mass_nonneg _ _) (mul_nonneg hm.le (hp σ).le),
     min_le_left _ _,min_le_right _ _⟩⟩

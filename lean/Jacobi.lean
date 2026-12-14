@@ -40,11 +40,11 @@ theorem det_derivative {A : ℝ → Sq} {B : Sq}
     HasDerivAt (fun t => (A t).det) (((A r).adjugate * B).trace) r := by
   rw [trace_adjugate]
   simp_rw [Matrix.det_apply']
-  apply HasDerivAt.sum
+  apply HasDerivAt.fun_sum
   intro σ _
   apply HasDerivAt.const_mul
-  simpa only [smul_eq_mul] using
-    (HasDerivAt.finset_prod (u := Finset.univ)
+  simpa only [smul_eq_mul, mul_comm] using
+    (HasDerivAt.fun_finsetProd (u := Finset.univ)
       (f := fun i t => A t (σ i) i) (f' := fun i => B (σ i) i)
       (fun i _ => h (σ i) i))
 
@@ -90,15 +90,16 @@ def potential (M : Sq) (η : ℝ) : ℝ :=
 
 theorem potential_eq (M : Sq) (hη : 0 < η) :
     potential M η = Real.log (gram M η).det.re / 2 / n := by
-  rw [gram_det, Complex.ofReal_re, gramProd, Real.log_prod _ _
+  rw [gram_det, Complex.ofReal_re, gramProd, Real.log_prod
     (fun i _ => by positivity), Finset.sum_div]
   rfl
 
 private theorem entry_deriv (M D : Sq) (i j : Fin n) :
     HasDerivAt (fun t : ℝ => (M + (t:ℂ) • D) i j) (D i j) 0 := by
-  have h : HasDerivAt (fun t : ℝ => (t:ℂ)) 1 0 := by
-    simpa using (hasDerivAt_id' (0:ℝ)).ofReal_comp
-  simpa only [one_mul] using (h.mul_const (D i j)).const_add (M i j)
+  have h : HasDerivAt (fun t : ℝ => (t:ℂ)) 1 0 := Complex.ofRealCLM.hasDerivAt (x := 0)
+  have h1 : HasDerivAt (fun t : ℝ => M i j + (t : ℂ) * D i j) (1 * D i j) 0 :=
+    (h.mul_const (D i j)).const_add (M i j)
+  simpa only [one_mul, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] using h1
 
 theorem gram_entry_deriv (M D : Sq) (η : ℝ) (i j : Fin n) :
     HasDerivAt (fun t : ℝ => gram (M + (t:ℂ) • D) η i j) ((Dᴴ * M + Mᴴ * D) i j) 0 := by
@@ -106,10 +107,12 @@ theorem gram_entry_deriv (M D : Sq) (η : ℝ) (i j : Fin n) :
       HasDerivAt (fun t : ℝ => (M + (t:ℂ) • D)ᴴ i k * (M + (t:ℂ) • D) k j)
         (Dᴴ i k * M k j + Mᴴ i k * D k j) 0 := by
     simp_rw [conjTranspose_add, conjTranspose_smul, Complex.star_def, Complex.conj_ofReal]
-    simpa using (entry_deriv Mᴴ Dᴴ i k).mul (entry_deriv M D k j)
+    have hm := (entry_deriv Mᴴ Dᴴ i k).fun_mul (entry_deriv M D k j)
+    simpa only [Matrix.add_apply, Matrix.smul_apply, Complex.ofReal_zero,
+      zero_smul, Matrix.zero_apply, add_zero] using hm
   simp only [gram, Matrix.add_apply, Matrix.mul_apply, ← Finset.sum_add_distrib]
   apply HasDerivAt.add_const
-  exact HasDerivAt.sum fun k _ => h k
+  exact HasDerivAt.fun_sum fun k _ => h k
 
 /-- Fréchet-direction test along any real matrix line. -/
 theorem directional (M D : Sq) (hη : 0 < η) :

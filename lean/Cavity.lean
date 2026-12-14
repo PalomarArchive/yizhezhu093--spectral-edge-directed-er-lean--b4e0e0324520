@@ -1,5 +1,6 @@
 import Mathlib.Tactic
-import Mathlib.Probability.Integration
+import Mathlib.Probability.Independence.Integration
+import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Probability.IdentDistrib
 import Mathlib.Analysis.SpecialFunctions.Exp
 
@@ -185,8 +186,8 @@ lemma intUV (ht : 0 < t) :
 
 lemma cap_product (ht : 0 < t) :
     (∫ ω, cap t (L.U ω) * cap t (L.V ω) ∂L.P) = L.y t ^ 2 := by
-  have he := (L.independent.comp (cap_meas t) (cap_meas t)).integral_mul_of_integrable
-    (L.intU ht) (L.intV ht)
+  have he := (L.independent.comp (cap_meas t) (cap_meas t)).integral_fun_mul_eq_mul_integral
+    (L.intU ht).aestronglyMeasurable (L.intV ht).aestronglyMeasurable
   rw [(L.same.comp (cap_meas t)).integral_eq, ← sq] at he
   exact he
 
@@ -242,13 +243,13 @@ lemma tail_bound (hs : 0 < s) (ht : 0 < t) (δ : ℝ) (hδ : 0 < δ) :
     by_cases hω : ω ∈ A
     · rw [Set.indicator_of_mem hω]
       exact (cap_le_one _ _).trans (le_add_of_nonneg_left (mul_pos ht hδ).le)
-    · rw [Set.indicator_of_not_mem hω, add_zero]
+    · rw [Set.indicator_of_notMem hω, add_zero]
       exact (cap_le_linear _ _).trans
         (mul_le_mul_of_nonneg_left (le_of_not_ge hω) ht.le)
   have h' := integral_mono (L.intX hs ht) ((integrable_const _).add hp) h
   simp only [Pi.add_apply] at h'
   rw [integral_add (integrable_const _) hp, integral_const,
-    integral_indicator_const _ hm, measureReal_univ_eq_one, one_smul, smul_eq_mul, mul_one] at h'
+    integral_indicator_const _ hm, probReal_univ, one_smul, smul_eq_mul, mul_one] at h'
   exact h'
 
 end Law
@@ -259,7 +260,7 @@ lemma Law.laplace_bounds (L : Law d s η F) (hη : 0 < η) (ht : 0 < t) :
   rw [L.laplace_eq ht]
   let z := t * η + d * L.u t
   have hz : d * L.u t + 1 ≤ Real.exp z :=
-    (add_le_add_right (le_add_of_nonneg_left (mul_pos ht hη).le : d * L.u t ≤ z) 1).trans
+    (add_le_add_left (le_add_of_nonneg_left (mul_pos ht hη).le : d * L.u t ≤ z) 1).trans
       (Real.add_one_le_exp z)
   have hk := mul_le_mul_of_nonneg_right hz (Real.exp_pos (-z)).le
   rw [← Real.exp_add, add_neg_cancel, Real.exp_zero] at hk
@@ -417,7 +418,7 @@ lemma Law.y_tail (L : Law d s η F) (hs : 0 < s) (δ : ℝ) :
       apply cap_mono one_pos
       rw [mul_comm]
       exact (le_div_iff₀ hs).mp hV
-    · rw [Set.indicator_of_not_mem hω]
+    · rw [Set.indicator_of_notMem hω]
       exact cap_nonneg one_pos (L.nonnegV ω)
   have hg := integral_mono ((integrable_const _).indicator hm) (L.intV one_pos) h
   rw [integral_indicator_const _ hm, smul_eq_mul, mul_comm] at hg
@@ -473,7 +474,7 @@ theorem edge_criterion {f : ℝ → ℝ} (hd : 0 < d) (hs : 0 < s)
         refine ((L η hη).laplace_bounds hη ht).2.trans
           (add_le_add (mul_le_mul_of_nonneg_left heta ht.le)
             (mul_le_mul_of_nonneg_left ?_ hd.le))
-        exact ((L η hη).tail_bound hs ht a ha).trans (add_le_add_left (hp hη).le _)
+        exact ((L η hη).tail_bound hs ht a ha).trans (add_le_add_right (hp hη).le _)
       apply ((L η hη).deficit_upper hs).trans
       unfold C
       linarith [hbd 1 one_pos, hbd (1 / s) (div_pos one_pos hs)]
@@ -495,7 +496,7 @@ lemma iid_product (Y : ℕ → Ω → ℝ) (hind : iIndepFun Y P)
       convert A.measurable_prod (f := Y) (fun i _ => hm i) using 1
       ext ω
       rw [Finset.prod_apply]
-    have he := (hind.indepFun_finset_prod_of_not_mem hm hj).symm.integral_mul
+    have he := (hind.indepFun_finsetProd_of_notMem hm hj).symm.integral_fun_mul_eq_mul_integral
       (hm j).aestronglyMeasurable hA.aestronglyMeasurable
     simp only [← Finset.prod_apply, Finset.prod_cons, ← ih]
     exact he
@@ -547,13 +548,14 @@ theorem compound_poisson_cap {N : Ω → ℕ} {Z : ℕ → Ω → ℝ} {B X : Ω
     have hψ : Measurable ψ :=
       (Finset.range n).measurable_prod (f := fun i (z : ℕ → ℝ) => g (z i))
         (fun i _ => hg.comp (measurable_pi_apply i))
-    have hprod := (hind.comp hθ hψ).integral_mul'
+    have hprod := (hind.comp hθ hψ).integral_fun_mul_eq_mul_integral
       (hθ.comp hN).aestronglyMeasurable
-      (hψ.comp (measurable_pi_lambda _ hZ)).aestronglyMeasurable
-    have hθeq : θ ∘ N = (A n).indicator (fun _ => (1 : ℝ)) := by
-      ext ω
-      simp [Function.comp, θ, Set.indicator_apply, A]
-    rw [hθeq, integral_indicator_const _ (hA n), smul_eq_mul, mul_one] at hprod
+      (hψ.comp (measurable_pi_iff.mpr hZ)).aestronglyMeasurable
+    have hθeq : ∀ ω, θ (N ω) = (A n).indicator (fun _ => (1 : ℝ)) ω := by
+      intro ω
+      by_cases h : N ω = n <;> simp [θ, A, h]
+    simp only [Function.comp_apply, hθeq] at hprod
+    rw [integral_indicator_const _ (hA n), smul_eq_mul, mul_one] at hprod
     change (∫ ω, (A n).indicator (fun _ => (1 : ℝ)) ω *
       (∏ i ∈ Finset.range n, g (Z i ω)) ∂P) =
         P.real {ω | N ω = n} * (∫ ω, ∏ i ∈ Finset.range n, g (Z i ω) ∂P) at hprod
@@ -568,17 +570,17 @@ theorem compound_poisson_cap {N : Ω → ℕ} {Z : ℕ → Ω → ℝ} {B X : Ω
         unfold g
         rw [mul_add, neg_add, Real.exp_add, Finset.mul_sum, ← Finset.sum_neg_distrib,
           Real.exp_sum]
-      · rw [Set.indicator_of_not_mem he, Set.indicator_of_not_mem he, zero_mul, mul_zero]
+      · rw [Set.indicator_of_notMem he, Set.indicator_of_notMem he, zero_mul, mul_zero]
     rw [← integral_indicator (hA n), hpoint, integral_const_mul, hprod, mul_pow]
     ring
-  have hp := (NormedSpace.expSeries_div_hasSum_exp ℝ (d * m)).mul_left
+  have hp := (NormedSpace.expSeries_div_hasSum_exp (d * m)).mul_left
     (g η * Real.exp (-d))
   have he := hs.unique (hp.congr_fun hterm)
   rw [← Real.exp_eq_exp_ℝ] at he
   change (∫ ω, 1 - g (B ω) ∂P) =
     1 - Real.exp (-(t * η + d * ∫ ω, 1 - g (X ω) ∂P))
   rw [integral_sub (integrable_const _) hgB, integral_sub (integrable_const _) hgX,
-    integral_const, measureReal_univ_eq_one, one_smul, he]
+    integral_const, probReal_univ, one_smul, he]
   change 1 - Real.exp (-(t * η)) * Real.exp (-d) * Real.exp (d * m) =
     1 - Real.exp (-(t * η + d * (1 - m)))
   rw [← Real.exp_add, ← Real.exp_add]

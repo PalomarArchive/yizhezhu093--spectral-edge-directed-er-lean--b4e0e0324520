@@ -24,8 +24,7 @@ private theorem spectrum_trace (M : Sq) :
   cases isEmpty_or_nonempty (Fin n) with
   | inl h => simp [Matrix.trace]
   | inr h =>
-    have he := Polynomial.sum_roots_eq_nextCoeff_of_monic_of_split M.charpoly_monic
-      (IsAlgClosed.splits M.charpoly)
+    have he := (IsAlgClosed.splits M.charpoly).nextCoeff_eq_neg_sum_roots_of_monic M.charpoly_monic
     rw [nextCoeff, charpoly_natDegree_eq_dim, if_neg (Fintype.card_ne_zero :
         Fintype.card (Fin n) ≠ 0), ← Eigenlists.spectrum_roots, Multiset.sum_coe,
         List.sum_ofFn] at he
@@ -72,8 +71,8 @@ theorem entry_moment (d : ℝ) (i j : Fin n) :
 theorem hs2_expectation (d : ℝ) (n : ℕ) :
     (∫ ω, hs2 (matrix ω) ∂law d n) = (n : ℝ) * (n * prob d n) := by
   unfold hs2
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
-  simp_rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite), entry_moment]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
+  simp_rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite), entry_moment]
   simp
 
 theorem hs2_unclipped {d : ℝ} (hd : 0 ≤ d) (hn : d ≤ n) (hn' : 0 < n) :
@@ -96,12 +95,12 @@ def ν (z : ℂ) (ω : Ω n) : Measure ℝ :=
   ENNReal.ofReal (1 / (n:ℝ)) • ∑ i, Measure.dirac (singular (shifted z ω) i)
 
 theorem integrable_ν (z : ℂ) (ω : Ω n) (f : ℝ → ℝ) : Integrable f (ν z ω) :=
-  (integrable_finset_sum_measure.mpr (fun _ _ => integrable_dirac)).smul_measure
+  (integrable_finsetSum_measure.mpr (fun _ _ => integrable_dirac (by simp))).smul_measure
     ENNReal.ofReal_ne_top
 
 theorem integral_ν (z : ℂ) (ω : Ω n) (f : ℝ → ℝ) :
     (∫ t, f t ∂ν z ω) = (∑ i, f (singular (shifted z ω) i)) / n := by
-  rw [ν, integral_smul_measure, integral_finset_sum_measure (fun _ _ => integrable_dirac),
+  rw [ν, integral_smul_measure, integral_finsetSum_measure (fun _ _ => integrable_dirac (by simp)),
     ENNReal.toReal_ofReal (by positivity), smul_eq_mul, one_div, inv_mul_eq_div]
   simp
 
@@ -130,7 +129,7 @@ theorem second_moment_bound {d : ℝ} (hd : 0 ≤ d) (z : ℂ) (n : ℕ) :
     exact hs2_sub _ _
   apply (integral_mono Integrable.of_finite Integrable.of_finite h).trans
   rw [integral_const_mul, integral_add Integrable.of_finite Integrable.of_finite,
-    hs2_expectation, integral_const, measureReal_univ_eq_one, one_smul]
+    hs2_expectation, integral_const, probReal_univ, one_smul]
   linarith only [mul_le_mul_of_nonneg_left (n_prob hd n) hp.le]
 
 /-! ## Upper logarithmic tail and the remaining lower-tail input -/
@@ -223,12 +222,15 @@ theorem log_uniform_integrability {d : ℝ} {z : ℂ}
   have ht := (hsmall δ hδ).add hlim
   rw [add_zero] at ht
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ht
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with R hR
   let q (n : ℕ) := law d n {ω | ENNReal.ofReal δ < ∫⁻ t, smallLog R t ∂ν z ω}
   have heq : ε = δ + δ := (add_halves ε).symm
   change _ ≤ limsup q atTop + bound R
-  rw [← limsup_add_const atTop q (bound R) (by isBoundedDefault) (by isBoundedDefault)]
+  have hadd : limsup (fun n => q n + bound R) atTop ≤ limsup q atTop + bound R := by
+    rw [Filter.limsup_eq, Filter.limsup_eq, ENNReal.sInf_add]
+    exact le_iInf₂ fun b hb => sInf_le (hb.mono fun n hn => add_le_add_left hn (bound R))
+  refine le_trans ?_ hadd
   refine limsup_le_limsup ?_
   filter_upwards with n
   rw [heq]

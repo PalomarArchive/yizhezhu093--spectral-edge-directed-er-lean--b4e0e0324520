@@ -44,6 +44,7 @@ theorem restore (hr : 0 < r) (hV : 0 < V) (hy : 0 < y) (hu : y < U) :
   · unfold far
     rw [ht]
     field_simp
+    ring
   · rw [ht, div_mul_eq_mul_div, occ]
 
 theorem flow_reduce {δ : ℝ} (hr : 0 < r) (hV : 0 < V) (hy : 0 < y) (hu : y < U) :
@@ -65,7 +66,6 @@ theorem sum_rule (hr : 0 < r) (hU : 0 < U) (hV : 0 < V) :
     pair r U V + msg r U V * U = 1 := by
   unfold pair msg
   field_simp
-  ring
 
 theorem pair_rule (hr : 0 < r) (hU : 0 < U) (hV : 0 < V) :
     pair r U V * (1-pair r U V) = r^2 * msg r U V * msg r V U := by

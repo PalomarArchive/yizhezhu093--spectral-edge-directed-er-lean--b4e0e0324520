@@ -62,7 +62,7 @@ private theorem sum_wt (P : Measure Ω) [IsProbabilityMeasure P]
     · intro j _ hj
       simp [f,Set.indicator,Ne.symm hj]
   simp_rw [he]
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   apply sum_congr rfl
   intro i _
   rw [show f i = fun ω => a^(4*i) * ({w | w ∈ E ∧ Y w = i} : Set Ω).indicator 1 ω from rfl,
@@ -130,7 +130,7 @@ private theorem one_step (h : Walk P X G N q a) (ht : t < q) (ω : Ω) :
       have hv : expWt a (X t) (G t) ω = a^(4*X t ω) := Set.indicator_of_mem hk _
       rw [hv,← pow_add]
       exact pow_le_pow_right₀ h.one (by omega)
-  · rw [expWt,Set.indicator_of_not_mem hg,mul_zero]
+  · rw [expWt,Set.indicator_of_notMem hg,mul_zero]
     exact add_nonneg (add_nonneg hf hn) hb
 
 private def expMean (P : Measure Ω) (a : ℝ) (X : ℕ → Ω → ℕ) (G : ℕ → Set Ω) (t : ℕ) :=
@@ -141,7 +141,7 @@ private theorem estimate (h : Walk P X G N q a) (ht : t < q) :
   have hi := integral_mono (μ := P) Integrable.of_finite Integrable.of_finite (h.one_step ht)
   rw [integral_const_mul, integral_add Integrable.of_finite Integrable.of_finite,
     integral_add Integrable.of_finite Integrable.of_finite, integral_const,
-    measureReal_univ_eq_one, one_smul, integral_const_mul] at hi
+    probReal_univ, one_smul, integral_const_mul] at hi
   exact hi.trans (by unfold expMean; linarith only [h.bad_expectation ht])
 
 private theorem improve (h : Walk P X G N q a) (ht : t < q)
@@ -166,10 +166,10 @@ private theorem induction_bound (h : Walk P X G N q a) (ht : t ≤ q) :
       by_cases hg : ω ∈ G 0
       · rw [expWt,Set.indicator_of_mem hg]
         exact pow_le_pow_right₀ h.one (h.start ω hg)
-      · rw [expWt,Set.indicator_of_not_mem hg]
+      · rw [expWt,Set.indicator_of_notMem hg]
         exact pow_nonneg h.pos.le _
     have hi := integral_mono (μ := P) Integrable.of_finite Integrable.of_finite hx
-    simpa only [expMean,integral_const,measureReal_univ_eq_one,one_smul] using hi
+    simpa only [expMean,integral_const,probReal_univ,one_smul] using hi
   | succ t ih =>
     apply (h.improve ht (ih (Nat.le_of_succ_le ht))).trans
     rw [pow_succ, mul_comm 2]
@@ -182,7 +182,7 @@ private theorem markov (h : Walk P X G N q a) (t j : ℕ) :
     by_cases he : ω ∈ E
     · rw [Set.indicator_of_mem he,Pi.one_apply,mul_one,expWt,Set.indicator_of_mem he.1]
       exact pow_le_pow_right₀ h.one (Nat.mul_le_mul_left _ he.2)
-    · rw [Set.indicator_of_not_mem he,mul_zero]
+    · rw [Set.indicator_of_notMem he,mul_zero]
       exact wt_nonneg h.pos.le _ _ _
   have hi := integral_mono (μ := P) Integrable.of_finite Integrable.of_finite hx
   rw [integral_const_mul,integral_indicator_one (Set.to_countable _).measurableSet] at hi
@@ -203,10 +203,10 @@ theorem terminal (h : Walk P X G N N a) (j : ℕ) :
       · have hv := h.start ω hg
         rw [expWt,Set.indicator_of_mem hg,show X 0 ω = 0 by omega,mul_zero,pow_zero]
         norm_num
-      · rw [expWt,Set.indicator_of_not_mem hg]
+      · rw [expWt,Set.indicator_of_notMem hg]
         norm_num
     have hi := integral_mono (μ := P) Integrable.of_finite Integrable.of_finite hx
-    rw [integral_const,measureReal_univ_eq_one,one_smul] at hi
+    rw [integral_const,probReal_univ,one_smul] at hi
     exact hi
 
 /-- An intermediate estimate allows the drift assumption to stop

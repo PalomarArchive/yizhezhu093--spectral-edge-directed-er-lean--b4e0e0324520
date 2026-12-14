@@ -22,7 +22,7 @@ theorem good_unfloored (hn : 0 < n) (ω : Ω n) (hdet : (shifted z ω).det ≠ 0
     change ENNReal.ofReal (max (f t) 0) ≤ smallLog R t
     rcases le_total (f t) 0 with h|h
     · rw [max_eq_right h, ENNReal.ofReal_zero]
-      exact zero_le _
+      exact zero_le
     rw [max_eq_left h]
     exact point_loss hδ hR he hη t
   have hf := (integral_mono (integrable_ν z ω f) (integrable_ν z ω g)
@@ -32,7 +32,7 @@ theorem good_unfloored (hn : 0 < n) (ω : Ω n) (hdet : (shifted z ω).det ≠ 0
   unfold f at hf
   rw [integral_sub (integrable_ν _ _ _) (integrable_ν _ _ _),
       integral_sub (integrable_ν _ _ _) (integrable_ν _ _ _), integral_const,
-      measureReal_univ_eq_one, one_smul, ← hi'] at hf
+      probReal_univ, one_smul, ← hi'] at hf
   unfold val
   linarith
 
@@ -50,7 +50,7 @@ theorem expectation {c B : ℝ} {A : Set (Ω n)} {f e : Ω n → ℝ}
   have hi := integral_mono (μ := law d n) Integrable.of_finite Integrable.of_finite h
   rw [integral_add Integrable.of_finite Integrable.of_finite,
       integral_add Integrable.of_finite Integrable.of_finite, integral_const,
-      measureReal_univ_eq_one, one_smul, integral_const_mul,
+      probReal_univ, one_smul, integral_const_mul,
       integral_indicator_one (Set.to_countable A).measurableSet] at hi
   exact hi
 

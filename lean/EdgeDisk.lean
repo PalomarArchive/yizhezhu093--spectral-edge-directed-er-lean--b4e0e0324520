@@ -74,8 +74,11 @@ def residual (d : ℝ) (F : ℂ → ℂ) (z : ℂ) :=
 
 theorem residual_deriv (d : ℝ) (h : Differentiable ℂ F) (z : ℂ) :
     deriv (residual d F) z = (1 - d*z) * deriv (deriv F) z := by
-  have h1 := ((hasDerivAt_const z (1:ℂ)).sub ((hasDerivAt_id' z).const_mul (d:ℂ)))
-  have h2 := (h1.mul ((deriv_diff h) z).hasDerivAt).add ((h z).hasDerivAt.const_mul (d:ℂ))
+  have h1 : HasDerivAt (fun y : ℂ => 1 - (d : ℂ) * y) (0 - (d : ℂ) * 1) z :=
+    (hasDerivAt_const z (1:ℂ)).sub ((hasDerivAt_id' z).const_mul (d:ℂ))
+  have h2 : HasDerivAt (residual d F)
+      ((0 - (d : ℂ) * 1) * deriv F z + (1 - (d : ℂ) * z) * deriv (deriv F) z + (d : ℂ) * deriv F z) z :=
+    (h1.mul ((deriv_diff h) z).hasDerivAt).add ((h z).hasDerivAt.const_mul (d:ℂ))
   exact h2.deriv.trans (by ring)
 
 private theorem residual_diff (d : ℝ) (h : Differentiable ℂ F) :
@@ -121,7 +124,9 @@ private theorem injective_of_deriv_close (hd : 0 < d) {C : ℝ} (hc : C < d)
   · intro z hz w hw he
     let G (x : ℂ) := F x + d*x
     have hG (x : ℂ) : HasDerivAt G (deriv F x + d) x := by
-      simpa [G] using (h x).hasDerivAt.add ((hasDerivAt_id' x).const_mul (d:ℂ))
+      have h1 : HasDerivAt (fun y : ℂ => F y + (d : ℂ) * y) (deriv F x + (d : ℂ) * 1) x :=
+        (h x).hasDerivAt.add ((hasDerivAt_id' x).const_mul (d:ℂ))
+      simpa [G] using h1
     have hG' (x : ℂ) (hx : x ∈ closedBall (0:ℂ) r) : ‖deriv G x‖ ≤ C := by
       rw [(hG x).deriv]
       exact hf x (by simpa using hx)

@@ -61,7 +61,7 @@ theorem mix_atom (A : Split d D n) (q : ℝ) (T : Finset (Fin n)) (g : Grid n) :
       ring
     simp only [intensityAt,hi,if_false,f]
     exact (A.marginal _).symm
-  rw [grid_atom,integral_fintype _ Integrable.of_finite]
+  rw [grid_atom,integral_fintype Integrable.of_finite]
   simp_rw [he]
   rw [Fintype.prod_sum]
   refine sum_congr rfl fun tag _ => ?_
@@ -72,13 +72,13 @@ theorem mix_atom (A : Split d D n) (q : ℝ) (T : Finset (Fin n)) (g : Grid n) :
 theorem mix (A : Split d D n) (q : ℝ) (T : Finset (Fin n)) (f : Grid n → ℝ) :
     (∫ tag, ∫ g, f g ∂Measure.pi (rowLaw A q T tag) ∂tags D n) =
       ∫ g, f g ∂gridLaw d q T := by
-  simp_rw [integral_fintype _ Integrable.of_finite,smul_eq_mul]
+  simp_rw [integral_fintype Integrable.of_finite,smul_eq_mul]
   simp only [mul_sum]
   rw [sum_comm]
   apply sum_congr rfl
   intro g _
   have h := mix_atom A q T g
-  rw [integral_fintype _ Integrable.of_finite] at h
+  rw [integral_fintype Integrable.of_finite] at h
   simp only [smul_eq_mul] at h
   rw [← h,sum_mul]
   simp only [mul_assoc]

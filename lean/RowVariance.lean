@@ -19,18 +19,18 @@ theorem row_var (d q : ℝ) (T : Finset (Fin n)) (f : Fin n → Row n → ℝ)
   let y (i : Fin n) (ω : Ω n) := g i (fun j => ω (i,j))
   have he (ω : Ω n) : rowSum f ω - (∫ σ, rowSum f σ ∂P) = ∑ i, y i ω := by
     unfold rowSum y g m
-    rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite),sum_sub_distrib]
+    rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite),sum_sub_distrib]
   have hz (i : Fin n) : (∫ ω, y i ω ∂P) = 0 := by
     unfold y g m
     rw [integral_sub Integrable.of_finite Integrable.of_finite,integral_const,
-      measureReal_univ_eq_one,one_smul,sub_self]
+      probReal_univ,one_smul,sub_self]
   have hi (i : Fin n) : (∫ ω, ∑ j, y i ω * y j ω ∂P) ≤ B := by
-    rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite),sum_eq_single i]
+    rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite),sum_eq_single i]
     · unfold y g
       simp_rw [← sq,sub_sq]
       rw [integral_add Integrable.of_finite Integrable.of_finite,
         integral_sub Integrable.of_finite Integrable.of_finite,integral_const,
-        measureReal_univ_eq_one,one_smul,integral_mul_const,integral_const_mul]
+        probReal_univ,one_smul,integral_mul_const,integral_const_mul]
       have hm : (∫ ω, f i (fun j => ω (i,j)) ∂P) = m i := rfl
       rw [hm]
       have hb' : (∫ ω, (f i (fun j => ω (i,j)))^2 ∂P) ≤ B := hb i
@@ -42,7 +42,7 @@ theorem row_var (d q : ℝ) (T : Finset (Fin n)) (f : Fin n → Row n → ℝ)
     · simp
   change (∫ ω, (rowSum f ω - (∫ σ, rowSum f σ ∂P))^2 ∂P) ≤ _
   simp_rw [he,sq,sum_mul,mul_sum]
-  rw [integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   exact (sum_le_sum (fun i _ => hi i)).trans_eq (by rw [sum_const,card_univ,
     Fintype.card_fin,nsmul_eq_mul])
 

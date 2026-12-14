@@ -1,4 +1,5 @@
 import TreeDefs
+import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
 ## Almost-sure control of count growth down the tree
@@ -88,7 +89,7 @@ private theorem count_tail (hd : 0 ≤ d) (b : Bool) (t : ℝ) :
   let E (n : ℕ) := {ω | count b ω = n ∧ t < n}
   have hu : large b t ⊆ ⋃ n, E n := fun ω h =>
     Set.mem_iUnion.mpr ⟨count b ω, rfl, h⟩
-  have hs := (NormedSpace.expSeries_div_hasSum_exp ℝ (d * Real.exp 1)).mul_left
+  have hs := (NormedSpace.expSeries_div_hasSum_exp (d * Real.exp 1)).mul_left
     (Real.exp (-t))
   rw [← Real.exp_eq_exp_ℝ] at hs
   apply ENNReal.toReal_le_of_le_ofReal (by positivity)

@@ -21,8 +21,7 @@ lemma eliminate (hu : 0 < U) (hv : 0 < V) (hz : ‖z‖ = r)
   rw [hz] at hid
   rw [← h₁, ← h₂, diagonal, off, Star.msg, ofReal_div]
   field_simp
-  rw [ofReal_add, ofReal_pow, ofReal_mul] at hn
-  rw [eq_div_iff hn]
+  push_cast
   linear_combination -x*hid + (U:ℂ)*V*x*I_sq
 
 /-- The transfer coefficients conserve the dual budget exactly. -/
@@ -114,7 +113,6 @@ theorem root {C D : ℝ} {w : ℂ} (he : 0 < η) (hr : 0 < r)
       mul_left_comm, mul_conj', hw, ofReal_one, one_pow, mul_one, neg_div,
       ofReal_div, Star.pair, ofReal_div, ofReal_pow]
     field_simp [hp, hr']
-    ring
   have h₁ := abs_re_le_norm (w * (y - off r V U (conj (r*w))))
   rw [norm_mul, hw, one_mul, mul_sub, he1, sub_neg_eq_add, add_re, ofReal_re] at h₁
   rw [show -(w*y).re - Star.pair r U V / r = -((w*y).re + Star.pair r U V / r) by ring,

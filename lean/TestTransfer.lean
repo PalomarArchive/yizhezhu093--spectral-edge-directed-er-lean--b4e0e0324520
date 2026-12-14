@@ -57,7 +57,7 @@ theorem transfer (A : ∀ _m n : ℕ, Fin n → Test (P n) Q)
   have hl := (hh.const_sub 1).const_mul (2*B)
   rw [sub_self, mul_zero] at hl
   filter_upwards [hl.eventually_lt_const (half_pos hε)] with n h
-  rw [Real.dist_eq, integral_div, integral_finset_sum _ (fun _ _ => Integrable.of_finite)]
+  rw [Real.dist_eq, integral_div, integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
   refine lt_of_le_of_lt (avg_le (Nat.succ_pos n) ?_) ((add_lt_add h hm).trans_eq (add_halves ε))
   intro i
   rw [← hunif m (n+1) i 0]

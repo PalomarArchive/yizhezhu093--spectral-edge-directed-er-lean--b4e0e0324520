@@ -70,7 +70,7 @@ theorem drop (d : ℝ) (e : Index n) (hf : Flip c f) :
     linarith only [h₁]
   have hi := integral_mono (μ := law d n) Integrable.of_finite Integrable.of_finite h
   rw [mean_same,integral_add Integrable.of_finite Integrable.of_finite,integral_const,
-    measureReal_univ_eq_one,one_smul] at hi
+    probReal_univ,one_smul] at hi
   exact hi
 
 theorem bound (d : ℝ) (s : Finset (Index n)) (hf : Flip c f) (hs : Depends s f) :
@@ -84,8 +84,8 @@ theorem bound (d : ℝ) (s : Finset (Index n)) (hf : Flip c f) (hs : Depends s f
   | @insert e s he ih =>
     have h := ih (flip_avg d e hf) (depends_avg d e hs)
     rw [mean_same] at h
-    refine (drop d e hf).trans ((add_le_add_right h _).trans_eq ?_)
-    rw [card_insert_of_not_mem he,Nat.cast_add,Nat.cast_one]
+    refine (drop d e hf).trans ((add_le_add_left h _).trans_eq ?_)
+    rw [card_insert_of_notMem he,Nat.cast_add,Nat.cast_one]
     ring
 
 theorem variance (d : ℝ) (hf : Flip c f) :
@@ -96,7 +96,7 @@ theorem variance (d : ℝ) (hf : Flip c f) :
   simp_rw [sub_sq]
   rw [integral_add Integrable.of_finite Integrable.of_finite,
     integral_sub Integrable.of_finite Integrable.of_finite, integral_mul_const,
-    integral_const_mul,integral_const,measureReal_univ_eq_one,one_smul]
+    integral_const_mul,integral_const,probReal_univ,one_smul]
   linarith only [h]
 
 end

@@ -75,8 +75,9 @@ theorem previous {t u : ℕ} (h : P.m+t+1 ≤ n) (hu : u ≤ t)
   | zero => rfl
   | succ u ih =>
     have hu' : u < t := by omega
-    simp only [height, ih hu'.le,fail,
+    simp only [height, ih hu'.le, fail,
       failures_old P.σ P.I P.A P.base P.z h (Nat.add_lt_add_left hu' P.m)]
+    congr 1
 
 theorem down_event {t j : ℕ} (ha : P.attempt t j) (x : Grid n)
     (hx : P.height t x = j) (hy : j-1 < P.height (t+1) x) : x ∈ P.fail t j := by
@@ -135,8 +136,11 @@ theorem epochs {D q c : ℝ} (ha : 2 ≤ a) (hc : 2 ≤ c)
         y ∈ E ↔ x ∈ E := by
       intro side x y
       simp only [E,Set.mem_setOf_eq,P.previous ht'.room (Nat.le_add_right P.N t)]
-    simpa only [Bottom.Down,Bottom.restart,Set.univ_inter,E] using
-      P.down μ ht' j hat (hb _ _ hat) E he
+    unfold Bottom.Down Bottom.restart
+    have hdown := P.down μ ht' j hat (hb _ _ hat) E he
+    refine le_trans (le_of_eq ?_) (hdown.trans (le_of_eq ?_))
+    · congr 2; ext x; simp only [E, Set.mem_inter_iff, Set.mem_univ, true_and, Set.mem_setOf_eq, Nat.add_assoc]
+    · congr 1; ext x; simp only [E, Set.mem_inter_iff, Set.mem_univ, true_and, Set.mem_setOf_eq]
 
 end Plan
 end

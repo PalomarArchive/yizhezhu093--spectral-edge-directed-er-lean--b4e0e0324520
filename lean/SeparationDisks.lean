@@ -48,7 +48,7 @@ private theorem disks_bound (s k : ℕ) :
     nsmul_eq_mul]
   have hc : Fintype.card (Ω k) = 2^(k*k) := by simp [Ω,Fintype.card_fun]
   rw [hc, ← mul_assoc, ← mul_assoc, ← mul_assoc]
-  apply mul_le_mul_of_nonneg_right _ (zero_le _)
+  apply mul_le_mul_of_nonneg_right _ (zero_le)
   have h := ENNReal.ofReal_le_ofReal (entropy s k)
   simpa only [ENNReal.ofReal_mul (by positivity : (0:ℝ) ≤ 2^(k*k)),
     ENNReal.ofReal_mul (Nat.cast_nonneg k), ENNReal.ofReal_natCast,
@@ -71,7 +71,7 @@ theorem avoids :
     exact ENNReal.mul_ne_top (ENNReal.inv_ne_top.mpr (tsub_pos_of_lt ht).ne')
       (ENNReal.mul_ne_top (ENNReal.inv_ne_top.mpr (tsub_pos_of_lt hk).ne')
         measure_ball_lt_top.ne)
-  filter_upwards [ae_eventually_not_mem hb] with z hz
+  filter_upwards [ae_eventually_notMem hb] with z hz
   obtain ⟨s,hs⟩ := hz.exists
   refine ⟨s, fun k ω i => le_of_not_gt fun h => hs ?_⟩
   exact Set.mem_iUnion.mpr ⟨k, Set.mem_iUnion.mpr ⟨ω, Set.mem_iUnion.mpr

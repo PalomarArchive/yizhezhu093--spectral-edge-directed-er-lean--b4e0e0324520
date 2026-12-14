@@ -47,7 +47,7 @@ theorem atom_fixed (d q : ℝ) (T : Finset (Fin n)) (ω : Ω n) :
 theorem tensor (d q : ℝ) (T : Finset (Fin n)) (g : Index n → Bool → ℝ) :
     (∫ ω, ∏ e, g e (ω e) ∂fixed d q T) =
       ∏ e, ∑ b, atom (rate d q T e) n b * g e b := by
-  rw [integral_fintype _ Integrable.of_finite,Fintype.prod_sum]
+  rw [integral_fintype Integrable.of_finite,Fintype.prod_sum]
   simp only [smul_eq_mul,atom_fixed,prod_mul_distrib]
 
 def touched (T : Finset (Fin n)) (i : Fin n) : Finset (Index n) :=
@@ -127,7 +127,7 @@ theorem change (T : Finset (Fin n)) (i : Fin n) (e : Index n) (b : Bool) :
 
 theorem density (T : Finset (Fin n)) (i : Fin n) (f : Ω n → ℝ) :
     (∫ ω, likelihood d q T i ω * f ω ∂fixed d q T) = ∫ ω, f ω ∂fixed d q (insert i T) := by
-  rw [integral_fintype _ Integrable.of_finite,integral_fintype _ Integrable.of_finite]
+  rw [integral_fintype Integrable.of_finite,integral_fintype Integrable.of_finite]
   simp only [smul_eq_mul,atom_fixed,likelihood,← mul_assoc,← prod_mul_distrib,h.change]
 
 theorem unit_mass (T : Finset (Fin n)) (i : Fin n) :

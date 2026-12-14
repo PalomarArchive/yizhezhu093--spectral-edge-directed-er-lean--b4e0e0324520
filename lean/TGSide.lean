@@ -33,7 +33,6 @@ lemma young (he : 0 < η) (ht : 0 ≤ t) (a : ℝ) (x : ℂ) :
     2*a*‖(t:ℂ)*x‖ ≤ η/2*a^2 + charge η t * ‖x‖^2 := by
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ht, charge]
   field_simp
-  rw [le_div_iff₀ (by positivity)]
   nlinarith only [sq_nonneg (η*a-2*t*‖x‖)]
 
 /-- The isolated boundary coordinate has diagonal message 1/η. -/
@@ -44,8 +43,7 @@ lemma leaf (he : 0 < η) (ht : 0 ≤ t) (hb : 0 ≤ B) (p g y : ℂ) :
   have hh := young he ht (a*(1/η)) p
   have ht' : η/2 * (a*(1/η))^2 ≤ 1/η*a^2 := by
     field_simp
-    rw [div_le_div_iff₀ (by positivity) he]
-    nlinarith only [mul_nonneg (sq_nonneg a) (sq_nonneg η)]
+    nlinarith only [sq_nonneg a]
   rw [norm_mul, norm_mul Complex.I, Complex.norm_I, one_mul, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (by positivity : 0 < (1:ℝ)/η)]
   have hc := charge_nonneg he t

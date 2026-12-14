@@ -36,7 +36,7 @@ theorem from_below (hd : 0 ≤ d) (he : 0 < η)
       unfold B lossFn
       linarith [(val_bounds hn he one_pos z ω).1, le_abs_self (Hole.L μ z),
         neg_le_abs (Real.log η), abs_nonneg (average (floored R z) ω - average (kernel z) ω)]
-    rw [indicator_of_not_mem h, mul_zero, add_zero]
+    rw [indicator_of_notMem h, mul_zero, add_zero]
     have hf : |average (floored R z) ω - cut μ R z| ≤ δ := not_lt.mp h
     unfold lossFn
     linarith [(sandwich ω (hdet n ω) η R).1, (abs_le.mp hf).1, (abs_le.mp hc).1,

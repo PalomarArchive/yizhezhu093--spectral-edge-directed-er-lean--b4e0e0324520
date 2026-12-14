@@ -29,12 +29,12 @@ theorem iterate (h : Params d q n) (hq : 256 ≤ q) (ht : 1 ≤ t)
         (fixed d q (insert i T)).real E ≤
           (draw d q k (insert i T)).real E + k * (3*exp (-t)) := by
       apply ih
-      rw [card_insert_of_not_mem (mem_sdiff.mp hi).2]
+      rw [card_insert_of_notMem (mem_sdiff.mp hi).2]
       omega
     have hc := div_le_div_of_nonneg_right (sum_le_sum hb) hp.le
     rw [sum_add_distrib,sum_const,nsmul_eq_mul,add_div,mul_div_cancel_left₀ _ hp.ne',
       ← draw_step d q k T hne E] at hc
-    apply (add_le_add_right hc _).trans_eq
+    apply (add_le_add_left hc _).trans_eq
     push_cast
     ring
 
@@ -67,8 +67,8 @@ theorem bound (hd : 1 < d) (hq : 256 ≤ intensity n) (hqd : d ≤ intensity n)
     ring
   have hc := hab Eᶜ
   have hm : MeasurableSet E := (Set.to_countable _).measurableSet
-  rw [measureReal_compl hm,measureReal_compl hm,measureReal_univ_eq_one,
-    measureReal_univ_eq_one] at hc
+  rw [measureReal_compl hm,measureReal_compl hm,probReal_univ,
+    probReal_univ] at hc
   exact abs_le.mpr (by constructor <;> linarith only [hc,hab E])
 
 theorem depth_small : ∀ᶠ n in atTop, 2*depth n ≤ n := by
