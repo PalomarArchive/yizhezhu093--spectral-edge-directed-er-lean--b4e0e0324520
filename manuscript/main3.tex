@@ -253,10 +253,10 @@ comparing the regularized version of $F$ at two radii
 strictly inside the annulus.
 
 
-% It was proved in \cite{bordenave2023detection,coste2023sparse} that, with probability $1-o(1)$, the largest eigenvalue $\lambda_1(A_n)$ converges towards the value $d$, while the second one is asymptotically smaller than $\sqrt{d}$, i.e. $\limsup |\lambda_2(A_n)| \leqslant \sqrt{d}$. This result implies that the support of the limiting measure $\mu_d$ is contained in $D(0,\sqrt{d})$. It was supposed that the value $\sqrt{d}$ was optimal, in the sense that $|\lambda_2(A_n)|$ should \emph{converge} to $\sqrt{d}$. The goal of this paper is to prove the following stronger result. 
+% It was proved in \cite{bordenave2023detection,coste2023sparse} that, with probability $1-o(1)$, the largest eigenvalue $\lambda_1(A_n)$ converges towards the value $d$, while the second one is asymptotically smaller than $\sqrt{d}$, i.e. $\limsup |\lambda_2(A_n)| \leqslant \sqrt{d}$. This result implies that the support of the limiting measure $\mu_d$ is contained in $D(0,\sqrt{d})$. It was supposed that the value $\sqrt{d}$ was optimal, in the sense that $|\lambda_2(A_n)|$ should \emph{converge} to $\sqrt{d}$. The goal of this paper is to prove the following stronger result.
 
 % \begin{theorem}\label{thm:main}
-% The support of $\mu_d$ is $D(0,\sqrt{d})$. 
+% The support of $\mu_d$ is $D(0,\sqrt{d})$.
 % \end{theorem}
 
 % \yz{we only showed that \[ \sup \{|z|: z\in \mathrm{supp}(\mu_d) \}=\sqrt{d}. \]}
@@ -363,9 +363,9 @@ like that of \cite[Lemma~4.2]{mckenzie2026alonboppanaboundnonbacktrackingoperato
 used Kesten's martingale limit to construct a nontrivial flow
 satisfying the branching identity. On a subsequent pass, GPT-5.6
 found a simpler argument using the one-step recursion and truncation
-at one. In Section~\ref{sec:noncollapse} we implement this idea with
-the bounded function $x\mapsto 1-e^{-tx}$, which gives an explicit
-lower bound without invoking Kesten's martingale.
+at one. In Section~\ref{sec:noncollapse} we compare the truncated
+means directly and obtain an explicit lower bound without invoking
+Kesten's martingale.
 The similarity of the two initial proofs suggests that the flow
 construction is natural in both settings. The truncation argument
 may also simplify the proof of
@@ -399,8 +399,10 @@ contains no eigenvalue,
 \]
 The difficulty in passing to the limit is that the logarithm is
 unbounded near zero. In Section~\ref{sec:finite} we first
-regularize the log determinant with a parameter $\eta>0$. Its
-radial derivative is an average of entries of a bounded resolvent.
+regularize the log determinant with a parameter $\eta>0$ and
+use \cite{sah2023limiting,bordenave2012around} to justify the limit
+$\eta\downarrow0$. At fixed $\eta$, the radial derivative of the
+regularized potential is an average of entries of a bounded resolvent.
 In Section~\ref{sec:recursion} we compute the limit of the expected
 average on a directed Poisson--Galton--Watson tree. Each
 vertex has two copies in the matrix used to compute the resolvent.
@@ -412,11 +414,8 @@ at continuity points of $F$. We use differences of potentials at
 nearby radii, so we never have to differentiate a limiting potential
 at a point where convergence is not known. Sections~\ref{sec:edge-criterion}
 and~\ref{sec:noncollapse} show that $F(r)<1$ for $r<\sqrt d$.
-Section~\ref{sec:full-support} proves strict increase by
-comparing the weights on the same tree at two radii. We defer the
-estimate for removing the regularization to Section~\ref{sec:cv-esd}.
-It is the only step in the identification of $F$ that needs control
-of the smallest singular values.
+Section~\ref{sec:full-support} proves strict increase by comparing
+the weights at the root of the same tree at two radii.
 
 \subsection{Acknowledgements and LLM disclosure}
 
@@ -448,24 +447,39 @@ $\det(B_nB_n^*)=|\det B_n|^2$. For $\eta>0$ put
 The regularization is on the \emph{singular values}. In general
 one cannot replace $s_j$ here by $|z-\lambda_j(A_n)|$.
 
-We take $n\to\infty$ first. It will suffice to know the limit of
-differences of the expected potentials at two shifts. To keep
-track of the additive constant, define
-\begin{equation}\label{eq:upper-potential}
- L_\eta(z)=\limsup_{n\to\infty}\E L_{n,\eta}(z).
-\end{equation}
-This is finite: since $\E\|A_n\|_{\mathrm{HS}}^2=nd$, we have
-\begin{equation}\label{eq:finite-energy}
- \E\frac1n\sum_{j=1}^n s_j^2
- =\frac1n\E\|A_n-zI\|_{\mathrm{HS}}^2
- \le 2d+2|z|^2.
-\end{equation}
-Applying Jensen's inequality first to the sum and then to the
-expectation gives
+We take $n\to\infty$ first, with $\eta$ fixed. Let
 \[
- \log\eta\le \E L_{n,\eta}(z)
- \le \tfrac12\log(2d+2|z|^2+\eta^2).
+ \nu_{n,z}=\frac1n\sum_{j=1}^n\delta_{s_j},
+ \qquad f_\eta(t)=\tfrac12\log(t^2+\eta^2).
 \]
+By \cite[Lemmas~4.1 and~11.1 and Section~15]{sah2023limiting},
+for each fixed $z$, $\nu_{n,z}$ converges weakly in probability
+to a deterministic measure $\nu_{|z|}$. Indeed, Lemma~11.1 gives
+this for the auxiliary model in that paper, and Lemma~4.1 transfers
+it to $A_n$ since simultaneous permutations of rows and columns
+preserve the singular values of $A_n-zI$.
+
+For $\eta>0$ we claim that
+\begin{equation}\label{eq:upper-potential}
+ L_\eta(z):=\lim_{n\to\infty}\E L_{n,\eta}(z)
+ =\int_0^\infty f_\eta(t)\,\dd\nu_{|z|}(t).
+\end{equation}
+The only issue is the upper tail, since $f_\eta\ge\log\eta$.
+As $\E\|A_n\|_{\mathrm{HS}}^2=nd$,
+\begin{equation}\label{eq:finite-energy}
+ \E\int t^2\,\dd\nu_{n,z}(t)
+ =\frac1n\E\|A_n-zI\|_{\mathrm{HS}}^2\le 2d+2|z|^2.
+\end{equation}
+The same bound holds for $\nu_{|z|}$ by first testing against
+$\min\{t^2,M\}$ and then letting $M\to\infty$. For fixed $R>0$,
+the integrals of $f_\eta(\min\{t,R\})$ converge in expectation
+by boundedness and weak convergence in probability. For $t>R$,
+\[
+ 0\le f_\eta(t)-f_\eta(R)
+ \le \log(t/R)\le t^2/R^2.
+\]
+Thus both truncation errors in \eqref{eq:upper-potential} are
+at most $(2d+2|z|^2)/R^2$, proving the claim.
 
 \begin{proposition}[Removing the regularization]\label{prop:remove}
 For Lebesgue-almost every $z\in\C$,
@@ -475,13 +489,28 @@ For Lebesgue-almost every $z\in\C$,
 \end{equation}
 \end{proposition}
 
-We prove Proposition~\ref{prop:remove} in Section~\ref{sec:cv-esd}.
-There are two different issues in \eqref{eq:potential-limit}.
-Small singular values govern the difference between
-\eqref{eq:finite-regularized} and \eqref{eq:det-pot}. Eigenvalues
-close to $z$ make the integrand in \eqref{eq:det-pot} unbounded,
-so weak convergence alone does not give convergence of this integral.
-For now we keep $\eta>0$ fixed.
+\begin{proof}
+The other input from \cite[Section~15, proof of Theorem~1.1]{sah2023limiting}
+is logarithmic uniform integrability: for almost every $z$ and
+each $\varepsilon>0$,
+\begin{equation}\label{eq:small-log-external-input}
+ \lim_{R\to\infty}\limsup_{n\to\infty}
+ \Prob\left(\int_{\{|\log t|>R\}}|\log t|\,\dd\nu_{n,z}(t)
+                   >\varepsilon\right)=0.
+\end{equation}
+Together with the weak convergence of $\nu_{n,z}$, this is precisely
+the hypothesis of the Hermitization lemma
+\cite[Lemma~4.3 and Remark~4.4]{bordenave2012around}, in its
+in-probability form. With our sign convention in \eqref{eq:det-pot},
+it gives, for almost every $z$,
+\[
+ L(z)=\int_0^\infty \log t\,\dd\nu_{|z|}(t).
+\]
+Now $f_\eta(t)\downarrow\log t$ as $\eta\downarrow0$.
+Apply monotone convergence to $f_1-f_\eta$ in
+\eqref{eq:upper-potential}; $f_1$ is integrable by
+\eqref{eq:finite-energy}. This proves \eqref{eq:potential-limit}.
+\end{proof}
 
 \subsection{The paired resolvent entry}
 
@@ -748,10 +777,11 @@ Let $z=rv$, $|v|=1$. By \eqref{eq:2x2inversion},
  \longrightarrow \frac{r}{r^2+U_\eta V_\eta}
  \qquad\text{almost surely}.
 \]
-For fixed $h$, couple the two neighborhoods as above. On agreement,
-Lemma~\ref{lem:cutoff} bounds the error in replacing the paired
-entry at $J$ by that at $o$. On disagreement, the error is at most
-$2/\eta$, which is also a bound on agreement. Hence
+For fixed $h$, couple the neighborhoods of $J$ and $o$ as above.
+The error in replacing one paired entry by the other is always at
+most $2/\eta$. When the neighborhoods agree, we also have the bound
+in Lemma~\ref{lem:cutoff}. Since the probability of disagreement
+tends to zero as $n\to\infty$, \eqref{eq:uniform-root} gives
 \begin{align*}
  &\limsup_{n\to\infty}
  \left|\frac{\dd}{\dd r}\E L_{n,\eta}(rv)
@@ -761,67 +791,63 @@ $2/\eta$, which is also a bound on agreement. Hence
 \end{align*}
 The right-hand side tends to zero by dominated convergence.
 The same theorem applies to the tree entry, bounded by $1/\eta$.
-Thus \eqref{eq:uniform-root} gives
+Letting $h\to\infty$, we obtain
 \begin{equation}\label{eq:trace-limit}
  \lim_{n\to\infty}\frac{\dd}{\dd r}\E L_{n,\eta}(rv)
  =\frac{F_\eta(r)}{r}.
 \end{equation}
 
-The limit is independent of $v$ and continuous on $(0,\infty)$,
-since it inherits the Lipschitz bound in \eqref{eq:finite-resolvent-bound}.
-Integrating \eqref{eq:trace-limit} from $0$ to $r$ is justified by
-the uniform bound $1/\eta$:
+The limit in \eqref{eq:trace-limit} is continuous for $r>0$
+by the uniform Lipschitz bound \eqref{eq:finite-resolvent-bound}.
+The derivatives are bounded by $1/\eta$. Integrating from $0$
+to $r$ and using dominated convergence and \eqref{eq:upper-potential}
+therefore gives
 \begin{equation}\label{eq:finite-increments}
- \lim_{n\to\infty}\bigl(\E L_{n,\eta}(rv)-\E L_{n,\eta}(0)\bigr)
- =\int_0^r \frac{F_\eta(t)}t\,\dd t.
+ \ell_\eta(r)-\ell_\eta(0)
+ =\lim_{n\to\infty}\bigl(\E L_{n,\eta}(rv)-\E L_{n,\eta}(0)\bigr)
+ =\int_0^r\frac{F_\eta(t)}t\,\dd t.
 \end{equation}
-Only the difference has been shown to converge. Adding
-$\E L_{n,\eta}(0)$ back and taking the upper limit gives
-\[
- L_\eta(rv)=L_\eta(0)+\int_0^r \frac{F_\eta(t)}t\,\dd t.
-\]
-This proves radiality, and differentiating the last identity proves
-\eqref{eq:green-radial}.
+Differentiating the last integral proves \eqref{eq:green-radial}.
 \end{proof}
 
 \section{Radial mass and the spectral edge}\label{sec:edge-criterion}
 
 \subsection{From the regularized derivative to the mass of a disk}
 
-We now identify the limit of \eqref{eq:radial-cdf} with the
-distribution function $F(r)=\mu_d(\overline D(0,r))$. The first
-step concerns only the tree at positive $\eta$.
+We identify the limit of \eqref{eq:radial-cdf} with the distribution
+function $F(r)=\mu_d(\overline D(0,r))$. We first record the
+monotonicity needed to pass from potentials to their derivatives.
 
 \begin{lemma}\label{lem:mono}
-For each $\eta>0$, the function $F_\eta$ is strictly increasing on
-$(0,\infty)$.
+For each $\eta>0$, $F_\eta$ is nondecreasing on $(0,\infty)$.
 \end{lemma}
 
 \begin{proof}
-This follows from the two-radius comparison proved in
-Section~\ref{sec:pair-loss-proof}. We give the deduction here
-to distinguish the fixed-$\eta$ estimate from the uniform one
-needed later. For $0<r_1<r_2$ set
-$p_o=r_1^2/(r_1^2+U_\eta V_\eta)$ at radius $r_1$. By
-\eqref{eq:poisson-sums} and $X_\eta\le1/\eta$,
+We show that $u\mapsto\ell_\eta(e^u)$ is convex. Its derivative
+is $F_\eta(e^u)$ by \eqref{eq:green-radial}.
+
+First, $L_{n,\eta}$ is subharmonic. Indeed, by Cauchy--Binet,
 \[
- \E p_o^{-1}
- =1+\frac{\E U_\eta\,\E V_\eta}{r_1^2}
- \le 1+\frac{(\eta+d/\eta)^2}{r_1^2}<\infty.
+ \det(B_n(z)B_n(z)^*+\eta^2 I)=\sum_j|p_j(z)|^2,
 \]
-For $0<t<1/2$, put $p_o(t)=p_o+t(1-p_o)$. In
-\eqref{eq:pair-loss}, take $\alpha=1/2$ and substitute
-$\E p_o(t)=F_\eta(r_1)+t[1-F_\eta(r_1)]$. This gives
+where the $p_j$ are the maximal minors of $[B_n(z)\ \ \eta I]$.
+They are polynomials, and one of them is the constant $\eta^n$.
+The logarithm of this sum is subharmonic: by Cauchy--Schwarz,
 \[
- F_\eta(r_2)-F_\eta(r_1)
- \ge t\left[1-F_\eta(r_1)
- -\frac{t+\sqrt t\,\E p_o^{-1/2}}{\log(r_2/r_1)}\right].
+ \tfrac14\Delta\log\sum_j|p_j|^2
+ =\frac{(\sum_j|p_j|^2)(\sum_j|p'_j|^2)
+       -|\sum_j p'_j\overline{p_j}|^2}{(\sum_j|p_j|^2)^2}\ge0.
 \]
-Since $U_\eta,V_\eta\ge\eta$, we have
-$F_\eta(r_1)\le r_1^2/(r_1^2+\eta^2)<1$. The bracket is therefore
-positive for all sufficiently small $t>0$ at this fixed $\eta$.
-The proof of \eqref{eq:pair-loss} uses only the tree recursion
-at positive $\eta$, not the convergence or monotonicity of $F_\eta$.
+
+Thus $\E L_{n,\eta}$ is subharmonic as well. On any annulus
+$a\le|z|\le b$, these functions converge uniformly to $\ell_\eta(|z|)$
+by \eqref{eq:upper-potential} and the common $1/\eta$-Lipschitz
+bound (apply \eqref{eq:paired-derivative} along any line segment).
+Let $A+B\log r$ interpolate $\ell_\eta$ at $a,b$. Subtracting
+the harmonic function $A+B\log|z|$, applying the maximum principle
+and taking $n\to\infty$ gives
+$\ell_\eta(r)\le A+B\log r$ for $a\le r\le b$.
+This is exactly convexity in $\log r$.
 \end{proof}
 
 \begin{proposition}\label{prop:cdf}
@@ -833,87 +859,56 @@ point $r>0$ of $F$,
 \end{proposition}
 
 \begin{proof}
-We use the circular mean of the logarithm twice, first to prove
-rotational invariance and then to recover the mass of a disk.
-For a compactly supported probability measure $\nu$ write
-$L_\nu(z)=\int\log|z-w|\,\dd\nu(w)$. For any fixed center $x\in\C$
-and almost every $r>0$,
-\[
- \frac1{2\pi}\int_0^{2\pi} L_\nu(x+re^{i\theta})\,\dd\theta
- =\int_{\C}\log\max\{r,|x-w|\}\,\dd\nu(w).
-\]
-Indeed, the logarithm is locally integrable, so we may use Fubini
-in polar coordinates on bounded annuli. For $|x-w|<r$ the
-circular mean of $\log|x+re^{i\theta}-w|$ equals $\log r$:
-factor out $r$ and apply the mean value property to
-$\log|1+(x-w)\zeta/r|$ on the unit disk. For $|x-w|>r$, factor
-out $|x-w|$ instead. We may omit the countably many radii at which
-the circle has positive $\nu$-mass.
+By \eqref{eq:potential-limit}, $\ell_\eta(|z|)\to L(z)$ for
+almost every $z$. For any fixed rotation $R$, the logarithmic
+potential of the rotated measure is $L(R^{-1}z)=L(z)$ almost
+everywhere. A logarithmic potential determines the measure
+\cite[Lemma~4.1]{bordenave2012around}, so $\mu_d$ is rotationally
+invariant.
 
-\emph{Uniqueness from circular means.}
-If two such measures have equal potentials almost everywhere, the
-right-hand sides agree for each $x$ and almost every $r$. For
-fixed $x$ the right-hand side is continuous in $r>0$, so they
-agree for every $r>0$. Subtracting the formulas at $r$ and $r/2$
-shows that the two measures have the same convolution with
-\[
- k_r(z)=\log\max\{r,|z|\}-\log\max\{r/2,|z|\}.
-\]
-This kernel is nonnegative, supported on $\overline D(0,r)$, and
-equals $\log 2$ on $\overline D(0,r/2)$. Normalize it to have
-integral one. Convolution with this normalized kernel changes a
-continuous compactly supported function $f$ by at most
-$\sup_{|z-w|\le r}|f(z)-f(w)|$, which tends to zero. Integrating
-against the two measures, using Fubini and letting $r\downarrow0$,
-we obtain equality of their integrals against $f$. This proves
-uniqueness.
-
-\emph{Application to $\mu_d$.}
-By Propositions~\ref{prop:remove} and~\ref{prop:radial-derivative},
-$\ell_\eta(|z|)\to L(z)$ for almost every $z$. For each fixed
-rotation $R$, the potential of the rotated measure is
-$L(R^{-1}z)=L(z)$ almost everywhere. Both measures have compact
-support by \eqref{eq:outer-containment}, so uniqueness gives
-rotational invariance.
-
-At $x=0$, for almost every $r>0$, the limit of $\ell_\eta(r)$
-equals $L(re^{i\theta})$ for almost every $\theta$. Since the
-limit does not depend on $\theta$, the circular mean formula gives
+For almost every $r>0$, the limit of $\ell_\eta(r)$ equals
+$L(re^{i\theta})$ for almost every $\theta$. Averaging in $\theta$
+gives
 \begin{equation}\label{eq:circular-average}
  \lim_{\eta\downarrow0}\ell_\eta(r)
  =\frac1{2\pi}\int_0^{2\pi} L(re^{i\theta})\,\dd\theta
  =\int_\C\log\max\{r,|w|\}\,\dd\mu_d(w)=:J(r).
 \end{equation}
+Indeed, for $|w|<r$ the circular mean of $\log|re^{i\theta}-w|$
+is $\log r$, by factoring out $r$ and applying the mean value
+property to $\log|1-(w/r)\zeta|$ on the unit disk. For $|w|>r$,
+factor out $|w|$ instead. Fubini applies on bounded annuli by
+local integrability of the logarithm and compact support of $\mu_d$.
+We can omit the countably many circles of positive $\mu_d$-mass.
 
-For $0<a<b$, the contribution of $w$ to $J(b)-J(a)$ is
-$\log(b/a)$ when $|w|\le a$, zero when $|w|\ge b$, and between
-these two values otherwise. Hence
+For $0<a<b$, the integrand in $J(b)-J(a)$ is $\log(b/a)$ on
+$\{|w|\le a\}$, zero on $\{|w|\ge b\}$, and between these values
+elsewhere. Thus
 \begin{equation}\label{eq:radial-secant}
- F(a)\le \frac{J(b)-J(a)}{\log(b/a)}\le F(b).
+ F(a)\le\frac{J(b)-J(a)}{\log(b/a)}\le F(b).
 \end{equation}
-By \eqref{eq:green-radial} and Lemma~\ref{lem:mono}, the analogous
-bounds hold for $\ell_\eta$ and $F_\eta$, since
-\[
- \ell_\eta(b)-\ell_\eta(a)=\int_a^b F_\eta(t)\,\frac{\dd t}{t}.
-\]
+In particular $J$ is continuous on $(0,\infty)$. Since
+$\ell_\eta$ is nondecreasing by \eqref{eq:green-radial}, the
+convergence in \eqref{eq:circular-average} holds at every $r>0$:
+bound $\ell_\eta(r)$ between its values at two nearby radii where
+convergence holds, then let both radii tend to $r$.
 
-Now fix a continuity point $r>0$ of $F$. Choose
-$0<a<b<r<c<e$ at which \eqref{eq:circular-average} holds.
-Monotonicity gives
+Now take $0<a<r<b$. By \eqref{eq:finite-increments} and
+Lemma~\ref{lem:mono}, the averages of $F_\eta(t)$ with respect
+to $\dd t/t$ on $[a,r]$ and $[r,b]$ satisfy
 \[
- \frac{\ell_\eta(b)-\ell_\eta(a)}{\log(b/a)}
+ \frac{\ell_\eta(r)-\ell_\eta(a)}{\log(r/a)}
  \le F_\eta(r)\le
- \frac{\ell_\eta(e)-\ell_\eta(c)}{\log(e/c)}.
+ \frac{\ell_\eta(b)-\ell_\eta(r)}{\log(b/r)}.
 \]
-Letting $\eta\downarrow0$ and using \eqref{eq:radial-secant} on
-the two intervals gives
+Letting $\eta\downarrow0$ and applying \eqref{eq:radial-secant}
+to both intervals gives
 \[
  F(a)\le\liminf_{\eta\downarrow0}F_\eta(r)
- \le\limsup_{\eta\downarrow0}F_\eta(r)\le F(e).
+ \le\limsup_{\eta\downarrow0}F_\eta(r)\le F(b).
 \]
-The set of allowed endpoints has full measure. Taking $a,b$ up
-to $r$ and $c,e$ down to $r$ proves \eqref{eq:cdf-limit}, even
-if \eqref{eq:circular-average} was not known at $r$ itself.
+At a continuity point $r$, let $a\uparrow r$ and $b\downarrow r$
+to obtain \eqref{eq:cdf-limit}.
 \end{proof}
 
 \subsection{When is there mass outside a disk?}
@@ -932,61 +927,25 @@ Let $r>0$ be a continuity point of $F$. For $|z|=r$,
 \end{theorem}
 
 \begin{proof}
-Write $s=r^2$. We will use a bounded function of the message
-whose expectation is particularly simple for a Poisson sum. For $t>0$ put
-\begin{equation}\label{eq:laplace-test}
- \psi_t(x)=1-e^{-tx},\qquad
- u_\eta(t)=\E\psi_t(X_\eta),\qquad
- y_\eta(t)=\E\psi_t(U_\eta)=\E\psi_t(V_\eta).
+Set $s=r^2$. Since $U_\eta,V_\eta$ are independent with the same
+law, \eqref{eq:radial-cdf} gives, for every $\delta>0$,
+\begin{equation}\label{eq:product-test}
+ \frac{\delta^2}{s+\delta^2}\Prob(U_\eta\ge\delta)^2
+ \le 1-F_\eta(r)
+ =\E\frac{U_\eta V_\eta}{s+U_\eta V_\eta}
+ \le \frac{\delta^2}{s+\delta^2}+2\Prob(U_\eta\ge\delta).
 \end{equation}
-Conditional on the number of terms $N\sim\Pois(d)$ in $V_\eta$,
-independence gives
-$\E[e^{-tV_\eta}\mid N]=e^{-t\eta}(1-u_\eta(t))^N$.
-Averaging over $N$ yields
-\begin{equation}\label{eq:poisson-laplace}
- 1-y_\eta(t)=\exp\{-t\eta-du_\eta(t)\}.
-\end{equation}
+For the lower bound retain the event that both sums are at least
+$\delta$. For the upper bound split according to whether either
+sum is at least $\delta$.
 
-We claim that, for every $t>0$,
-\begin{equation}\label{eq:laplace-radial}
- \frac{y_\eta(t)^2}{1+st^2}\le 1-F_\eta(r)
- \le y_\eta(1)+y_\eta(1/s).
-\end{equation}
-Indeed, $x/(1+x)\le 1-e^{-x}\le\min\{1,x\}$ for $x\ge0$.
-For $U,V\ge0$, this gives
-\[
- \psi_t(U)\psi_t(V)\le\min\{1,t^2UV\}
- \le (1+st^2)\frac{UV}{s+UV}.
-\]
-The last inequality follows by considering $t^2UV\le1$ and
-$t^2UV\ge1$ separately. For the upper bound, we have
-\[
- \frac{UV}{s+UV}\le\frac{U}{1+U}+\frac{V}{s+V}
- \le\psi_1(U)+\psi_{1/s}(V).
-\]
-If $U\le1$ or $V\le s$, the second or the first fraction alone
-suffices, respectively. Otherwise their sum exceeds one.
-Now take expectations with $U=U_\eta$ and $V=V_\eta$ and use
-independence and \eqref{eq:radial-cdf}.
-
-The estimates above hold for every $r>0$. We now use continuity
-of $F$ at $r$. If $F(r)=1$, then \eqref{eq:cdf-limit} gives
-$F_\eta(r)\to1$ and \eqref{eq:laplace-radial}
-gives $y_\eta(1)\to0$. Since $sX_\eta\le V_\eta$, for every
-$\delta>0$ we have
-\[
- \psi_1(s\delta)\Prob(X_\eta\ge\delta)\le y_\eta(1).
-\]
-Conversely, if $X_\eta\to0$ in probability, then for each fixed $t>0$,
-\[
- 0\le u_\eta(t)\le t\delta+\Prob(X_\eta\ge\delta).
-\]
-Letting first $\eta\downarrow0$ and then $\delta\downarrow0$ gives
-$u_\eta(t)\to0$, so $y_\eta(t)\to0$ by \eqref{eq:poisson-laplace}.
-In particular, $U_\eta,V_\eta\to0$ in probability, since
-$\psi_1(\delta)\Prob(U_\eta\ge\delta)\le y_\eta(1)$ and the two
-sums have the same law. The upper bound in
-\eqref{eq:laplace-radial} and \eqref{eq:cdf-limit} give $F(r)=1$.
+If $F(r)=1$, the left inequality and \eqref{eq:cdf-limit} imply
+$U_\eta,V_\eta\to0$ in probability. Then $sX_\eta\le V_\eta$
+gives $X_\eta\to0$ in probability. Conversely, if $X_\eta\to0$
+in probability, so does the Poisson sum in \eqref{eq:poisson-sums}:
+condition on each fixed $N$ and apply bounded convergence to the
+conditional tail probabilities. In the right inequality let first
+$\eta\downarrow0$ and then $\delta\downarrow0$. This proves $F(r)=1$.
 \end{proof}
 
 We now rule out convergence to zero inside the disk.
@@ -995,31 +954,21 @@ We now rule out convergence to zero inside the disk.
 For every $0<|z|=r<\sqrt d$, there exist $\delta,\beta,\eta_0>0$
 such that $\Prob(X_\eta\ge\delta)\ge\beta$ for all $0<\eta<\eta_0$.
 In particular, $X_\eta$ does not converge in probability to zero as
-$\eta\downarrow0$. 
+$\eta\downarrow0$.
 \end{proposition}
 
-To see why the threshold is $\sqrt d$, suppose that $X_\eta\to0$
-in probability. Then both $U_\eta$ and $V_\eta$ tend to zero in
-probability, so \eqref{eq:representation_of_X} gives
+The threshold can be seen from the recursion. If $X_\eta\to0$ in
+probability, then $U_\eta,V_\eta\to0$ in probability and
 \[
- \frac{X_\eta}{V_\eta/r^2}
- =\left(1+\frac{U_\eta V_\eta}{r^2}\right)^{-1}
- \xrightarrow[\eta\downarrow0]{\Prob}1.
+ \frac{r^2X_\eta}{V_\eta}
+ =\frac{r^2}{r^2+U_\eta V_\eta}\longrightarrow1
+ \quad\text{in probability},\qquad
+ \E V_\eta=\eta+d\E X_\eta.
 \]
-On the other hand,
-\[
- \E V_\eta=\eta+\E\!\left[\sum_{j=1}^N X^-_{\eta,j}\right]
- =\eta+d\E X_\eta.
-\]
-If $\E X_\eta\sim\E V_\eta/r^2$, then the last display would give
-\[
- r^2=\lim_{\eta\downarrow0}\frac{\E V_\eta}{\E X_\eta}
-     =\lim_{\eta\downarrow0}\left(d+\frac{\eta}{\E X_\eta}\right)\ge d,
-\]
-contrary to $r^2<d$.
-The relative approximation in probability need not pass to
-expectations. Section~\ref{sec:noncollapse} avoids this difficulty
-by applying a bounded function to the messages before taking expectations.
+If $r^2\E X_\eta/\E V_\eta$ also tended to one, then
+$\E V_\eta/\E X_\eta=d+\eta/\E X_\eta\ge d$ would force $r^2\ge d$.
+The convergence in probability does not justify this step.
+We will instead compare bounded functions of the messages.
 
 \begin{proof}[Proof of the outer-radius assertion in Theorem~\ref{thm:main}]
 Fix $0<r<\sqrt d$. Since $F$ has at most countably many
@@ -1032,68 +981,64 @@ give $F(r)\le F(s)<1$. Thus \eqref{eq:target-tail} holds, and
 \section{Nondegeneracy of the cavity message}\label{sec:noncollapse}
 
 \begin{proof}[Proof of Proposition~\ref{lem:noncollapse}]
-Fix $0<|z|=r<\sqrt d$. Our goal is the uniform bound
-\begin{equation}\label{eq:prop-target-0}
- \text{there exist }\delta,\beta,\eta_0>0\text{ such that }
- \Prob(X_\eta\ge\delta)\ge\beta
- \quad\text{for all }0<\eta<\eta_0.
+Fix $0<r<\sqrt d$ and put $s=r^2$. We truncate the messages at
+one before taking expectations. Write
+\begin{equation}\label{eq:truncated-means}
+ u=\E(X_\eta\wedge1),\qquad y=\E(U_\eta\wedge1)=\E(V_\eta\wedge1).
 \end{equation}
-Write $s=r^2$ and choose
-\[
- \frac1d<\alpha<\min\{1,1/s\},\qquad
- t=\frac1{1-\alpha},\qquad b=\psi_t(1-\alpha s)>0.
-\]
-We will bound $y_\eta(t)$ in \eqref{eq:laplace-test} away from
-zero uniformly in $\eta$. For this fixed $t$, write $u=u_\eta(t)$
-and $y=y_\eta(t)$. By \eqref{eq:poisson-laplace},
-\begin{equation}\label{eq:laplace-sandwich}
- du(1-y)\le y\le t\eta+du.
-\end{equation}
-Indeed, $y/(1-y)=e^{t\eta+du}-1\ge du$, and $1-e^{-x}\le x$ for $x\ge0$.
+The Poisson sum and the recursion give two bounds in opposite
+directions.
 
-On the event $U_\eta\le1-\alpha s$, the reciprocal form of
-\eqref{eq:representation_of_X} gives
+\emph{From one message to the sum.}
+Write $U_\eta=\eta+\sum_{j=1}^N X_{\eta,j}$ as in
+\eqref{eq:poisson-sums}. Then
+\[
+ 1-\prod_{j=1}^N\bigl(1-(X_{\eta,j}\wedge1)\bigr)
+ \le U_\eta\wedge1
+ \le\eta+\sum_{j=1}^N(X_{\eta,j}\wedge1).
+\]
+The left side is at most one and, by the union bound, at most
+the sum of the truncated messages. Indeed, take independent events
+of probabilities $X_{\eta,j}\wedge1$ for fixed values of the summands.
+Conditional on $N$, the product
+has mean $(1-u)^N$. Averaging over $N\sim\Pois(d)$ gives
+$1-e^{-du}\le y\le\eta+du$. Since $e^{du}\ge1+du$, we obtain
+\begin{equation}\label{eq:truncation-bounds}
+ du(1-y)\le y\le\eta+du.
+\end{equation}
+
+\emph{From the sum to one message.}
+Choose $1/d<\alpha<\min\{1,1/s\}$ and put $b=1-\alpha s>0$.
+On $\{U_\eta\le b\}$, \eqref{eq:representation_of_X} gives
 \[
  X_\eta^{-1}=U_\eta+\frac{s}{V_\eta}
  \le (1-\alpha s)\cdot1+\alpha s\cdot\frac1{\alpha V_\eta}
- \le\max\left\{1,\frac1{\alpha V_\eta}\right\}.
+ \le\max\{1,1/(\alpha V_\eta)\}.
 \]
-Thus $X_\eta\ge\min\{1,\alpha V_\eta\}$ on this event.
-Since $\psi_t$ is increasing and concave with $\psi_t(0)=0$,
-we have $\psi_t(\alpha x)\ge\alpha\psi_t(x)$.
-Also $\psi_t(1)\ge t/(1+t)\ge\alpha$ by our choice of $t$.
-It follows that, on the same event,
-\[
- \psi_t(X_\eta)\ge\min\{\psi_t(1),\psi_t(\alpha V_\eta)\}
- \ge\alpha\psi_t(V_\eta).
-\]
-Multiplying by $b$ and using $b-\psi_t(U_\eta)\le0$ on the
-complementary event, we obtain the pointwise bound
-\[
- b\psi_t(X_\eta)\ge\alpha\bigl[b-\psi_t(U_\eta)\bigr]\psi_t(V_\eta).
-\]
-Taking expectations and using independence gives
+Thus $X_\eta\wedge1\ge\alpha(V_\eta\wedge1)$ on this event.
+Since $0<b<1$, Markov's inequality gives
+$\Prob(U_\eta>b)\le y/b$. By independence,
 \begin{equation}\label{eq:capped-mean}
- bu\ge\alpha(b-y)y.
+ u\ge\alpha\Prob(U_\eta\le b)\,y\ge\alpha(1-y/b)y.
 \end{equation}
-Combining \eqref{eq:laplace-sandwich} and \eqref{eq:capped-mean},
-we have $by\ge dbu(1-y)\ge d\alpha(b-y)y(1-y)$.
-Since $V_\eta\ge\eta>0$, we may divide by $y>0$. Hence
+
+Combining \eqref{eq:truncation-bounds} and \eqref{eq:capped-mean}
+and dividing by $y>0$ gives
 \[
- b\ge d\alpha(b-y)(1-y)
-   \ge d\alpha\bigl[b-(1+b)y\bigr],\qquad
+ 1\ge d\alpha(1-y/b)(1-y)
+ \ge d\alpha\bigl[1-(1+1/b)y\bigr].
+\]
+As $d\alpha>1$, this yields a bound independent of $\eta$:
+\[
  y\ge\kappa:=\frac{(d\alpha-1)b}{d\alpha(1+b)}>0.
 \]
-
-Finally, take $\eta_0=\kappa/(2t)$, $\beta=\kappa/(4d)$ and
-$\delta=\beta/t$. For $0<\eta<\eta_0$, \eqref{eq:laplace-sandwich}
-and $\psi_t(x)\le\min\{1,tx\}$ imply
-\[
- 2\beta=\frac{\kappa}{2d}\le\frac{y-t\eta}{d}
- \le u\le t\delta+\Prob(X_\eta\ge\delta)
- =\beta+\Prob(X_\eta\ge\delta).
-\]
-This proves \eqref{eq:prop-target-0}.
+Finally, if $\eta<\kappa/2$, then \eqref{eq:truncation-bounds}
+gives $u\ge\kappa/(2d)$. Taking $\delta=\kappa/(4d)$, we obtain
+\begin{equation}\label{eq:prop-target-0}
+ 2\delta\le\E(X_\eta\wedge1)
+ \le\delta+\Prob(X_\eta\ge\delta).
+\end{equation}
+This proves the proposition with $\beta=\delta$ and $\eta_0=\kappa/2$.
 \end{proof}
 
 \section{The full support of the limiting measure}\label{sec:full-support}
@@ -1166,9 +1111,9 @@ The last equality follows by averaging over the random tree and
 applying \eqref{eq:radial-cdf}. At $o'$ the calculation interchanges
 $U_\eta$ and $V_\eta$, so both endpoints assign the same weight to $o-o'$.
 
-Fix $0<t<1/2$. At radius $r_1$, each endpoint transfers to its pair
-edge a fraction $t$ of the weight on ordinary edges and of its unused
-weight. At the root this increases the pair weight from $p_o$ to
+Fix $0<t<1/2$. At radius $r_1$, transfer to $o-o'$ a fraction $t$
+of the weight on each ordinary edge at $o$ and of the unused weight.
+This increases the pair weight from $p_o$ to
 $p_o+t(1-p_o)$. The mean increase is therefore
 \[
  t[1-F_\eta(r_1)]\ \longrightarrow\ t[1-F(r_1)]>0
@@ -1193,49 +1138,38 @@ strict inequality.
 
 \subsection{Three lemmas for the comparison}\label{sec:weights}
 
-Write $p_v$ for the weight of $v-v'$, $q_{uv}$ for that of $u-v'$,
-and $m_v^+,m_v^-$ for the unused weights at $v,v'$, respectively.
-At the two copies of $v$ we require
-\begin{equation}\label{eq:feasible-field}
- p_v+\sum_{v\to w}q_{vw}+m_v^+=1,\qquad
- p_v+\sum_{u\to v}q_{uv}+m_v^-=1.
-\end{equation}
+Work at the unprimed root $o$. Denote its pair edge by $e_0=o-o'$
+and put $\beta_{e_0}=r^2$ and $\beta_e=1$ on ordinary edges.
+For each incident edge $e$, delete it and let $x_e,y_e$ be the
+messages at $o$ and at the opposite endpoint in the two resulting
+components. For example, for $e=o-w'$ we have $y_e=X_{\eta,w}^+$.
+For the pair edge, $x_{e_0}=1/U_\eta$ and $y_{e_0}=1/V_\eta$.
 
-\begin{lemma}[Resolvent weights]\label{lem:resolvent-weights}
-For each $r,\eta>0$, root the tree at $v$ and write
-$X_{\eta,v},Y_{\eta,v}$ for the two limits in
-\eqref{eq:representation_of_X}. The following weights satisfy
-\eqref{eq:feasible-field}. The pair and unused weights are
-\begin{equation}\label{eq:resolvent-field}
- p_v=\frac{r^2}{r^2+U_{\eta,v}V_{\eta,v}},\qquad
- m_v^+=\eta X_{\eta,v},\qquad m_v^-=\eta Y_{\eta,v}.
+\begin{lemma}[Weights at the root]\label{lem:resolvent-weights}
+The unused weight $m=\eta X_\eta$ and the edge weights
+$w_e=\beta_e X_\eta y_e$ satisfy
+\begin{equation}\label{eq:feasible-field}
+ m+\sum_{e\ni o}w_e=1,\qquad w_{e_0}=p_o.
 \end{equation}
-Here $U_{\eta,v},V_{\eta,v}$ are the sums in
-\eqref{def:U}--\eqref{def:V} rooted at $v$. For an ordinary edge
-$u-v'$, remove that edge and let $x,y$ be the limiting messages at its two endpoints
-in the resulting components.
-Then $q_{uv}=xy/(1+xy)$, and the mean root pair weight is given by
-\eqref{eq:optimal-pair-mean}.
-If an edge $e$ has matrix coefficient $\gamma_e$ and
-weight $w_e$, and $X,Y$ are the messages at its endpoints
-\emph{with the edge present}, then
+For each edge $e$,
+\begin{equation}\label{eq:resolvent-field}
+ X_\eta=\frac{x_e}{1+\beta_e x_e y_e},\qquad
+ w_e=\frac{\beta_e x_e y_e}{1+\beta_e x_e y_e}.
+\end{equation}
+In particular $w_e$ is symmetric in $x_e,y_e$, whereas
 \begin{equation}\label{eq:edge-occupancy-identities}
- w_e(1-w_e)=\gamma_e^2XY.
+ w_e(1-w_e)=\beta_e X_\eta^2\,\frac{y_e}{x_e}.
 \end{equation}
 \end{lemma}
 
-Apply Lemma~\ref{lem:resolvent-weights} at $r_1$. At either copy
-of $v$, the total weight outside the pair edge is $1-p_v$.
-We transfer a fraction $t$ of it to the pair edge by setting
+At $r_1$, transfer a fraction $t$ of every weight except $p_o$
+to the pair edge:
 \begin{equation}\label{eq:support-variation}
- p_v(t)=p_v+t(1-p_v),\qquad
- q_{uv}(t)=(1-t)q_{uv},\qquad
- m_v^\pm(t)=(1-t)m_v^\pm.
+ p_o(t)=p_o+t(1-p_o),\qquad
+ w_e(t)=(1-t)w_e\quad(e\ne e_0),\qquad m(t)=(1-t)m.
 \end{equation}
-Both copies of $v$ agree on the new pair weight, and each ordinary
-edge is multiplied by the same factor at its two endpoints. The
-new weights still satisfy \eqref{eq:feasible-field}, since
-$p_v(t)+(1-t)(1-p_v)=1$.
+The new weights still sum to one since the weights outside $e_0$
+sum to $1-p_o$.
 
 \begin{lemma}[Comparison of two radii]\label{lem:pair-loss}
 Let $0<r_1<r_2$ and $\eta>0$. Let $p_o(t)$ be given by
@@ -1307,65 +1241,26 @@ to the support. Closedness adds the origin and the boundary circle;
 the reverse inclusion is \eqref{eq:outer-containment}.
 \end{proof}
 
-\subsection{Proof of Lemma~\ref{lem:resolvent-weights}: the edge weights}\label{sec:pair-weights-proof}
+\subsection{Proof of Lemma~\ref{lem:resolvent-weights}: restoring one edge}\label{sec:pair-weights-proof}
 
 \begin{proof}
-We apply the recursion in Proposition~\ref{prop:recursion} at each
-vertex $v$. By \eqref{eq:2x2inversion},
+At the root, \eqref{eq:representation_of_X} reads
 \[
- X_{\eta,v}^{-1}=U_{\eta,v}+\frac{r^2}{V_{\eta,v}},
- \qquad
- Y_{\eta,v}^{-1}=V_{\eta,v}+\frac{r^2}{U_{\eta,v}}.
+ X_\eta^{-1}=\eta+\sum_{o\to w}X_{\eta,w}^+ +r^2/V_\eta
+ =\eta+\sum_{e\ni o}\beta_e y_e.
 \]
-
-\emph{Ordinary edges.}
-For $u\to v$, let $x,y$ be the messages at $u,v'$ after deleting
-$u-v'$. Since the underlying graph is a tree, restoring this edge
-adds the single summand $y$ to the outgoing sum at $u$ and $x$ to
-the incoming sum at $v$. The other branches at each endpoint do
-not change. Thus \eqref{def:U}--\eqref{def:V} give
-\[
- X_{\eta,u}^{-1}=x^{-1}+y,\qquad Y_{\eta,v}^{-1}=y^{-1}+x.
-\]
-In particular, both endpoints assign the same weight to the edge:
-\[
- X_{\eta,u}y=\frac{xy}{1+xy}=xY_{\eta,v}=q_{uv}.
-\]
-Since $1-q_{uv}=1/(1+xy)$, we get
-$q_{uv}(1-q_{uv})=X_{\eta,u}Y_{\eta,v}$.
-
-\emph{Pair edges.}
-Deleting $v-v'$ sets the off-diagonal entries in the first matrix
-of \eqref{eq:2x2inversion} to zero. The two messages after deletion
-are therefore $1/U_{\eta,v}$ and $1/V_{\eta,v}$. With the edge present,
-\[
- \frac{r^2 X_{\eta,v}}{V_{\eta,v}}
- =\frac{r^2}{r^2+U_{\eta,v}V_{\eta,v}}
- =\frac{r^2 Y_{\eta,v}}{U_{\eta,v}}=p_v.
-\]
-At the root, \eqref{eq:squared-radius-identities} gives
-$\E p_o=F_\eta(r)$. Moreover,
-\[
- p_v(1-p_v)=\frac{r^2 U_{\eta,v}V_{\eta,v}}
- {(r^2+U_{\eta,v}V_{\eta,v})^2}=r^2X_{\eta,v}Y_{\eta,v}.
-\]
-This proves \eqref{eq:edge-occupancy-identities} for both types of edges.
-
-Finally, summing the ordinary edge weights at $v$ and $v'$ gives
-\[
- \begin{aligned}
- m_v^++\sum_{v\to w}q_{vw}&=X_{\eta,v}U_{\eta,v}=1-p_v,\\
- m_v^-+\sum_{u\to v}q_{uv}&=Y_{\eta,v}V_{\eta,v}=1-p_v.
- \end{aligned}
-\]
-These are the two identities in \eqref{eq:feasible-field}.
-All weights are positive and are defined independently of the root.
+Multiplication by $X_\eta$ gives \eqref{eq:feasible-field}.
+Deleting $e$ drops exactly the summand $\beta_e y_e$ since the
+other branches are unchanged. Thus
+$x_e^{-1}=X_\eta^{-1}-\beta_e y_e$, which gives both identities
+in \eqref{eq:resolvent-field}. Finally $1-w_e=X_\eta/x_e$;
+multiplying by $w_e=\beta_e X_\eta y_e$ proves
+\eqref{eq:edge-occupancy-identities}.
 \end{proof}
 
 \emph{A Poisson identity for the two endpoints.}
-We record a consequence of \eqref{eq:poisson-sums} that we will
-also use in Section~\ref{sec:pair-moment-proof}. Fix two radii
-$r_1,r_2>0$. For an ordinary edge $e$ incident to $o$, let
+We will use the same symmetry in both remaining proofs.
+Evaluate the messages at $r_1,r_2>0$ on the same tree. Let
 $\mathbf x_e=(x_{e,1},x_{e,2})$ and
 $\mathbf y_e=(y_{e,1},y_{e,2})$ be the messages after deleting $e$,
 at $o$ and at the other endpoint, respectively. Let
@@ -1377,7 +1272,7 @@ For any nonnegative measurable $\varphi$,
        \varphi(\mathbf x_e,\mathbf y_e)
  =d\,\E\varphi(\mathbf X,\widetilde{\mathbf X}).
 \end{equation}
-The identity also holds at $o'$ and for integrable signed functions.
+The identity extends to integrable signed functions.
 
 To prove it, condition on $N=n\ge1$ outgoing children. By
 exchangeability it suffices to delete the last edge and multiply
@@ -1394,129 +1289,110 @@ $n\Prob(N=n)=d\Prob(N=n-1)$ restores a $\Pois(d)$ number of
 summands in the display, the same number at both radii.
 By \eqref{eq:representation_of_X} the resulting vector has law
 $\mathbf X$. This proves \eqref{eq:support-poisson-selection}.
-Reversing all arrows proves the identity at $o'$. Taking a
-function of the first coordinate at each endpoint gives the
-one-radius version.
+Thus the expected sum over ordinary edges does not change when we
+exchange the two endpoint vectors. For the pair edge the same
+symmetry follows directly: $(1/U_\eta(r_i))_{i=1,2}$ and
+$(1/V_\eta(r_i))_{i=1,2}$ are independent and identically distributed
+because they come from the outgoing and incoming branches, respectively.
+All these conclusions also hold at a single radius.
 
-\subsection{Proof of Lemma~\ref{lem:pair-loss}: comparison of the three assignments}\label{sec:pair-loss-proof}
+\subsection{Proof of Lemma~\ref{lem:pair-loss}: comparing the root weights}\label{sec:pair-loss-proof}
 
 \begin{proof}
-Fix a vertex $\xi$ in the doubled tree. Let $a,b,c$ be its weight
-vectors at $r_1$, at $r_2$, and after the transfer
-\eqref{eq:support-variation} at $r_1$, respectively. Each vector
-has one coordinate per incident edge and one for the unused weight.
-All coordinates are positive and sum to one. Our comparison will
-use only the tangent inequalities at $a$ and $b$.
+Let $a,b$ be the vectors of root weights at $r_1,r_2$, and $c$
+the vector obtained by applying \eqref{eq:support-variation} to
+$a$. By \eqref{eq:feasible-field}, all three are probability vectors.
+Our goal is to compare $c_{e_0}=p_o(t)$ with $b_{e_0}$ in expectation.
 
 \emph{A concave function of the weights.}
-For an assignment $x$ with incident weights $x_e$ and unused weight
-$m$, set
+For a vector $w$ of edge weights with unused coordinate $m$, set
 \[
  h(v)=(1-v)\log(1-v)-v\log v,\qquad
- H(x)=\frac12\sum_{e\ni\xi}h(x_e)-m\log m.
+ H(w)=\tfrac12\sum_{e\ni o}h(w_e)-m\log(m/\eta).
 \]
-The factor $1/2$ accounts for the two endpoints of each edge.
-The derivative of $h$ involves exactly the product in
-\eqref{eq:edge-occupancy-identities}:
-$h'(v)=-2-\log(v(1-v))$.
+The reason for this choice is that
+$h'(v)=-2-\log(v(1-v))$, so the derivative involves the product
+in \eqref{eq:edge-occupancy-identities}.
 
-Although $h$ is not concave, $\sum_i h(x_i)$ is concave on the
-probability simplex \cite[Theorem~20]{VontobelBethePermanent}.
-To see this, let $\sum_i w_i=0$ and write $S=\sum_i w_i^2/x_i$.
-By Cauchy--Schwarz,
+Although $h$ itself is not concave, $H$ is concave on the
+probability simplex. Here is a direct check of the entropy
+inequality underlying this fact; see also
+\cite[Theorem~20]{VontobelBethePermanent}.
+Let $v$ be a direction with $\sum_i v_i=0$, where $i$ runs over
+all coordinates, including $m$, and put $S=\sum_i v_i^2/w_i$.
+For each edge, Cauchy--Schwarz gives
 \[
- w_i^2=\Bigl(\sum_{j\ne i}w_j\Bigr)^2
- \le (1-x_i)\Bigl(S-\frac{w_i^2}{x_i}\Bigr).
+ v_e^2=\Big(\sum_{i\ne e}v_i\Big)^2
+ \le (1-w_e)\Big(S-\frac{v_e^2}{w_e}\Big),
+ \qquad\text{so}\qquad \frac{v_e^2}{1-w_e}\le w_e S.
 \]
-Rearranging gives $w_i^2/(1-x_i)\le x_i S$, so
+Writing $v_m$ for the unused coordinate and summing over edges,
+we find
 \[
- \sum_i h''(x_i)w_i^2
- =\sum_i\frac{w_i^2}{1-x_i}-S\le0.
+ 2\left.\frac{\dd^2}{\dd t^2}H(w+tv)\right|_{t=0}
+ =\sum_{e\ni o}\frac{v_e^2}{1-w_e}-S-\frac{v_m^2}{m}
+ \le (1-m)S-S-\frac{v_m^2}{m}\le0.
 \]
-Including $m$ as the last coordinate, we have
-\[
- 2H(x)=\Bigl[\sum_{e\ni\xi}h(x_e)+h(m)\Bigr]
-       +\Bigl[-m\log m-(1-m)\log(1-m)\Bigr].
-\]
-The second bracket is the binary entropy, so $H$ is concave as well.
 
-\emph{Comparing the three vectors.}
-Write $D(x,y)=H(x)+\nabla H(x)\cdot(y-x)-H(y)$ for the gap between
-the tangent at $x$ and the value at $y$. By concavity $D(x,y)\ge0$.
-Expanding the three gaps gives
-\begin{equation}\label{eq:three-weights}
- \begin{aligned}
- (\nabla H(a)-\nabla H(b))\cdot(c-b)
- &=D(a,c)-D(a,b)-D(b,c)\\
- &\le D(a,c).
- \end{aligned}
-\end{equation}
-The right-hand side involves only the change made at $r_1$.
-We next show that the left-hand side gives the difference of pair
-weights in \eqref{eq:pair-loss} after averaging.
-
-Let $X_\xi^{(i)}$ denote the message at $\xi$ with all edges
-present at radius $r_i$, and put $L_\xi=\log(X_\xi^{(2)}/X_\xi^{(1)})$. For $e=\xi\zeta$,
-the squared coefficient is $r_i^2$ for a pair edge and $1$ otherwise.
-Thus \eqref{eq:edge-occupancy-identities} gives
+\emph{Why only the pair edge remains.}
+Write $\Delta=c-b$. Its coordinates sum to zero. For either
+$r=r_1$ or $r=r_2$, let $w$ be the corresponding unmodified
+vector, $a$ or $b$. Since $m=\eta X_\eta$, \eqref{eq:edge-occupancy-identities}
+gives
 \begin{align*}
- \partial_e H(a)-\partial_e H(b)
- &=\frac12\log\frac{b_e(1-b_e)}{a_e(1-a_e)}\\
- &=\mathbf1_{\{e\text{ is a pair edge}\}}\log(r_2/r_1)
-   +\frac{L_\xi+L_\zeta}{2}.
+ \partial_m H(w)&=-1-\log X_\eta,\\
+ \partial_e H(w)&=-1-\tfrac12\log\bigl(w_e(1-w_e)\bigr)\\
+ &=-1-\log X_\eta-\tfrac12\log\beta_e
+                  +\tfrac12\log(x_e/y_e).
 \end{align*}
-For the unused coordinate the difference of derivatives is
-$\log(\eta X_\xi^{(2)})-\log(\eta X_\xi^{(1)})=L_\xi$.
-Since the coordinates of $c-b$ sum to zero, we may subtract
-$L_\xi$ from every coefficient in the scalar product. Denoting
-the pair edge at $\xi$ by $e_0$, we obtain
+The common term $-1-\log X_\eta$ disappears in the scalar
+product with $\Delta$. Since $\beta_{e_0}=r^2$ and
+$\beta_e=1$ on ordinary edges, we obtain
 \begin{equation}\label{eq:local-comparison}
- \log(r_2/r_1)(c_{e_0}-b_{e_0})
- +\frac12\sum_{e=\xi\zeta}(L_\zeta-L_\xi)(c_e-b_e)
- \le D(a,c).
+ \nabla H(w)\cdot\Delta
+ =-(\log r)\Delta_{e_0}
+   +\tfrac12\sum_{e\ni o}\Delta_e\log(x_e/y_e).
 \end{equation}
+For each edge, $\Delta_e$ is unchanged when the two endpoint
+vectors are exchanged: both $a_e,b_e$ are symmetric by
+\eqref{eq:resolvent-field}, and $c_e$ is a function of $a_e$.
+The logarithm changes sign. The endpoint symmetry proved after
+\eqref{eq:support-poisson-selection} therefore makes the expected
+sum zero.
 
-\emph{Cancellation at the two endpoints.}
-Add \eqref{eq:local-comparison} at $o$ and $o'$ and take expectations.
-The pair edge contributes twice to the first term, with mean
-difference $\E p_o(t)-F_\eta(r_2)$ by \eqref{eq:optimal-pair-mean}.
-Its two contributions to the sum cancel for each tree.
-
-For an ordinary edge $e=\xi\zeta$ at $\xi=o$ or $o'$, write
-$\mathbf x=(x_1,x_2)$ and $\mathbf y=(y_1,y_2)$ for its endpoint
-messages after deletion, in that order. Restoring the edge gives
-\[
- X_\xi^{(i)}=\frac{x_i}{1+x_i y_i},\qquad
- X_\zeta^{(i)}=\frac{y_i}{1+x_i y_i}.
-\]
-The denominators cancel in the difference of logarithms. Thus
-\begin{align*}
- L_\zeta-L_\xi&=\log(y_2/y_1)-\log(x_2/x_1),\\
- c_e-b_e&=(1-t)\frac{x_1y_1}{1+x_1y_1}
-                   -\frac{x_2y_2}{1+x_2y_2}.
-\end{align*}
-Exchanging $\mathbf x$ and $\mathbf y$ negates the first line
-and leaves the second unchanged. By \eqref{eq:support-poisson-selection},
-the expected sum of the products is therefore zero at each root
-coordinate. This is why the messages at the two radii must be
-evaluated on the same branches.
-
-For integrability, the recursion and the bound $X_\eta\le1/\eta$
-give, with $N_o^+,N_o^-$ the two offspring counts,
+To check integrability, note that $|\Delta_e|\le1$ and, with $N$
+the outgoing child count,
 \begin{equation}\label{eq:resolvent-log-bounds}
- \frac{\eta}{\eta^2+r_i^2+N_o^+}\le X_o^{(i)}\le\eta^{-1},\qquad
- \frac{\eta}{\eta^2+r_i^2+N_o^-}\le X_{o'}^{(i)}\le\eta^{-1}.
+ \frac{\eta}{\eta^2+N+r^2}\le X_\eta\le\frac1\eta,
+ \qquad \eta\le U_\eta\le\eta+N/\eta.
 \end{equation}
-Thus the absolute logarithms have finite expectations for fixed
-$\eta>0$. Applying \eqref{eq:support-poisson-selection} to the
-absolute value of the product above, using $|c_e-b_e|\le1$, gives
-a finite bound as well.
+These bounds follow from \eqref{def:U} and
+$X_\eta^{-1}=U_\eta+r^2/V_\eta$. Thus $X_\eta,U_\eta,V_\eta$
+have integrable absolute logarithms for fixed $\eta>0$.
+For ordinary edges apply \eqref{eq:support-poisson-selection}
+to $|\log(x_e/y_e)|$; for the pair edge use
+$x_{e_0}/y_{e_0}=V_\eta/U_\eta$.
 
-Consequently, writing $D_\xi$ for the gap $D(a,c)$ at $\xi$, we have
+Subtracting \eqref{eq:local-comparison} at $b$ from the same identity
+at $a$ and taking expectations, we obtain
 \[
- 2\log(r_2/r_1)\bigl[\E p_o(t)-F_\eta(r_2)\bigr]
- \le \E[D_o+D_{o'}].
+ \E\bigl[(\nabla H(a)-\nabla H(b))\cdot(c-b)\bigr]
+ =\log(r_2/r_1)\bigl[\E p_o(t)-F_\eta(r_2)\bigr],
 \]
+since $\E b_{e_0}=F_\eta(r_2)$ by \eqref{eq:optimal-pair-mean}.
+
+\emph{Why it suffices to estimate the change at $r_1$.}
+By concavity, the difference between the tangent plane at $u$
+and the value at $v$ is nonnegative:
+\[
+ D(u,v):=H(u)+\nabla H(u)\cdot(v-u)-H(v)\ge0.
+\]
+Expanding the three differences below cancels all values of $H$:
+\begin{equation}\label{eq:three-weights}
+ (\nabla H(a)-\nabla H(b))\cdot(c-b)
+ =D(a,c)-D(a,b)-D(b,c)\le D(a,c).
+\end{equation}
+Thus only the cost of moving from $a$ to $c$ remains.
 
 \emph{Bounding the cost at $r_1$.}
 Since $(1-x)\log(1-x)$ is convex, its tangent lies below its graph.
@@ -1547,142 +1423,103 @@ For $0<\alpha<1$ and $z\ge0$, subadditivity gives
 \]
 With $z=t/p_o$ we obtain $t\log(1+t/p_o)\le
 t^{1+\alpha}p_o^{-\alpha}/\alpha$.
-Each endpoint contributes half this upper bound for the pair edge.
-For the remaining coordinates we use the nonnegative upper bound
-$xt^2$ even for an edge charged at half weight. Their weights at
-each endpoint sum to $1-p_o$. Hence for $\xi=o,o'$,
+In $H$, the pair edge has coefficient $1/2$, and the remaining
+coordinates have coefficients at most one and sum to $1-p_o$ at $a$.
+Consequently,
 \[
- D_\xi\le (1-p_o)t^2+\frac{t^{1+\alpha}}{2\alpha}p_o^{-\alpha},
- \qquad
- D_o+D_{o'}\le 2t^2+\frac{t^{1+\alpha}}{\alpha}p_o^{-\alpha}.
+ D(a,c)\le(1-p_o)t^2+\frac{t^{1+\alpha}}{2\alpha}p_o^{-\alpha}.
 \]
-Taking expectations proves \eqref{eq:pair-loss}.
+Taking expectations in \eqref{eq:three-weights} and multiplying by
+two proves \eqref{eq:pair-loss}.
 \end{proof}
+
+For fixed $\eta>0$ this also gives strict increase in
+Lemma~\ref{lem:mono}. Indeed, $\E p_o^{-1}=1+(\E U_\eta)^2/r_1^2$
+is finite since $\E U_\eta\le\eta+d/\eta$. Taking $\alpha=1/2$ in
+\eqref{eq:pair-loss} gives
+$F_\eta(r_2)-F_\eta(r_1)\ge t[1-F_\eta(r_1)]-O_\eta(t^{3/2})$,
+which is positive for small $t$ since $U_\eta,V_\eta\ge\eta$.
 
 \subsection{Proof of Lemma~\ref{lem:small-positive-moment}: a small positive moment}\label{sec:pair-moment-proof}
 
 \begin{proof}
-Fix $0<r<\sqrt d$ and put $s=r^2$. Recall from \eqref{eq:pair-loss}
-that we need to control $p_o^{-\alpha}$ when $p_o$ is close to zero.
-Since $p_o^{-1}=1+U_\eta V_\eta/s$, this is a question about
-\emph{large} values of the two sums.
-
-\emph{Reduction to a bound near zero.}
-The sum $U_\eta$ and its
-independent copy $V_\eta$ have the common law
-\[
- \eta+\sum_{j=1}^N X_{\eta,j},\qquad N\sim\Pois(d),
-\]
-where the $X_{\eta,j}$ are iid copies of $X_\eta$, independent of $N$
-(Proposition~\ref{prop:recursion}). For $0<\alpha<1$, subadditivity
-of $x^\alpha$ and independence give
+Fix $0<r<\sqrt d$ and put $s=r^2$. By \eqref{eq:poisson-sums},
+$U_\eta,V_\eta$ are independent copies of a Poisson sum plus $\eta$.
+Thus for $0<\alpha<1$, subadditivity of $x^\alpha$ gives
 \begin{align*}
  \E U_\eta^\alpha=\E V_\eta^\alpha
- &\le \eta^\alpha+\E\sum_{j=1}^N X_{\eta,j}^\alpha
- =\eta^\alpha+d\E X_\eta^\alpha,\\
- \E p_o^{-\alpha}
- &=\E(1+U_\eta V_\eta/s)^\alpha
- \le 1+s^{-\alpha}\bigl(\E U_\eta^\alpha\bigr)^2.
+ &\le\eta^\alpha+d\E X_\eta^\alpha,\\
+ \E p_o^{-\alpha}=\E(1+U_\eta V_\eta/s)^\alpha
+ &\le 1+s^{-\alpha}\bigl(\E U_\eta^\alpha\bigr)^2.
 \end{align*}
-Thus a uniform bound on a \emph{positive} moment of $X_\eta$ also
-bounds the \emph{negative} moment of $p_o$ in \eqref{eq:pair-loss}.
+It suffices to bound $\E X_\eta^\alpha$ uniformly for small $\eta$.
 
-We next show that a large message $X_\eta$ requires both a small
-$U_\eta$ and a large $V_\eta$.
-By \eqref{eq:squared-radius-identities},
+\emph{Why we need to control $U_\eta$ near zero.}
+The recursion gives
 \[
- X_\eta=\frac{1}{U_\eta+s/V_\eta}
- \le \min\{1/U_\eta,V_\eta/s\}.
+ X_\eta=(U_\eta+s/V_\eta)^{-1}\le \min\{1/U_\eta,V_\eta/s\}.
 \]
-Fix $\delta>0$. On $\{U_\eta>\delta\}$ the first bound gives
-$X_\eta^\alpha\le\delta^{-\alpha}$. On the complementary event use
-the second bound. Independence gives
-\[
- \E\bigl[V_\eta^\alpha\mathbf1_{\{U_\eta\le\delta\}}\bigr]
- =\Prob(U_\eta\le\delta)\,\E V_\eta^\alpha.
-\]
-Combining these estimates yields
+Use the first bound when $U_\eta>\delta$ and the second otherwise.
+By independence,
 \begin{equation}\label{eq:message-moment-split}
 \begin{aligned}
  \E X_\eta^\alpha
- &\le \delta^{-\alpha}
-      +s^{-\alpha}\Prob(U_\eta\le\delta)\,\E V_\eta^\alpha\\
- &\le \delta^{-\alpha}
-      +s^{-\alpha}\Prob(U_\eta\le\delta)
-        \bigl(\eta^\alpha+d\E X_\eta^\alpha\bigr).
+ &\le \delta^{-\alpha}+s^{-\alpha}\Prob(U_\eta\le\delta)\,\E V_\eta^\alpha\\
+ &\le \delta^{-\alpha}+s^{-\alpha}\Prob(U_\eta\le\delta)
+          \bigl(\eta^\alpha+d\E X_\eta^\alpha\bigr).
 \end{aligned}
 \end{equation}
-For fixed $\eta>0$ the moment is finite since $X_\eta\le\eta^{-1}$.
-The same moment appears on both sides of \eqref{eq:message-moment-split}.
-Its coefficient on the right is
-\[
- d\,s^{-\alpha}\Prob(U_\eta\le\delta).
-\]
-We can move this term to the left if the coefficient stays strictly
-below one. Since $s^{-\alpha}\to1$ as $\alpha\downarrow0$, our
-remaining task is to find $\delta,\eta_0>0$ and $0<c_0<1/d$ such that
+The moment is finite for fixed $\eta$ since $X_\eta\le1/\eta$.
+To move the last term to the left, we need its coefficient to be
+less than one uniformly in $\eta$. Since $s^{-\alpha}\to1$ as
+$\alpha\downarrow0$, it suffices to find $\delta,\eta_0>0$ and
+$c_0<1/d$ such that
 \begin{equation}\label{eq:support-uniform-small-ball}
  \Prob(U_\eta\le\delta)\le c_0\qquad(0<\eta<\eta_0).
 \end{equation}
 
-We will show that every subsequential limit of $U_\eta$ assigns
-mass strictly less than $1/d$ to zero. The recursion alone allows
-one exceptional case, in which the limiting messages take only
-the values $0$ and $\infty$. To exclude this case we will use the
-fact that the weights at the root sum to one.
-
-\paragraph{Step 1: What can a limiting message look like?}
+\emph{The possible limiting masses at zero and infinity.}
 From any sequence $\eta\downarrow0$, extract a subsequence along
-which the laws of $X_\eta$ and $U_\eta$ converge on the compact
-space $[0,\infty]$, and denote the limits by the laws of $X$ and $U$.
-We need only the two endpoint masses. For $t>0$, extend
-$\psi_t$ in \eqref{eq:laplace-test} continuously by $\psi_t(\infty)=1$.
-Taking limits in \eqref{eq:poisson-laplace} gives
+which $X_\eta$ converges in law to $X$ on the compact space
+$[0,\infty]$. By \eqref{eq:poisson-sums}, along this subsequence
 \[
- u(t):=\E\psi_t(X),\qquad y(t):=\E\psi_t(U)=1-e^{-du(t)}.
+ (U_\eta,V_\eta)\ \Longrightarrow\ (U,V),\qquad
+ U=\sum_{j=1}^N X_j,\quad N\sim\Pois(d),
 \]
-Since $\psi_t$ detects the mass at infinity as $t\downarrow0$
-and the mass away from zero as $t\to\infty$, bounded convergence gives
-\begin{align*}
- a:=u(0+)&=\Prob(X=\infty),&\qquad b:=u(\infty)&=\Prob(X>0),\\
- \Prob(U<\infty)&=e^{-da},& \Prob(U=0)&=e^{-db}.
-\end{align*}
-Here $0\le a\le b$ and $b>0$, since \eqref{eq:prop-target-0} gives
-$u(t)\ge\beta\psi_t(\delta)>0$.
-
-Let $V$ be an independent copy of $U$. Since $U_\eta$ and $V_\eta$
-are independent with the same law, $(U_\eta,V_\eta)$ converges in
-distribution to $(U,V)$ along the same subsequence. To pass to the
-limit in the recursion, write it in the form
-\[
- X_\eta=\left(U_\eta+\frac{s}{V_\eta}\right)^{-1}.
-\]
+where $X_j$ are iid copies of $X$ independent of $N$, and $V$
+is an independent copy of $U$. Indeed, conditional on the two
+counts we have finite sums of independent variables. Addition is
+continuous on $[0,\infty]$, so we can first pass to the limit for
+fixed counts and then average over them using bounded convergence.
 With $1/0=\infty$ and $1/\infty=0$, the map
-$(u,v)\mapsto (u+s/v)^{-1}$ is continuous on $[0,\infty]^2$:
-inversion and addition are continuous there, and $s>0$.
-This form avoids the product $0\cdot\infty$. By the continuous
-mapping theorem, $X$ has the law of $(U+s/V)^{-1}$. Hence
+$(u,v)\mapsto(u+s/v)^{-1}$ is also continuous on $[0,\infty]^2$.
+Thus $X$ has the law of $(U+s/V)^{-1}$.
+
+Put $a=\Prob(X=\infty)$ and $b=\Prob(X>0)$. We have $b>0$:
+by \eqref{eq:prop-target-0} and the closed-set bound for weak
+convergence, $\Prob(X\ge\delta)\ge\beta$ for the $\delta,\beta$
+in Proposition~\ref{lem:noncollapse}.
+The sum $U$ is zero if all its summands are zero, and is finite
+if none is infinite. Hence
 \[
- \begin{aligned}
- a&=\Prob(U=0,V=\infty)=\Prob(U=0)\Prob(U=\infty),\\
- b&=\Prob(U<\infty,V>0)=\Prob(U<\infty)\Prob(V>0).
- \end{aligned}
+ \Prob(U=0)=\E(1-b)^N=e^{-db},\qquad
+ \Prob(U<\infty)=\E(1-a)^N=e^{-da}.
 \]
-Substituting the endpoint masses computed above gives
+Reading off the two events from the reciprocal formula for $X$ gives
 \begin{equation}\label{eq:support-endpoint-equations}
- a=e^{-db}(1-e^{-da}),\qquad
- b=e^{-da}(1-e^{-db}).
+ \begin{aligned}
+ a&=\Prob(U=0,V=\infty)=e^{-db}(1-e^{-da}),\\
+ b&=\Prob(U<\infty,V>0)=e^{-da}(1-e^{-db}).
+ \end{aligned}
 \end{equation}
-If $a>0$, then $b\ge a>0$. Multiplying both equations in
-\eqref{eq:support-endpoint-equations} by $e^{d(a+b)}$ gives
+If $a>0$, then $b\ge a>0$. Multiplying the equations in
+\eqref{eq:support-endpoint-equations} by $e^{d(a+b)}$ and dividing
+by $a$ and $b$, respectively, gives
 \[
  \frac{e^{da}-1}{a}=e^{d(a+b)}=\frac{e^{db}-1}{b}.
 \]
-Since
-\[
- \frac{e^{dt}-1}{t}=\int_0^d e^{ut}\dd u
-\]
-is strictly increasing for $t>0$, we have $a=b$. Thus any limit with
+Since $(e^{dt}-1)/t=\int_0^d e^{ut}\dd u$ is strictly increasing
+for $t>0$, we have $a=b$. Thus any limit with
 positive mass at infinity is supported on $\{0,\infty\}$.
 In this case $U$ also takes values in $\{0,\infty\}$. Write
 $q=\Prob(U=0)=e^{-da}\in(0,1)$. By
@@ -1693,325 +1530,82 @@ $q=\Prob(U=0)=e^{-da}\in(0,1)$. By
 Indeed, $1+da<e^{da}=1/q$, so $dqa<1-q$. Substituting
 $a=q(1-q)$ and dividing by $1-q>0$ gives the strict inequality.
 
-\paragraph{Step 2: Why a two-point limit is impossible.}
-Suppose $a=b>0$. We will derive the opposite inequality $dq^2\ge1$
-by counting the weights incident to the root. We do this at
-\emph{positive} $\eta$: the edge weights involve products of
-messages, and a limiting product $0\cdot\infty$ would be ambiguous.
-
-For each edge $e$ incident to $o$ in the doubled tree, delete $e$
-and write $x_e,y_e$ for the resulting messages at $o$ and at the
-opposite endpoint, respectively. Let $\beta_e=s$ for the pair edge
-and $\beta_e=1$ for an ordinary edge. By the calculation in
-Section~\ref{sec:pair-weights-proof}, the weight $t_e$ satisfies
+\emph{Ruling out the two-point limit.}
+Suppose $a=b>0$. We count the unit of weight at the root
+\emph{before} taking the limit, so no product $0\cdot\infty$
+occurs. Let
+\[
+ S_\eta=m+\sum_{e\ni o}w_e\mathbf1_{\{y_e\le1\}}.
+\]
+Replacing $y_e$ by $x_e$ leaves the expectation unchanged, by
+\eqref{eq:resolvent-field} and the endpoint symmetry following
+\eqref{eq:support-poisson-selection}. Together the two sums
+count every edge except those with both messages larger than one.
+Each omitted weight is at most one. Thus \eqref{eq:feasible-field}
+gives
 \begin{equation}\label{eq:root-edge-balance}
- t_e=\frac{\beta_e x_e y_e}{1+\beta_e x_e y_e}
-     =\beta_e X_\eta y_e,\qquad
- \eta X_\eta+\sum_{e\ni o}t_e=1.
+ \begin{aligned}
+ 1&\le 2\E S_\eta+\E\sum_{e\ni o}\mathbf1_{\{x_e>1,\,y_e>1\}}\\
+  &=2\E S_\eta+\Prob(U_\eta<1)^2+d\Prob(X_\eta>1)^2.
+ \end{aligned}
 \end{equation}
-The first expression is symmetric in $x_e,y_e$. The second shows
-that when $X_\eta\le1$, a small message $y_e$ contributes little
-weight.
+The pair edge contributes the first probability since its messages
+are $1/U_\eta,1/V_\eta$. The ordinary edges give the last term by
+\eqref{eq:support-poisson-selection}.
 
-We first check that the two endpoint messages can be interchanged
-when we average over the incident edges. For the pair edge this follows
-from independence and equality in law of $1/U_\eta$ and $1/V_\eta$.
-For ordinary edges, the one-radius case of
-\eqref{eq:support-poisson-selection} gives, for each bounded
-measurable $\varphi$ and an independent copy $X_\eta'$ of $X_\eta$,
+We always have $S_\eta\le1$. When $X_\eta\le1$ we have the better
+bounds $m\le\eta$ and $w_e=\beta_e X_\eta y_e\le\beta_e y_e$.
+Separating the pair edge from the ordinary edges once more gives
 \[
- \E\sum_{\substack{e\ni o\\ e\ \mathrm{ordinary}}}\varphi(x_e,y_e)
- =d\,\E\varphi(X_\eta,X_\eta')
- =d\,\E\varphi(X_\eta',X_\eta).
+ \E S_\eta\le\Prob(X_\eta>1)+\eta
+   +s\E\!\left[V_\eta^{-1}\mathbf1_{\{V_\eta\ge1\}}\right]
+   +d\E\!\left[X_\eta\mathbf1_{\{X_\eta\le1\}}\right].
 \]
+The last two test functions are bounded, vanish at both $0$ and
+$\infty$, and are continuous except at $1$. Since the limiting
+laws are supported on $\{0,\infty\}$, both expectations tend to zero.
+Also $\Prob(X_\eta>1)\to a$ and $\Prob(U_\eta<1)\to q$.
+Thus \eqref{eq:root-edge-balance} gives $1\le2a+q^2+da^2$.
+But \eqref{eq:support-two-point-parameters} gives
+\[
+ 1-2a-q^2-da^2=(1-q)^2(1-dq^2)>0,
+\]
+a contradiction.
 
-We now count the weight at the root. Put
+\emph{The uniform bound.}
+We have proved that $a=0$ for every subsequential limit.
+Thus $b=1-e^{-db}>0$ by \eqref{eq:support-endpoint-equations},
+and $e^{db}>1+db$ gives
 \[
- S_y=\eta X_\eta+\sum_{e\ni o}t_e\mathbf1_{\{y_e\le1\}},
- \qquad
- S_x=\eta X_\eta+\sum_{e\ni o}t_e\mathbf1_{\{x_e\le1\}}.
+ db\,e^{-db}<1-e^{-db}=b,
+ \qquad\text{hence}\qquad \Prob(U=0)=e^{-db}<1/d.
 \]
-By the endpoint symmetry just proved and the symmetric expression
-for $t_e$ in \eqref{eq:root-edge-balance}, $\E S_x=\E S_y$.
-Together the two sums count the unused weight and every edge with
-at least one message at most one. Each remaining edge has weight
-at most one. Thus
+If \eqref{eq:support-uniform-small-ball} failed, for every $k$
+we could choose $0<\eta_k<1/k$ such that
+$\Prob(U_{\eta_k}\le1/k)>1/(d+1/k)$. Extract a subsequence as above.
+For every fixed $h>0$, the closed-set bound gives
 \[
- 1\le S_x+S_y+\sum_{e\ni o}\mathbf1_{\{x_e>1,\,y_e>1\}}.
+ \Prob(U\le h)\ge\limsup_k\Prob(U_{\eta_k}\le h)\ge1/d.
 \]
-If $X_\eta>1$, then $S_y\le1$ by \eqref{eq:root-edge-balance}.
-Otherwise $\eta X_\eta\le\eta$ and $t_e=\beta_e X_\eta y_e\le\beta_e y_e$.
-In both cases,
-\[
- S_y\le\mathbf1_{\{X_\eta>1\}}+\eta+
-     \sum_{e\ni o}\beta_e y_e\mathbf1_{\{y_e\le1\}}.
-\]
-Taking expectations, using $y_e=1/V_\eta$ on the pair edge and
-\eqref{eq:support-poisson-selection} on ordinary edges, gives
-\begin{align*}
- 1&\le 2\E S_y+\Prob(U_\eta<1)^2+d\Prob(X_\eta>1)^2\\
- &\le 2\Bigl[\Prob(X_\eta>1)+\eta
-   +s\,\E\!\left[V_\eta^{-1}\mathbf1_{\{V_\eta\ge1\}}\right]
-   +d\,\E\!\left[X_\eta\mathbf1_{\{X_\eta\le1\}}\right]\Bigr]\\
- &\qquad+\Prob(U_\eta<1)^2+d\Prob(X_\eta>1)^2.
-\end{align*}
-The two expectations in brackets tend to zero along the subsequence.
-Indeed, the functions $v\mapsto v^{-1}\mathbf1_{\{v\ge1\}}$ and
-$x\mapsto x\mathbf1_{\{x\le1\}}$, extended by zero at $0$ and
-$\infty$, are bounded and discontinuous only at $1$. Neither limit
-law charges $1$, and both functions vanish on $\{0,\infty\}$.
-Likewise $\Prob(X_\eta>1)\to a$ and $\Prob(U_\eta<1)\to q$. Hence
-$1\le 2a+q^2+da^2$. But $a=q(1-q)$, so
-\[
- 1-2a-q^2-da^2
- =1-2q(1-q)-q^2-dq^2(1-q)^2
- =(1-q)^2(1-dq^2)>0
-\]
-by \eqref{eq:support-two-point-parameters}. This contradiction rules
-out any mass at infinity in a subsequential limit of $X_\eta$.
+Letting $h\downarrow0$ contradicts $\Prob(U=0)<1/d$ and proves
+\eqref{eq:support-uniform-small-ball}.
 
-\paragraph{Step 3: From subsequential limits to a uniform bound.}
-We have proved that $a=0$ and $b>0$ for every subsequential limit.
-The second equation in \eqref{eq:support-endpoint-equations} reduces
-to $b=1-e^{-db}$. Since $1+db<e^{db}$, we obtain
-\[
- db\,e^{-db}<1-e^{-db}=b,\qquad
- \Prob(U=0)=e^{-db}<\frac1d.
-\]
-Here we divided by $b>0$. We need only this strict inequality,
-not uniqueness of the limiting law.
-
-If \eqref{eq:support-uniform-small-ball} failed, taking
-$\delta=\eta_0=1/k$ and $c_0=1/(d+1/k)$ would give $0<\eta_k<1/k$
-with $\Prob(U_{\eta_k}\le1/k)>1/(d+1/k)$. Pass to a subsequence
-as in Step~1. For each fixed $t>0$,
-\[
- \frac{e^{-t/k}}{d+1/k}
- \le e^{-t/k}\Prob(U_{\eta_k}\le1/k)
- \le \E e^{-tU_{\eta_k}}=1-y_{\eta_k}(t).
-\]
-Letting first $k\to\infty$ and then $t\to\infty$ gives
-$1/d\le1-y(\infty)=e^{-db}$, a contradiction.
-This proves \eqref{eq:support-uniform-small-ball}.
-
-Finally, since $dc_0<1$, choose $\alpha\in(0,1)$ so small that
-$dc_0s^{-\alpha}<1$. Combining \eqref{eq:message-moment-split}
-and \eqref{eq:support-uniform-small-ball} gives
+Finally choose $\alpha\in(0,1)$ so small that $dc_0s^{-\alpha}<1$
+and reduce $\eta_0$ to at most one. For $0<\eta<\eta_0$,
+\eqref{eq:message-moment-split} and \eqref{eq:support-uniform-small-ball}
+give
 \[
  (1-dc_0s^{-\alpha})\E X_\eta^\alpha
- \le \delta^{-\alpha}+c_0s^{-\alpha}\eta^\alpha.
+ \le\delta^{-\alpha}+c_0s^{-\alpha}\eta^\alpha,
+ \qquad
+ \E X_\eta^\alpha\le
+ \frac{\delta^{-\alpha}+c_0s^{-\alpha}}{1-dc_0s^{-\alpha}}=:K.
 \]
-Reducing $\eta_0$ to at most one and dividing by the positive
-coefficient on the left, we obtain
-\[
- \E X_\eta^\alpha
- \le\frac{\delta^{-\alpha}+c_0s^{-\alpha}}
-             {1-dc_0s^{-\alpha}}
- \qquad(0<\eta<\eta_0).
-\]
-Denote the right-hand side by $K$. The estimates at the beginning
-of the proof now give, for the same range of $\eta$,
-\[
- \E U_\eta^\alpha=\E V_\eta^\alpha\le 1+dK,\qquad
- \E p_o^{-\alpha}\le1+s^{-\alpha}(1+dK)^2.
-\]
-This proves \eqref{eq:small-positive-moment}.
+The first two estimates of the proof now give
+$\E U_\eta^\alpha\le1+dK$ and
+$\E p_o^{-\alpha}\le1+s^{-\alpha}(1+dK)^2$,
+proving \eqref{eq:small-positive-moment}.
 \end{proof}
-
-\section{Removing the regularization}\label{sec:cv-esd}
-
-We prove Proposition~\ref{prop:remove}. The proof uses weak convergence
-of $\mu_{A_n}$ and an estimate on the bottom singular values of
-$A_n-zI$. We first specify the estimate and how it is used. We then
-control the logarithmic potential from below and from above. None
-of these steps uses the formula for $F_\eta$ or the conclusions
-about the support.
-
-\subsection{The small singular values}
-
-Write $s_1\ge\cdots\ge s_n$ as in Section~\ref{sec:finite}. We may
-exclude the countable set of eigenvalues of all finite zero-one
-matrices, so that all $s_j$ are positive. We use the following
-consequence of the singular-value estimates of Sah, Sahasrabudhe,
-and Sawhney: for almost every $z\in\C$ and every $\varepsilon>0$,
-\begin{equation}\label{eq:small-log-external-input}
- \lim_{R\to\infty}\limsup_{n\to\infty}
- \Prob\left(\frac1n\sum_{s_j<e^{-R}}|\log s_j|>\varepsilon\right)=0.
-\end{equation}
-See \cite[Lemmas~4.1 and~13.1 and the proof of Theorem~1.1]{sah2023limiting}.
-We explain the deduction because a bound on a sum of logarithms
-can involve cancellation between positive and negative terms.
-
-The bottom-window estimate of \cite[Lemma~13.1]{sah2023limiting}
-gives, for almost every $z$, the following assertion. Given
-$\rho,b>0$, one can choose $0<\alpha\le b$ independent of $n$
-such that, with $w=\lfloor\alpha n\rfloor+1$,
-\begin{equation}\label{eq:bottom-window}
- \Prob\left(-\frac1n\sum_{j=n-w+1}^n\log s_j>\rho\right)\longrightarrow0.
-\end{equation}
-Here one takes the small parameter in that lemma along a sequence
-decreasing to zero. The window width there can be taken to tend
-to zero as well: it is chosen in the proof of their Lemma~12.1
-as the initial error divided by $\log(1/\eta)$, where the cutoff
-$\eta$ there may be taken below $e^{-1}$. A countable sequence
-of choices suffices to keep a single exceptional null set.
-The estimate is proved for an auxiliary matrix. Their Lemma~4.1
-transfers it to $A_n$, since a simultaneous permutation of rows
-and columns commutes with subtracting $zI$ and preserves singular
-values, and the total variation error tends to zero.
-
-Since $\|A_n\|_{\mathrm{HS}}^2$ is binomial with mean $nd$ and
-variance at most $nd$, with probability tending to one
-\[
- \frac1n\sum_{j=1}^n s_j^2\le \frac2n\|A_n\|_{\mathrm{HS}}^2+2|z|^2
- \le 4d+2|z|^2=:C_z.
-\]
-On this event, if $w\le n/2$, every singular value in the bottom
-window is at most $K_z:=\sqrt{2C_z}$, since at least $n/2$ singular
-values are at least $s_{n-w+1}$. Take $\rho=\varepsilon/3$,
-choose $0<b<1/4$ with $2b\log K_z<\varepsilon/3$, and then take
-$\alpha$ from \eqref{eq:bottom-window}. For large $n$,
-$\alpha\le w/n\le2b$. Fix $R>\rho/\alpha$. On the event that
-the cost in \eqref{eq:bottom-window} is at most $\rho$, fewer
-than $w$ singular values can be below $e^{-R}$: otherwise the
-cost would be at least $wR/n>\rho$. All such values are therefore
-in the window, so on the intersection of the two events,
-\[
- \frac1n\sum_{s_j<e^{-R}}|\log s_j|
- \le -\frac1n\sum_{j=n-w+1}^n\log s_j+\frac wn\log K_z
- \le \rho+2b\log K_z<\varepsilon.
-\]
-This proves \eqref{eq:small-log-external-input}.
-
-For $0<\eta\le1$ the difference of the two log determinants is
-\begin{align}
- 0\le L_{n,\eta}(z)-L_n(z)
- &=\frac1{2n}\sum_{j=1}^n\log(1+\eta^2/s_j^2)\notag\\
- &\le \frac1n\sum_{s_j<e^{-R}}|\log s_j|+\eta e^R
- \qquad(R\ge0).
- \label{eq:regularization-cost}
-\end{align}
-Indeed, for $s\ge e^{-R}$ we use
-$\tfrac12\log(1+\eta^2/s^2)\le\log(1+\eta/s)\le\eta e^R$.
-For $s<e^{-R}$ it is at most $-\log s+\log(1+\eta)$.
-Taking $R$ large first and then $\eta$ small gives
-\begin{equation}\label{eq:regularization-prob}
- \lim_{\eta\downarrow0}\limsup_{n\to\infty}
- \Prob\bigl(L_{n,\eta}(z)-L_n(z)>\varepsilon\bigr)=0.
-\end{equation}
-This is a statement in probability. We will not assume that the
-error in \eqref{eq:regularization-prob} tends to zero in expectation.
-
-\subsection{Truncating the logarithm at the eigenvalues}
-
-For an integer $k\ge1$ put
-\[
- f_k(z,w)=\max\{\log|z-w|,-k\},\qquad
- L_n^{[k]}(z)=\int f_k(z,w)\,\dd\mu_{A_n}(w),\qquad
- L^{[k]}(z)=\int f_k(z,w)\,\dd\mu_d(w).
-\]
-At $z=w$ we take $f_k(z,w)=-k$. We claim that for fixed $k,z$,
-\begin{equation}\label{eq:clipped-conv}
- \E\big|L_n^{[k]}(z)-L^{[k]}(z)\big|\longrightarrow0.
-\end{equation}
-For $\min\{f_k,M\}$ with $M>0$ this follows from weak convergence
-in probability \cite[Theorem~1.1]{sah2023limiting} and boundedness.
-To remove the upper cutoff, use Schur triangularization of $A_n-zI$:
-\[
- \int |z-w|^2\,\dd\mu_{A_n}(w)
- =\frac1n\sum_{j=1}^n|z-\lambda_j(A_n)|^2
- \le\frac1n\|A_n-zI\|_{\mathrm{HS}}^2.
-\]
-Since $\log u\le e^{-M}u^2$ for $u>e^M$,
-\eqref{eq:finite-energy} bounds the expected upper truncation
-error by $e^{-M}(2d+2|z|^2)$. For $\mu_d$ the error is zero
-for large $M$ by compact support. This proves \eqref{eq:clipped-conv}.
-
-The error from the lower cutoff requires a different argument.
-Set $D_{n,k}(z)=L_n^{[k]}(z)-L_n(z)\ge0$, with value $+\infty$
-at eigenvalues. For any $w\in\C$, integrating with respect to
-planar Lebesgue measure gives
-\[
- \int_{\C}(-k-\log|z-w|)_+\,\dd^2z
- =2\pi\int_0^{e^{-k}}(-k-\log u)u\,\dd u
- =\frac{\pi}{2}e^{-2k}.
-\]
-Averaging over $w$ with law $\mu_{A_n}$ and taking expectations,
-we obtain
-\[
- \int_{\C}\E D_{n,k}(z)\,\dd^2z=\frac{\pi}{2}e^{-2k}.
-\]
-By Tonelli's theorem and Fatou's lemma,
-\[
- \int_{\C}\sum_{k=1}^\infty\liminf_{n\to\infty}
-            \E D_{n,k}(z)\,\dd^2z
- \le\frac{\pi}{2}\sum_{k=1}^\infty e^{-2k}<\infty.
-\]
-It follows that for almost every $z$,
-\begin{equation}\label{eq:clipped-loss}
- \lim_{k\to\infty}\liminf_{n\to\infty}\E D_{n,k}(z)=0.
-\end{equation}
-The inner limit here is a \emph{lower} limit. It will be enough
-precisely because \eqref{eq:upper-potential} uses an upper limit.
-The same integral calculation with $\mu_d$ shows that $L(z)$ is
-finite and $L^{[k]}(z)\downarrow L(z)$ for almost every $z$.
-
-\subsection{Proof of Proposition~\ref{prop:remove}}
-
-\begin{proof}
-Fix $z$ outside the exceptional sets above. For the lower bound,
-\eqref{eq:regularization-cost} gives
-\[
- L_{n,\eta}(z)\ge L_n(z)=L_n^{[k]}(z)-D_{n,k}(z).
-\]
-Taking expectations and the upper limit in $n$, and using
-\eqref{eq:clipped-conv}, gives
-\[
- L_\eta(z)\ge L^{[k]}(z)-\liminf_{n\to\infty}\E D_{n,k}(z).
-\]
-Letting $k\to\infty$ in \eqref{eq:clipped-loss} proves
-$L_\eta(z)\ge L(z)$ for every $\eta>0$.
-
-For the upper bound we need only the positive part of
-$L_{n,\eta}(z)$ on exceptional events. Put
-$W_n=n^{-1}\sum_{j=1}^n s_j^2$. By Jensen's inequality,
-for $0<\eta\le1$,
-\[
- (L_{n,\eta}(z))_+\le\tfrac12\log(1+W_n)\le\sqrt{W_n}.
-\]
-The last inequality follows from $1+x\le(1+\sqrt x)^2$ for
-$x\ge0$. Consequently, by \eqref{eq:finite-energy}, for any event $E$,
-\begin{equation}\label{eq:bad-potential}
- \E\left[(L_{n,\eta}(z))_+\mathbf1_E\right]
- \le \sqrt{(2d+2|z|^2)\Prob(E)}.
-\end{equation}
-
-Fix $\varepsilon>0$ and choose $k$ so that
-$L^{[k]}(z)\le L(z)+\varepsilon$. Let $E_{n,\eta}$ be the event
-that at least one of the following inequalities fails:
-\[
- L_{n,\eta}(z)-L_n(z)\le\varepsilon,\qquad
- L_n^{[k]}(z)\le L^{[k]}(z)+\varepsilon.
-\]
-By \eqref{eq:regularization-prob} and \eqref{eq:clipped-conv},
-\[
- \lim_{\eta\downarrow0}\limsup_{n\to\infty}\Prob(E_{n,\eta})=0.
-\]
-Outside $E_{n,\eta}$, we have
-$L_{n,\eta}(z)\le L_n^{[k]}(z)+\varepsilon\le L(z)+3\varepsilon$.
-On the exceptional event use \eqref{eq:bad-potential}. Together,
-writing $p_{n,\eta}=\Prob(E_{n,\eta})$, these estimates give
-\[
- \E L_{n,\eta}(z)
- \le L(z)+3\varepsilon
-   +|L(z)+3\varepsilon|\,p_{n,\eta}
-   +\sqrt{(2d+2|z|^2)p_{n,\eta}}.
-\]
-Taking the upper limit first in $n$ and then as $\eta\downarrow0$
-gives $\limsup_{\eta\downarrow0}L_\eta(z)\le L(z)+3\varepsilon$.
-Letting $\varepsilon\downarrow0$ completes the proof.
-\end{proof}
-
 
 {\footnotesize
 \bibliographystyle{plain}

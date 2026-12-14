@@ -1,7 +1,7 @@
 # Manuscript / Lean correspondence
 
-[main3.tex](../manuscript/main3.tex) SHA-256: aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811.
-Equation numbers refer to the 22-page version. The main statement is
+[main3.tex](../manuscript/main3.tex) SHA-256: d07207b15dc4d45127f19912e66c48f7b2a883fa294131ac97a6b0a89352a420.
+Equation numbers refer to the 17-page version. The main statement is
 [Verified.results](Verified.lean), with its type and axiom dependencies in
 [verified-audit.log](verified-audit.log). The only parameter hypothesis is
 $1<d$. Names below are in namespace `SpectralEdge`.
@@ -32,12 +32,24 @@ starts at 0.
 
 ## Section 2: finite potentials
 
-(2.1)–(2.5) use the log of the absolute determinant, **positive** sign.
-`Envelope.val`, `mean` and `upper` in [Envelope.lean](Envelope.lean)
+(2.1)–(2.2) use the log of the absolute determinant, **positive** sign.
+In [Envelope.lean](Envelope.lean), `Envelope.val`, `mean` and `upper`
 are the regularized potential, its expectation and its upper limit.
-`Envelope.limit_ae` is Proposition 3; see Section 7 below.
+The paper obtains the ordinary limit in (2.3) from the known shifted
+singular-value law and the second-moment bound (2.4). It uses (2.6)
+and the Hermitization lemma for (2.5). Lean needs neither convergence
+of the shifted laws nor the ordinary limit in (2.3):
 
-For (2.6)–(2.9), [GreenBounds.lean](GreenBounds.lean) uses the lower
+- [WindowGuide.md](WindowGuide.md) describes the small-singular-value
+  estimate for the Bernoulli model. In [WindowLaw.lean](WindowLaw.lean),
+  `Plant.heavy_window` and the transfer to `Plant.small_log` control
+  the lower tail of the logarithm.
+- [EnvelopeLower.lean](EnvelopeLower.lean) and
+  [EnvelopeUpper.lean](EnvelopeUpper.lean) compare the upper limit
+  with the unregularized potential. [EnvelopeLimit.lean](EnvelopeLimit.lean)
+  proves the almost-everywhere conclusion (2.5) as `Envelope.limit_ae`.
+
+For (2.7)–(2.10), [GreenBounds.lean](GreenBounds.lean) uses the lower
 left entry $-\operatorname{Re}(vG_{j',j})$ in `BlockGreen.paired`.
 `radial_average`, `paired_bound` and `paired_lipschitz` give the finite
 average and bounds. The order of limits is fixed: first $n\to\infty$
@@ -68,26 +80,34 @@ at each $\eta>0$, then $\eta\downarrow0$.
   The paper uses breadth-first exploration for the fixed-depth coupling;
   Lean counts finite neighborhoods. For (3.11), `MeanGreen.increment`
   integrates the limit. `Envelope.direction` and `Envelope.derivative`
-  prove radiality and (3.9). No convergence of the individual regularized
-  potentials at fixed $\eta$ is required.
+  prove radiality and (3.9). The Lean argument needs only the increments at
+  fixed $\eta$; the paper uses the limit already obtained in (2.3).
 
 ## Sections 4–5: radial mass and nondegeneracy
 
-[TreeMono.lean](TreeMono.lean) proves Lemma 7 using the fixed-$\eta$
-half-moment and the comparison (6.7); the comparison does not use (4.1).
-`Manuscript.rotation` uses `LogKernel.unique`, with the same difference
-of circular means at $r$ and $r/2$ as in Proposition 8.
-[RadialCDF.lean](RadialCDF.lean) uses (4.2)–(4.3) on either side of
-a continuity radius to prove (4.1), `Manuscript.radial_limit`.
+The paper proves Lemma 7 by Cauchy–Binet and subharmonicity.
+[TreeMono.lean](TreeMono.lean) gives the stronger strict monotonicity
+at fixed $\eta$ using (6.7), as explained after the proof of Lemma 12.
+Neither proof needs (4.1). `Manuscript.rotation` uses `LogKernel.unique`;
+the paper cites uniqueness of the logarithmic potential.
+[RadialCDF.lean](RadialCDF.lean) uses the two secants in (4.2)–(4.3)
+to prove (4.1), `Manuscript.radial_limit`. In the paper monotonicity
+extends convergence of the potentials to every positive radius, so
+the intervals can share the endpoint $r$.
 
-Here $s=r^2$ in [Cavity.lean](Cavity.lean). (4.4) is
-`Verified.criterion`; (4.5)–(4.7) correspond to `Cavity.cap`,
-`Cavity.compound_poisson_cap`, `Cavity.Law.mean_deficit` and
-`Cavity.Law.deficit_upper`. For (5.1)–(5.3), `Cavity.Law.laplace_bounds`,
-`Cavity.Law.mean_comparison` and `Cavity.Law.lower_y` give
-$\kappa=(d\alpha-1)b/[d\alpha(1+b)]$.
-`Cavity.noncollapse` uses $\beta=\kappa/(4d)$, $\delta=\beta/t$,
-$\eta_0=\kappa/(2t)$, with all three independent of $\eta$.
+Equation (4.4) is `Verified.criterion`. The paper uses the elementary
+event bounds in (4.5). [Cavity.lean](Cavity.lean) uses
+`Cavity.Law.mean_deficit` and `Cavity.Law.deficit_upper` instead.
+
+For (5.1)–(5.4), both arguments compare a bounded mean of the message
+with the same mean of its Poisson sum. The paper uses $x\wedge1$
+and a union bound; Lean uses `Cavity.cap`, $1-e^{-tx}$, and
+`Cavity.compound_poisson_cap`. With $s=r^2$, both start from
+`Cavity.capped_message` and obtain the lower bound
+$\kappa=(d\alpha-1)b/[d\alpha(1+b)]$. In the paper $b=1-\alpha s$.
+In `Cavity.Law.lower_y` it is the exponential cap of that quantity,
+with $t=1/(1-\alpha)$. The constants in `Cavity.noncollapse` and in
+(5.4) need not agree; both are uniform in $\eta$.
 
 ## Section 6: comparing two radii on the same tree
 
@@ -99,18 +119,20 @@ index in the joint law chooses the first or second radius.
 For (6.10)–(6.13), [Exchange.lean](Exchange.lean) uses the Poisson
 selection identity for both radii. The ordinary weight difference is
 symmetric and the log-message difference antisymmetric in the deleted
-endpoint vectors. The paper adds both endpoints, making the pair terms
-cancel pathwise. `Joint.Data.pair_zero` and `ordinary_zero` implement
-cancellation in expectation. The linear terms in the local objectives
-do not affect the three tangent gaps in `LocalCompare.three_gaps`.
+endpoint vectors. Both proofs work at a single root.
+`Joint.Data.pair_zero` and `ordinary_zero` implement cancellation in
+expectation. The term $(\log r)w_{e_0}$ in the local energy is linear
+and makes no contribution to the three tangent gaps in
+`LocalCompare.three_gaps` (6.13).
 [Variation.lean](Variation.lean) bounds the cost and
 `Joint.Data.gain` gives (6.7) after using
 $\mathbb E p_o(t)=F_\eta(r_1)+t(1-F_\eta(r_1))$.
 The coefficient $2\log(r_2/r_1)$ is retained in (6.9).
 
 For (6.14)–(6.18), [Reciprocal.lean](Reciprocal.lean) proves the
-compactified reciprocal recursion and endpoint masses. The alternate
-`Profile.Along.endpoints` uses Laplace transforms. `Balance.bound`
+compactified reciprocal recursion and endpoint masses. The paper conditions on
+both Poisson counts; the alternate `Profile.Along.endpoints` uses
+Laplace transforms. `Balance.bound`
 counts incident weights at positive regularization before any limit.
 The paper uses bounded functions continuous off the non-atom 1;
 [NoEscape.lean](NoEscape.lean) uses differences of transforms.
@@ -118,26 +140,15 @@ The paper uses bounded functions continuous off the non-atom 1;
 `TreeSpace.moments` yield (6.8). The two radii and the transfer $t$
 are fixed before sending $\eta\downarrow0$ in (6.9).
 
-## Section 7: removing the regularization
-
-- (7.2) is the bottom-window estimate. [WindowGuide.md](WindowGuide.md)
-  describes its proof for the Bernoulli model; `Plant.heavy_window`
-  and the transfer in [WindowLaw.lean](WindowLaw.lean) give
-  `Plant.small_log`, (7.1). The paper cites Sah, Sahasrabudhe and Sawhney
-  and shows how to control cancellation in the window.
-- (7.3)–(7.7) give the regularization error in probability and the
-  two distinct clipping arguments for (2.5). The lower bound uses a
-  liminf of the expected clipping loss; the upper bound controls the
-  positive part on an exceptional event. See [EnvelopeLower.lean](EnvelopeLower.lean),
-  [EnvelopeUpper.lean](EnvelopeUpper.lean) and [EnvelopeLimit.lean](EnvelopeLimit.lean).
-
 ## Boundaries
 
 The manuscript and the formal proof use finite matrices, not the Brown
 measure of an unbounded operator. The text cites the known upper bound,
-weak convergence and singular-value estimates. The corresponding inputs
-are proved in Lean; [FiniteProof.md](FiniteProof.md) also describes
-the weak-limit construction in [WeakLimit.lean](WeakLimit.lean).
+weak convergence and shifted singular-value results. Lean proves the
+upper bound and the small-singular-value estimate for this model;
+it constructs the weak limit without requiring convergence of the
+shifted laws. See [FiniteProof.md](FiniteProof.md) and
+[WeakLimit.lean](WeakLimit.lean).
 The verification concerns the stated formal results, not a literal
 check of every sentence or the numerical figure. Older conditional
 interfaces and alternate arguments are retained alongside the final proof.

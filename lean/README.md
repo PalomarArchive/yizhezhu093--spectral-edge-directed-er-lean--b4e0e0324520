@@ -6,10 +6,11 @@ d > 1. The paper and Lean both pass from finite Bernoulli matrices to
 a Poisson tree at fixed regularization and then recover radial mass
 from differences of logarithmic potentials.
 
-The matching revision of main3.tex has SHA-256
-aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811.
-Section 6 uses a three-point comparison, and its reciprocal-limit
-argument follows the compactification in [Reciprocal.lean](Reciprocal.lean).
+The accompanying revision of main3.tex has SHA-256
+d07207b15dc4d45127f19912e66c48f7b2a883fa294131ac97a6b0a89352a420.
+Section 6 uses the one-root comparison and the compactification in
+[Reciprocal.lean](Reciprocal.lean). [ProofMap.md](ProofMap.md) explains
+the shorter arguments used in the text of Sections 2, 4 and 5.
 
 ## Reading the development
 

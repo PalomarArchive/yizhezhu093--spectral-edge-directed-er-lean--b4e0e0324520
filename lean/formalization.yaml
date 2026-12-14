@@ -40,7 +40,7 @@ sources:
     location: "Theorem 1, Corollary (Spectral edge), eq. (1.6), Sections 4–6"
     relationship: "formalizes"
     author_endorsement: "participated"
-    note: "Accompanying manuscript in manuscript/main3.tex (SHA-256 aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811)."
+    note: "Accompanying manuscript in manuscript/main3.tex (SHA-256 d07207b15dc4d45127f19912e66c48f7b2a883fa294131ac97a6b0a89352a420). Earlier source for the same statements: SHA-256 aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811. See ProofMap.md for differences in the proofs."
   - title: "The limiting spectral law for sparse iid matrices"
     authors:
       - "Ashwin Sah"
