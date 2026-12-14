@@ -1,0 +1,15 @@
+.DS_Store
+lean/.lake/
+lean/*.olean
+lean/*.ilean
+lean/*.trace
+manuscript/build/
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/main3.pdf

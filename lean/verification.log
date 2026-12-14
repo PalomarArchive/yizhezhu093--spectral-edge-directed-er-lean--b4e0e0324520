@@ -1,0 +1,141 @@
+SpectralEdge.TreeSpace.moments {d r : ℝ} (hd : 1 < d) (hr : 0 < r) (hs : r < √d) :
+  ∃ α ρ B,
+    0 < α ∧
+      α < 1 ∧
+        0 < ρ ∧
+          0 < B ∧
+            ∀ (η : ℝ) (he : 0 < η),
+              η < ρ →
+                ((TreeSpace.star hd hr hr he).sample false).xMoment α ≤ B ∧
+                  ((TreeSpace.star hd hr hr he).sample false).pairMoment α ≤ B
+SpectralEdge.TreeSpace.growth {d r u F G : ℝ} (hd : 1 < d) (hr : 0 < r) (hru : r < u) (hs : r < √d)
+  (hf : Filter.Tendsto (TreeSpace.regular d r) (nhdsWithin 0 (Set.Ioi 0)) (nhds F))
+  (hg : Filter.Tendsto (TreeSpace.regular d u) (nhdsWithin 0 (Set.Ioi 0)) (nhds G)) : F < G
+SpectralEdge.TreeSpace.disk {d : ℝ} {μ : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure μ] (hd : 1 < d)
+  (hr : Radial.rotational μ)
+  (hc :
+    ∀ (x : ℝ),
+      0 < x →
+        ContinuousAt (Radial.cdf μ) x →
+          Filter.Tendsto (TreeSpace.regular d x) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Radial.cdf μ x))) :
+  {z | Radial.supported μ z} = Metric.closedBall 0 √d
+SpectralEdge.MeanGreen.conclusions {d : ℝ} {μ : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  (hd : 1 < d) (hw : ModelEdge.Weak d μ) (hu : ModelEdge.Upper d) (hs : Regularized.ShiftInputs d)
+  (ht : MeanGreen.TraceLimit d) :
+  {z | Radial.supported μ z} = Metric.closedBall 0 √d ∧
+    ModelEdge.Edge d ∧
+      (∀ r < √d,
+          ∃ b,
+            0 < b ∧
+              Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ModelEdge.proportion r ω < b}) Filter.atTop (nhds 0)) ∧
+        ENNReal.ofReal (Real.exp (-d)) ≤ μ {0}
+SpectralEdge.MeanGreen.all_rays {d : ℝ} (ht : MeanGreen.PositiveTrace d) : MeanGreen.TraceLimit d
+SpectralEdge.CouplingLimit.from_finite {d r η : ℝ} {w : ℂ} (hd : 1 < d) (hr : 0 < r) (hη : 0 < η) (hw : ‖w‖ = 1)
+  {Rel : ℕ → (n : ℕ) → Fin n → Bernoulli.Ω n → TreeSpace.Ω → Prop}
+  (L : (m n : ℕ) → (i : Fin n) → CouplingLimit.Link (Bernoulli.law d n) (TreeSpace.law d) (Rel m n i))
+  (hbad : ∀ (m : ℕ), Filter.Tendsto (fun n => (∑ i, (L m n i).failure) / ↑n) Filter.atTop (nhds 0))
+  {e : ℕ → TreeSpace.Ω → ℝ} (he : ∀ (m : ℕ), Measurable (e m))
+  (hz : ∀ᵐ (τ : TreeSpace.Ω) ∂TreeSpace.law d, Filter.Tendsto (fun m => e m τ) Filter.atTop (nhds 0))
+  (hb :
+    ∀ (m n : ℕ) (i : Fin n) (ω : Bernoulli.Ω n) (τ : TreeSpace.Ω),
+      Rel m n i ω τ → |BlockGreen.paired (Bernoulli.matrix ω) w η r i - CouplingLimit.finitePair r η m τ| ≤ e m τ) :
+  Filter.Tendsto (fun n => MeanGreen.drv d η w n r) Filter.atTop (nhds (TreeSpace.regular d r η / r))
+def SpectralEdge.ModelEdge.Weak : ℝ → MeasureTheory.Measure ℂ → Prop :=
+fun d μ =>
+  ∀ (f : ℂ → ℝ),
+    Continuous f →
+      (∀ (z : ℂ), 0 ≤ f z ∧ f z ≤ 1) →
+        ∀ (δ : ℝ),
+          0 < δ →
+            Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | δ < |ModelEdge.average f ω - ∫ (z : ℂ), f z ∂μ|})
+              Filter.atTop (nhds 0)
+def SpectralEdge.ModelEdge.Upper : ℝ → Prop :=
+fun d =>
+  ∀ (ε : ℝ),
+    0 < ε → Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | √d + ε < ModelEdge.radius ω 1}) Filter.atTop (nhds 0)
+def SpectralEdge.Regularized.ShiftInputs : ℝ → Prop :=
+fun d => ∀ᵐ (z : ℂ), ∃ σ, MeasureTheory.IsProbabilityMeasure σ ∧ LogLimit.WeakShift d z σ ∧ ModelMoment.SmallLog d z
+def SpectralEdge.MeanGreen.TraceLimit : ℝ → Prop :=
+fun d =>
+  ∀ (η : ℝ),
+    0 < η →
+      ∀ (w : ℂ),
+        ‖w‖ = 1 →
+          ∀ (x : ℝ), Filter.Tendsto (fun n => MeanGreen.drv d η w n x) Filter.atTop (nhds (MeanGreen.slope d η x))
+def SpectralEdge.MeanGreen.PositiveTrace : ℝ → Prop :=
+fun d =>
+  ∀ (η : ℝ),
+    0 < η →
+      ∀ (w : ℂ),
+        ‖w‖ = 1 →
+          ∀ (r : ℝ),
+            0 < r → Filter.Tendsto (fun n => MeanGreen.drv d η w n r) Filter.atTop (nhds (TreeSpace.regular d r η / r))
+def SpectralEdge.LogLimit.WeakShift : ℝ → ℂ → MeasureTheory.Measure ℝ → Prop :=
+fun d z μ =>
+  ∀ (f : ℝ → ℝ),
+    Continuous f →
+      (∃ B, ∀ (t : ℝ), |f t| ≤ B) →
+        ∀ (ε : ℝ),
+          0 < ε →
+            Filter.Tendsto
+              (fun n => (Bernoulli.law d n) {ω | ε < |∫ (t : ℝ), f t ∂ModelMoment.ν z ω - ∫ (t : ℝ), f t ∂μ|})
+              Filter.atTop (nhds 0)
+def SpectralEdge.ModelMoment.SmallLog : ℝ → ℂ → Prop :=
+fun d z =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      Filter.Tendsto
+        (fun R =>
+          Filter.limsup
+            (fun n =>
+              (Bernoulli.law d n) {ω | ENNReal.ofReal δ < ∫⁻ (t : ℝ), Truncation.smallLog R t ∂ModelMoment.ν z ω})
+            Filter.atTop)
+        Filter.atTop (nhds 0)
+'SpectralEdge.Bernoulli.independent_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Bernoulli.zeroRows_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.ModelEdge.average_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.ModelEdge.zero_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.ModelEdge.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Resolvent.root_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Resolvent.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Jacobi.radial_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Hermitization.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.ModelMoment.second_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.LogLimit.potential_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.LogKernel.identify_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Regularized.potential_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.branch_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.count_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.good_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.iter_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.limit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.pair_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.LocalCompare.three_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.LocalCompare.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.JointCampbell.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Joint.Data.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Joint.Data.ordinary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Joint.Data.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Paper.small_positive_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.TreeSpace.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Hole.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.LocalRadial.closed_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.LocalRadial.matrix_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.MeanGreen.conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.MeanGreen.tree_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.MeanGreen.matrix_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.MeanGreen.at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.MeanGreen.all_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.BlockGreen.radial_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.MeanGreen.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.PotentialMean.matrix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.ProfileLimit.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.CouplingLimit.paired_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.CouplingLimit.from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.LocalGreen.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.LocalGreen.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]

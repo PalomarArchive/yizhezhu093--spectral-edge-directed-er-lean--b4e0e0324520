@@ -1,0 +1,12 @@
+name = "spectralEdgeCheck"
+version = "0.1.0"
+defaultTargets = ["SpectralEdge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "SpectralEdge"
+roots = ["SpectralEdge", "Bernoulli", "OrderStatistics", "Eigenlists", "Hermitization", "Truncation", "ModelMoment", "ModelEdge", "LogLimit", "LogKernel", "Support", "LogUpper", "LogMatch", "Regularized", "MatrixPotential", "Jacobi", "BlockGreen", "GreenBounds", "MeanGreen", "Hole", "Cavity", "Moment", "Variation", "Simplex", "Transport", "Bridge", "Campbell", "JointCampbell", "Star", "Flux", "Joint", "JointProjection", "TreeSpace", "StarContraction", "TreeDefs", "TreeDegree", "TreeCauchy", "TreeLimit", "TreeData", "Change", "Exchange", "LocalCompare", "Assignment", "FlowStar", "LocalLimit", "JointAssembly", "Profile", "LaplaceBounds", "Endpoints", "EscapeBounds", "NoEscape", "Uniform", "Balance", "CampbellPair", "Paper", "Outer", "JointSupport", "TreeRadial", "Secant", "LocalRadial", "TreeMono", "NoHole", "ProfileLimit", "PotentialMean", "DerivativeBridge", "CouplingLimit", "PositiveTrace", "FiniteObserve", "LocalGreen", "Resolvent", "Pattern", "PatternCount", "Manuscript", "PatternAudit", "ManuscriptAudit"]

@@ -1,0 +1,10 @@
+SpectralEdge.Pattern.Tests.corrected_limit {d : ℝ} (hd : 0 ≤ d) (k m c : ℕ) {h : ℝ} (hh : 0 < h)
+  (E : (n : ℕ) → Set (Bernoulli.Ω n))
+  (hc : ∀ᶠ (n : ℕ) in Filter.atTop, ∃ i T, ∀ (ω : Bernoulli.Ω n), T.count ω = h * (E n).indicator 1 ω) :
+  Filter.Tendsto (fun n => (Bernoulli.law d n).real (E n)) Filter.atTop
+    (nhds (d ^ (k - 1) * Real.exp (-2 * d * ↑m) / h))
+'SpectralEdge.Pattern.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Pattern.label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Pattern.clipped_factor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Pattern.Tests.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Pattern.Tests.corrected_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

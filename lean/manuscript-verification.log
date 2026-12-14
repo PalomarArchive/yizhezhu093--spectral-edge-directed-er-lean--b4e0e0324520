@@ -1,0 +1,76 @@
+def SpectralEdge.Radial.rotational : MeasureTheory.Measure ℂ → Prop :=
+fun μ => ∀ (u : ℂ), ‖u‖ = 1 → ∀ (S : Set ℂ), IsOpen S → μ ((fun z => u * z) ⁻¹' S) = μ S
+def SpectralEdge.Manuscript.RadialLimit : ℝ → MeasureTheory.Measure ℂ → Prop :=
+fun d μ =>
+  ∀ (x : ℝ),
+    0 < x →
+      ContinuousAt (Radial.cdf μ) x →
+        Filter.Tendsto (TreeSpace.regular d x) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Radial.cdf μ x))
+def SpectralEdge.ModelEdge.Weak : ℝ → MeasureTheory.Measure ℂ → Prop :=
+fun d μ =>
+  ∀ (f : ℂ → ℝ),
+    Continuous f →
+      (∀ (z : ℂ), 0 ≤ f z ∧ f z ≤ 1) →
+        ∀ (δ : ℝ),
+          0 < δ →
+            Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | δ < |ModelEdge.average f ω - ∫ (z : ℂ), f z ∂μ|})
+              Filter.atTop (nhds 0)
+def SpectralEdge.ModelEdge.Upper : ℝ → Prop :=
+fun d =>
+  ∀ (ε : ℝ),
+    0 < ε → Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | √d + ε < ModelEdge.radius ω 1}) Filter.atTop (nhds 0)
+def SpectralEdge.ModelEdge.Edge : ℝ → Prop :=
+fun d =>
+  ∀ (j : ℕ),
+    1 ≤ j →
+      ∀ (ε : ℝ),
+        0 < ε →
+          Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ε < |ModelEdge.radius ω j - √d|}) Filter.atTop (nhds 0)
+SpectralEdge.Cavity.edge_criterion {d s F : ℝ} {f : ℝ → ℝ} (hd : 0 < d) (hs : 0 < s)
+  (L : (η : ℝ) → 0 < η → Cavity.Law d s η (f η)) (hl : Filter.Tendsto f (nhdsWithin 0 (Set.Ioi 0)) (nhds F)) :
+  F = 1 ↔ Cavity.VanishesInProbability L
+SpectralEdge.Cavity.noncollapse {d s : ℝ} (hd : 1 < d) (hs : 0 < s) (hsd : s < d) :
+  ∃ δ β η₀,
+    0 < δ ∧ 0 < β ∧ 0 < η₀ ∧ ∀ {η F : ℝ}, 0 < η → η < η₀ → ∀ (L : Cavity.Law d s η F), β ≤ L.P.real {ω | δ ≤ L.X ω}
+SpectralEdge.Manuscript.comparison {d r u η t α : ℝ} (hd : 1 < d) (hr : 0 < r) (hu : r < u) (he : 0 < η) (ht : 0 < t)
+  (ht' : t < 1 / 2) (ha : 0 < α) (ha' : α < 1) :
+  2 * Real.log (u / r) * (TreeSpace.regular d r η + t * (1 - TreeSpace.regular d r η) - TreeSpace.regular d u η) ≤
+    2 * t ^ 2 + t ^ (1 + α) / α * ((TreeSpace.star hd hr ⋯ he).sample false).pairMoment α
+SpectralEdge.TreeSpace.moments {d r : ℝ} (hd : 1 < d) (hr : 0 < r) (hs : r < √d) :
+  ∃ α ρ B,
+    0 < α ∧
+      α < 1 ∧
+        0 < ρ ∧
+          0 < B ∧
+            ∀ (η : ℝ) (he : 0 < η),
+              η < ρ →
+                ((TreeSpace.star hd hr hr he).sample false).xMoment α ≤ B ∧
+                  ((TreeSpace.star hd hr hr he).sample false).pairMoment α ≤ B
+SpectralEdge.Manuscript.annular_gain {d r u : ℝ} {μ : MeasureTheory.Measure ℂ} (hd : 1 < d)
+  (hl : Manuscript.RadialLimit d μ) (hr : 0 < r) (hu : r < u) (hs : u < √d) (cr : ContinuousAt (Radial.cdf μ) r)
+  (cu : ContinuousAt (Radial.cdf μ) u) : Radial.cdf μ r < Radial.cdf μ u
+SpectralEdge.Manuscript.support {d : ℝ} {μ : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  (hd : 1 < d) (hw : ModelEdge.Weak d μ) (hb : ModelEdge.Upper d) (hrot : Radial.rotational μ)
+  (hl : Manuscript.RadialLimit d μ) :
+  {z | Radial.supported μ z} = Metric.closedBall 0 √d ∧ IsGreatest ((fun z => ‖z‖) '' {z | Radial.supported μ z}) √d
+SpectralEdge.Manuscript.corollary {d : ℝ} {μ : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  (hd : 1 < d) (hw : ModelEdge.Weak d μ) (hb : ModelEdge.Upper d) (hrot : Radial.rotational μ)
+  (hl : Manuscript.RadialLimit d μ) :
+  ModelEdge.Edge d ∧
+    ∀ r < √d,
+      ∃ b,
+        0 < b ∧ Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ModelEdge.proportion r ω < b}) Filter.atTop (nhds 0)
+'SpectralEdge.Cavity.edge_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Cavity.noncollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Cavity.compound_poisson_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Cavity.Law.lower_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Profile.Along.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Profile.Along.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Profile.Along.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Balance.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Profile.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Profile.uniform_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Manuscript.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Manuscript.annular_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Manuscript.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralEdge.Manuscript.corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
