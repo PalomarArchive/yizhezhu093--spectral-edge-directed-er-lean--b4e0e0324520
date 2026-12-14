@@ -73,10 +73,18 @@ status:
     the limiting empirical spectral measure μ_d, Theorem 1 (full disk support
     and outer radius √d), the spectral-edge corollary for every fixed j ≥ 2,
     the positive-proportion estimate, rotational invariance, and the zero-atom
-    lower bound exp(-d). The operator-theoretic von Neumann algebra and Brown
-    measure identification of Sections 2–4 and 7 are not formalized; instead,
-    the radial CDF identification is derived directly via finite resolvents and
-    regularized log potentials.
+    lower bound exp(-d). Both the manuscript (main3.tex) and the Lean
+    formalization derive the radial mass of μ_d from regularized finite-matrix
+    log determinants and the paired resolvent recursion on a directed
+    Poisson–Galton–Watson tree, without von Neumann algebra or Brown-measure
+    machinery. Alongside the paper's main argument (Sections 2–6), the Lean
+    development proves unconditionally the external inputs cited by the
+    manuscript: weak convergence in probability of the empirical spectral
+    measure (Sah–Sahasrabudhe–Sawhney, Theorem 1.1, for Ber(d/n)), the
+    bottom-window small-singular-value / logarithmic tail estimate
+    (Sah–Sahasrabudhe–Sawhney, Lemma 13.1, for Ber(d/n)), and the upper edge
+    bound |λ_2(A_n)| ≤ √d + o_P(1) (Bordenave–Coste–Nadakuditi; Coste),
+    without requiring convergence of the shifted singular-value laws.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -124,12 +132,27 @@ status:
 fidelity:
   divergences: >-
     (1) For the finitely many matrix sizes n < d, the Bernoulli parameter d/n
-    is clipped to min(1, d/n) = 1; this does not affect any n → ∞ limit.
-    (2) The formalization bypasses the paper's von Neumann algebra, affiliated
-    unbounded adjacency operator, and Brown-measure construction (Sections 2–4
-    and Lemma 12), instead establishing weak convergence, rotational invariance,
-    and the tree radial-CDF identity directly from finite-matrix resolvents and
-    log potentials.
+    is clipped to min(1, d/n) = 1 (whereas the manuscript starts at n ≥ ⌈d⌉);
+    this does not affect any n → ∞ limit.
+    (2) Both the manuscript and the Lean formalization share the finite-matrix
+    log-determinant and directed-tree resolvent derivation of the radial mass
+    of μ_d. Rather than omitting cited prerequisites, the Lean development
+    proves unconditionally for the i.i.d. Ber(d/n) model the three external
+    results cited by the manuscript: weak convergence in probability of the
+    empirical spectral measure (Sah–Sahasrabudhe–Sawhney, Theorem 1.1; proved
+    in WeakLimit.lean), the bottom-window small-singular-value / logarithmic
+    tail estimate (Sah–Sahasrabudhe–Sawhney, Lemma 13.1; proved in
+    WindowLaw.lean), and the upper edge bound |λ_2(A_n)| ≤ √d + o_P(1)
+    (Bordenave–Coste–Nadakuditi; Coste; proved in ActualUpper.lean).
+    (3) Minor technical differences in intermediate steps are documented in
+    lean/ProofMap.md (for example, Lean works with the limsup of expected
+    regularized potentials in Envelope.lean without requiring convergence of
+    the shifted singular-value laws or of individual regularized potentials at
+    fixed η, counts finite neighborhoods in TraceTheorem.lean instead of
+    breadth-first exploration, uses contraction of log messages in
+    TreeCauchy.lean/TreeLimit.lean for truncated tree convergence, and uses
+    the exponential cap 1 - exp(-tx) in Cavity.lean where the updated
+    manuscript uses x ∧ 1).
 
 review:
   status: "author-verified"

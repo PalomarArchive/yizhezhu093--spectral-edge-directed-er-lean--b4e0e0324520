@@ -15,8 +15,8 @@ the shorter arguments used in the text of Sections 2, 4 and 5.
 ## Reading the development
 
 Start with [Verified.lean](Verified.lean) and [VerifiedAudit.lean](VerifiedAudit.lean).
-The [verified audit](verified-audit.log) prints the main statements and
-their axiom dependencies. See [ProofMap.md](ProofMap.md) for the paper
+The [historical verified audit](verified-audit.log) prints the main statements and
+their axiom dependencies from the earlier Lean 4.19.0 build. See [ProofMap.md](ProofMap.md) for the paper
 and the older, modular interfaces in [Manuscript.lean](Manuscript.lean). The audit file ManuscriptAudit.lean prints
 the types, remaining hypotheses and axiom dependencies. SpectralEdge.lean
 checks an earlier finite-matrix interface. PatternAudit.lean covers the auxiliary
@@ -106,11 +106,13 @@ and differences in the presentation of individual estimates.
 
 ## Reproduction
 
-Lean 4.19.0, mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b.
-In this directory, using elan and Lake with network access to fetch the
-pinned dependencies:
+The current environment is Lean `v4.36.0` (see [lean-toolchain](lean-toolchain)),
+with Mathlib `v4.36.0` in [lakefile.toml](lakefile.toml) and exact Mathlib
+revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` pinned in the committed
+[lake-manifest.json](lake-manifest.json). In this directory, using `elan` and
+Lake with network access to fetch the pinned dependencies without overwriting
+the manifest:
 
-    lake update
     lake exe cache get
     lake build
     lake env lean -DwarningAsError=true VerifiedAudit.lean
@@ -120,17 +122,28 @@ pinned dependencies:
     lake env lean -DwarningAsError=true SpectralEdge.lean
     lake env lean -DwarningAsError=true PatternAudit.lean
 
-The [kernel replay](kernel-replay.log) rechecks the safe declarations of
+For the Palomar challenge/solution check, `lake build` also builds
+`Challenge` and `Solution` (default targets in `lakefile.toml`), which can be
+checked against `comparator.json` with `lake comparator`.
+
+### Historical environment and transcripts (Lean 4.19.0)
+
+The earlier development and the saved `.log` transcripts in this directory
+(`kernel-replay.log`, `verified-audit.log`, `progress-verification.log`,
+`manuscript-verification.log`, `verification.log`, and
+`pattern-verification.log`) are historical records from Lean 4.19.0 and
+Mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b` (where reproduction
+previously began with `lake update`).
+
+The historical [kernel replay](kernel-replay.log) rechecked the safe declarations of
 the 237 project modules transitively imported by Verified (including the
 root), against the external imports. It rejects project axioms and
 shares the kernel environment across modules. This is a replay in the
 Lean kernel, not a third-party proof checker. The remaining files are
 audits, alternate entry points, and auxiliary results.
 
-The source modules were checked individually using the local pinned
-toolchain and compiled mathlib dependencies. The saved verified-audit.log,
-progress-verification.log, manuscript-verification.log,
-verification.log and pattern-verification.log are the respective checks
-against those compiled modules, not a fresh network-based Lake install.
-No compiled objects are shipped. A successful axiom audit concerns the
-formal statements, not every assertion in the prose.
+Those historical transcripts were produced by checking the source modules
+against the local pinned Lean 4.19.0 toolchain and compiled mathlib
+dependencies, not a fresh network-based Lake install. No compiled objects are
+shipped. A successful axiom audit concerns the formal statements, not every
+assertion in the prose.

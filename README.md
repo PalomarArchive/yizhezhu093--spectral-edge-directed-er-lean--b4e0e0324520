@@ -17,7 +17,7 @@ disk of radius $\sqrt d$.
 - [Paper-facing Lean statements](lean/Manuscript.lean) and
   [equation-by-equation proof map](lean/ProofMap.md).
 - [Lean build instructions](lean/README.md) and
-  [kernel replay transcript](lean/kernel-replay.log).
+  [historical kernel replay transcript](lean/kernel-replay.log).
 
 ## Formal result
 
@@ -35,7 +35,7 @@ two-radius comparison in Section 6. The text cites known inputs that
 Lean proves, including the [small singular value estimate](lean/WindowGuide.md).
 The audit covers the formal results, not every sentence in the paper.
 See [scope](lean/ProofMap.md#boundaries) and the
-[statement and axiom audit](lean/verified-audit.log).
+[historical statement and axiom audit](lean/verified-audit.log).
 
 ## Build
 
@@ -48,11 +48,14 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main3.tex
 ```
 
 The output is `manuscript/build/main3.pdf`. For Lean, start at the
-repository root with elan installed:
+repository root with `elan` installed (the toolchain is Lean `v4.36.0`,
+specified in [lean-toolchain](lean/lean-toolchain), with Mathlib tag `v4.36.0`
+in [lakefile.toml](lean/lakefile.toml) and exact revision
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` pinned in
+[lake-manifest.json](lean/lake-manifest.json)):
 
 ```sh
 cd lean
-lake update
 lake exe cache get
 lake build
 lake env lean -DwarningAsError=true VerifiedAudit.lean
@@ -61,6 +64,11 @@ lake env lean -DwarningAsError=true ProgressAudit.lean
 lake env lean -DwarningAsError=true ManuscriptAudit.lean
 ```
 
-The toolchain is Lean 4.19.0. The mathlib commit is pinned in
-[lakefile.toml](lean/lakefile.toml). The saved transcripts record the
-local checks; they are not a claim of continuous-integration coverage.
+**Historical note (earlier Lean 4.19.0 environment):** The saved log
+transcripts in `lean/` (`kernel-replay.log`, `verified-audit.log`,
+`progress-verification.log`, `manuscript-verification.log`, `verification.log`,
+and `pattern-verification.log`) are historical records from the earlier
+Lean 4.19.0 / Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` build (which
+used `lake update` before the current `lake-manifest.json` was committed); they
+are retained for reference and are not a claim of continuous-integration
+coverage.
