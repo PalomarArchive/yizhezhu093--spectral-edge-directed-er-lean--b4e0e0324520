@@ -1,12 +1,13 @@
 # Manuscript / Lean correspondence
 
-Local main3.tex SHA-256: b9a86e10492cda139c4e58c1b51ca40e9ad98ca159f6bbd908b0296f023081de.
+Local main3.tex SHA-256: e3d0695897d81bdea9eb76e2d7a46a870bc3b0ea669ec0a2a526e35e371926c5.
 Equation numbers refer to the accompanying 25-page revision.
 
-The central statements to read first are **Manuscript.comparison**,
-**Manuscript.support** and **Manuscript.corollary**. The last two are
-conditional. The types, including the unproved inputs, are printed in
-manuscript-verification.log. All declarations are in namespace SpectralEdge.
+The primary statement is [Verified.results](Verified.lean), with the
+[audit](verified-audit.log) showing its type and axiom dependencies.
+Its sole mathematical assumption is 1 < d. The hypotheses of the
+older declarations in Manuscript.lean are now discharged in Verified.lean.
+All declarations below are in namespace SpectralEdge.
 
 ## Notation
 
@@ -40,7 +41,8 @@ and (5.3). Law.lower_y gives κ = (dα−1)b/[dα(1+b)]. Cavity.noncollapse
 uses β = κ/(4d), δ = β/t and η₀ = κ/(2t). They depend on d and r, not η.
 
 **Sections 6.1–6.5.** The pair, edge restoration and budget formulas
-use Resolvent.occupancy, pair_weight and feasibility. In (6.10) the
+use Star.restore, Star.pair_rule and Star.sum_rule directly. The earlier
+two-by-two computation is also available in Resolvent.lean. In (6.10) the
 tangent gap is unchanged by adding the linear terms p log r + m log η
 used by LocalCompare. The three gaps give the difference of gradients.
 Joint.Data.pair_zero and ordinary_zero use exchangeability at the two
@@ -51,14 +53,14 @@ inequality Manuscript.comparison, using E p(t) = F + t(1−F). The
 pre-division constant C in (6.9) corresponds to C′ = C/(2 log(r₂/r₁))
 in §6.1. The two radii are fixed before η tends to zero.
 
-**Section 6.6.** Equation (6.15) is Profile.Along.lower and upper, and
-(6.16) is Profile.Along.endpoints. The paper extracts weakly convergent
-laws on [0,∞] so their bounded continuous tests converge at every fixed
-t > 0. Lean extracts a simultaneous cluster point of the transforms via
-a filter. Both use u(0+) = a, u(∞) = b, y = 1 − exp(−du). The proof
+**Section 6.6.** The continuous mapping argument for (6.15) is
+Reciprocal.limit_recursion and Reciprocal.masses. These work on the
+compactified nonnegative half-line, using the law of the reciprocal sum.
+Profile.Along.endpoints proves the same endpoint equations via a
+cluster point of the Laplace transforms. Both use u(0+) = a, u(∞) = b, y = 1 − exp(−du). The proof
 never assumes uniqueness of a limiting message distribution.
 
-Balance.bound is the finite-η count after (6.19), with the incoming
+Balance.bound is the finite-η count from (6.17)–(6.18), with the incoming
 and outgoing sums interchangeable in law. When a = b, the paper uses
 convergence of bounded test functions continuous off the non-atom 1.
 EscapeBounds and NoEscape prove the same vanishing contributions by
@@ -74,17 +76,34 @@ weak convergence and the upper edge. Manuscript.support also proves
 attainment of the outer radius. Manuscript.corollary includes every fixed
 nonleading modulus and the positive-proportion assertion.
 
+**Finite-matrix input.** The [window estimate](WindowGuide.md) is
+`Plant.heavy_window`. It uses `Initialization.ready`,
+`Unique.regular`, `Spread.plan_spread` and the bounds
+`Plant.Plan.terminal` and `Plant.Plan.endpoint`. The transfer to iid
+entries gives `Plant.small_log`. Now `ESD.exists_weak` constructs the
+limit under the sole parameter assumption d > 1. `Verified.unique_limit`
+identifies any two such limits. `ModelEdge.complex_tests` gives the
+bounded continuous test functions of Section 7.
+
+**Radial identification.** [FiniteProof.md](FiniteProof.md) describes
+the route through log potentials. `Manuscript.rotation` and
+`Manuscript.radial_limit` supply exactly the remaining hypotheses of
+`Manuscript.support` and `Manuscript.corollary`. The actual-tree
+versions of the equivalence and nondegeneracy statements are
+`Verified.criterion` and `Manuscript.noncollapse`.
+`Verified.spectral_edge` converts to the paper's one-based indexing.
+
 ## Boundaries
 
-The manuscript-facing result requires ModelEdge.Weak, ModelEdge.Upper,
-Radial.rotational and Manuscript.RadialLimit. The last two here are
-properties needed from the Brown-measure and tree identification, not
-the conclusion of the disk theorem. No new axioms stand in for these
-assumptions. Neither the full unbounded-operator argument of Sections 2–4
-nor the complete pattern enumeration, moment determinacy and
-Brown-measure identification of Section 7 are formalized.
-
-The alternative MeanGreen.conclusions has different explicit hypotheses.
-It is not a proof of the missing identifications in the paper. Likewise
-Pattern.Tests.corrected_limit proves the counting rule **given** the
-stated tests and multiplicity, not a construction of local couplings.
+Theorem 1 and the corollary concern the iid matrices and their
+deterministic limiting law. They are proved without an assumption about
+a limiting law or any unverified result of the reference papers.
+The formalization does not construct the von Neumann algebra of
+equivariant operators, the affiliated closed adjacency operator, or its
+Brown measure from the distributional Laplacian. In particular it does
+not prove the literal identification with that operator's Brown measure
+in Section 7, nor all the intermediate operator identities of Sections
+2–4. It derives the radial limits from finite resolvents instead. The
+older interfaces in ProgressAudit and ManuscriptAudit state conditional
+lemmas; they are not the final proof obligations. The alternate harmonic
+proof and the auxiliary pattern-counting files are retained for reference.

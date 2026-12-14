@@ -397,6 +397,13 @@ spectral measure with the Brown measure of the tree.
 
 \subsection{Acknowledgements and LLM disclosure}
 
+The accompanying Lean~4 formalization proves Theorem~\ref{thm:main}
+and the convergence in~\eqref{eq:fixed-index-edge} directly from the
+Bernoulli model. It uses finite matrix resolvents and the recursion
+on the Poisson tree in place of the identification with the Brown
+measure of the unbounded adjacency operator in
+Section~\ref{sec:cv-esd}.
+
 GPT-5.6 assisted the proof development at the level of a coauthor (see also the discussion in Subsection \ref{sec:mckenzie}). Y.Z. was partially supported by the Simons Grant MPS-TSM-00013944 and NSF DMS-2606337. This work was carried out while S.C. was visiting the Centre de Mathématiques Appliquées at École Polytechnique and while Y.Z. was visiting the Simons Institute for the Theory of Computing during the Spectral Theory Beyond Graphs program in Fall 2026. 
 
 
@@ -1740,62 +1747,56 @@ the reverse inclusion is \eqref{eq:outer-containment}.
 \subsection{Proof of Lemma~\ref{lem:resolvent-weights}: the edge weights}\label{sec:pair-weights-proof}
 
 \begin{proof}
-We have checked that the two copies of the root agree on the pair
-weight. We next check agreement on every edge, and then verify that
-the weights at each vertex sum to one when we include the unused weight.
+We apply the recursion in Proposition~\ref{prop:recursion} at each
+vertex $v$. By \eqref{eq:2x2inversion},
+\[
+ X_{\eta,v}^{-1}=U_{\eta,v}+\frac{r^2}{V_{\eta,v}},
+ \qquad
+ Y_{\eta,v}^{-1}=V_{\eta,v}+\frac{r^2}{U_{\eta,v}}.
+\]
 
-\emph{Agreement at the two endpoints.}
-Consider an edge with matrix coefficient $a$. With this edge removed,
-denote the two endpoint messages by $x,y$, and with it present denote
-them by $X,Y$. Deleting the edge separates the endpoints. Indeed,
-contracting all pair edges gives the original tree, and splitting
-each vertex into a pair creates no cycle. Thus the two-endpoint
-resolvent block after deletion is $\diag(ix,iy)$.
+\emph{Ordinary edges.}
+For $u\to v$, let $x,y$ be the messages at $u,v'$ after deleting
+$u-v'$. Since the underlying graph is a tree, restoring this edge
+adds the single summand $y$ to the outgoing sum at $u$ and $x$ to
+the incoming sum at $v$. The other branches at each endpoint do
+not change. Thus \eqref{def:U}--\eqref{def:V} give
+\[
+ X_{\eta,u}^{-1}=x^{-1}+y,\qquad Y_{\eta,v}^{-1}=y^{-1}+x.
+\]
+In particular, both endpoints assign the same weight to the edge:
+\[
+ X_{\eta,u}y=\frac{xy}{1+xy}=xY_{\eta,v}=q_{uv}.
+\]
+Since $1-q_{uv}=1/(1+xy)$, we get
+$q_{uv}(1-q_{uv})=X_{\eta,u}Y_{\eta,v}$.
 
-As in the proof of Proposition~\ref{prop:recursion}, eliminate all
-other vertices by a Schur complement. Before the edge is restored,
-this complement is the inverse of $\diag(ix,iy)$, namely
-$\diag(-i/x,-i/y)$. Restoring the edge adds $a$ to the two
-off-diagonal entries of the endpoint matrix, without changing
-the coupling to the other vertices. The resulting resolvent block is
+\emph{Pair edges.}
+Deleting $v-v'$ sets the off-diagonal entries in the first matrix
+of \eqref{eq:2x2inversion} to zero. The two messages after deletion
+are therefore $1/U_{\eta,v}$ and $1/V_{\eta,v}$. With the edge present,
 \[
- \begin{pmatrix}-i/x&a\\ a&-i/y\end{pmatrix}^{-1}
- =\frac{1}{1+a^2xy}\begin{pmatrix}ix&axy\\ axy&iy\end{pmatrix}.
+ \frac{r^2 X_{\eta,v}}{V_{\eta,v}}
+ =\frac{r^2}{r^2+U_{\eta,v}V_{\eta,v}}
+ =\frac{r^2 Y_{\eta,v}}{U_{\eta,v}}=p_v.
 \]
-Thus $X=x/(1+a^2xy)$ and $Y=y/(1+a^2xy)$. In particular, the
-weights computed at the two endpoints agree:
+At the root, \eqref{eq:squared-radius-identities} gives
+$\E p_o=F_\eta(r)$. Moreover,
 \[
- t=a^2Xy=\frac{a^2xy}{1+a^2xy}=a^2xY.
+ p_v(1-p_v)=\frac{r^2 U_{\eta,v}V_{\eta,v}}
+ {(r^2+U_{\eta,v}V_{\eta,v})^2}=r^2X_{\eta,v}Y_{\eta,v}.
 \]
-For an ordinary edge, $a=1$ gives $q_{uv}=xy/(1+xy)$. For a pair
-edge, deleting the edge leaves the outgoing branches at $v$ and
-the incoming branches at $v'$. Their respective scalar Schur
-complements are $-iU_{\eta,v}$ and $-iV_{\eta,v}$, so
-$x=1/U_{\eta,v}$ and $y=1/V_{\eta,v}$. Taking $a=-r$ gives
-\[
- t=\frac{r^2/(U_{\eta,v}V_{\eta,v})}{1+r^2/(U_{\eta,v}V_{\eta,v})}
-  =\frac{r^2}{r^2+U_{\eta,v}V_{\eta,v}}=p_v.
-\]
-At $v=o$ its expectation is $F_\eta(r)$ by \eqref{eq:squared-radius-identities}.
+This proves \eqref{eq:edge-occupancy-identities} for both types of edges.
 
-\emph{The sum at one vertex.}
-Fix an endpoint with message $X$. Removing this
-vertex separates its incident branches. If their messages are
-$y_e$ and their edge coefficients are $\gamma_e$, the scalar Schur
-complement at this vertex gives
+Finally, summing the ordinary edge weights at $v$ and $v'$ gives
 \[
- iX=\left(-i\eta-\sum_e \gamma_e^2 i y_e\right)^{-1}.
+ \begin{aligned}
+ m_v^++\sum_{v\to w}q_{vw}&=X_{\eta,v}U_{\eta,v}=1-p_v,\\
+ m_v^-+\sum_{u\to v}q_{uv}&=Y_{\eta,v}V_{\eta,v}=1-p_v.
+ \end{aligned}
 \]
-Taking reciprocals and multiplying by $X$ gives
-$1=\eta X+\sum_e \gamma_e^2Xy_e=\eta X+\sum_e t_e$.
-This proves both equalities in \eqref{eq:feasible-field}.
-The weights are nonnegative. They do not depend on the choice of
-root, since edge deletion and the resolvent commute with relabeling.
-Finally, $1-t=1/(1+a^2xy)$, so
-\[
- t(1-t)=\frac{a^2xy}{(1+a^2xy)^2}=a^2XY,
-\]
-as claimed in \eqref{eq:edge-occupancy-identities}.
+These are the two identities in \eqref{eq:feasible-field}.
+All weights are positive and are defined independently of the root.
 \end{proof}
 
 \subsection{Proof of Lemma~\ref{lem:pair-loss}: comparison of the three assignments}\label{sec:pair-loss-proof}
@@ -2044,38 +2045,25 @@ and the mass away from zero as $t\to\infty$, bounded convergence gives
 Here $0\le a\le b$ and $b>0$, since \eqref{eq:prop-target-0} gives
 $u(t)\ge\beta\psi_t(\delta)>0$.
 
-To compute $a,b$, we compare the two scales $t$ and $1/t$ in the
-recursion. For $t,c>0$, we claim that
-\begin{equation}\label{eq:two-scales}
- [1-y(2/t)]y(t/(2s))\le u(t)\le[1-y(c/t)]y(t/s)+c.
-\end{equation}
-For the lower bound, first work at positive $\eta$. If
-$U_\eta V_\eta\le s$, then $X_\eta\ge V_\eta/(2s)$.
-Otherwise $U_\eta X_\eta\ge1/2$, so
+Let $V$ be an independent copy of $U$. Since $U_\eta$ and $V_\eta$
+are independent with the same law, $(U_\eta,V_\eta)$ converges in
+distribution to $(U,V)$ along the same subsequence. To pass to the
+limit in the recursion, write it in the form
 \[
- e^{-2U_\eta/t}\le\frac1{1+2U_\eta/t}
- \le\frac{tX_\eta}{1+tX_\eta}\le\psi_t(X_\eta).
+ X_\eta=\left(U_\eta+\frac{s}{V_\eta}\right)^{-1}.
 \]
-Since both factors below are at most one, in either case
+With $1/0=\infty$ and $1/\infty=0$, the map
+$(u,v)\mapsto (u+s/v)^{-1}$ is continuous on $[0,\infty]^2$:
+inversion and addition are continuous there, and $s>0$.
+This form avoids the product $0\cdot\infty$. By the continuous
+mapping theorem, $X$ has the law of $(U+s/V)^{-1}$. Hence
 \[
- e^{-2U_\eta/t}\psi_{t/(2s)}(V_\eta)\le\psi_t(X_\eta).
+ \begin{aligned}
+ a&=\Prob(U=0,V=\infty)=\Prob(U=0)\Prob(U=\infty),\\
+ b&=\Prob(U<\infty,V>0)=\Prob(U<\infty)\Prob(V>0).
+ \end{aligned}
 \]
-For the upper bound, split $\psi_t(X_\eta)$ using
-$1=e^{-cU_\eta/t}+\psi_{c/t}(U_\eta)$. The bounds
-$X_\eta\le V_\eta/s$ and $U_\eta X_\eta\le1$ give
-\[
- \psi_t(X_\eta)
- \le e^{-cU_\eta/t}\psi_{t/s}(V_\eta)
-     +\frac{cU_\eta}{t}\,tX_\eta
- \le e^{-cU_\eta/t}\psi_{t/s}(V_\eta)+c.
-\]
-Taking expectations, using independence of $U_\eta,V_\eta$, and
-passing to the subsequence limit proves \eqref{eq:two-scales}.
-
-For fixed $c>0$, as $t\downarrow0$ the products on both sides
-of \eqref{eq:two-scales} tend to $e^{-db}(1-e^{-da})$.
-As $t\to\infty$ the roles of $a$ and $b$ are interchanged.
-Letting $c\downarrow0$ after each limit gives
+Substituting the endpoint masses computed above gives
 \begin{equation}\label{eq:support-endpoint-equations}
  a=e^{-db}(1-e^{-da}),\qquad
  b=e^{-da}(1-e^{-db}).

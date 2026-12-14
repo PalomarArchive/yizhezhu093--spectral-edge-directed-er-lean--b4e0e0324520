@@ -1,0 +1,103 @@
+def SpectralEdge.ModelEdge.Weak : ℝ → MeasureTheory.Measure ℂ → Prop :=
+fun d μ =>
+  ∀ (f : ℂ → ℝ),
+    Continuous f →
+      (∀ (z : ℂ), 0 ≤ f z ∧ f z ≤ 1) →
+        ∀ (δ : ℝ),
+          0 < δ →
+            Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | δ < |ModelEdge.average f ω - ∫ (z : ℂ), f z ∂μ|})
+              Filter.atTop (nhds 0)
+def SpectralEdge.ModelEdge.Upper : ℝ → Prop :=
+fun d =>
+  ∀ (ε : ℝ),
+    0 < ε → Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | √d + ε < ModelEdge.radius ω 1}) Filter.atTop (nhds 0)
+def SpectralEdge.ModelEdge.Edge : ℝ → Prop :=
+fun d =>
+  ∀ (j : ℕ),
+    1 ≤ j →
+      ∀ (ε : ℝ),
+        0 < ε →
+          Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ε < |ModelEdge.radius ω j - √d|}) Filter.atTop (nhds 0)
+def SpectralEdge.ModelMoment.SmallLog : ℝ → ℂ → Prop :=
+fun d z =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      Filter.Tendsto
+        (fun R =>
+          Filter.limsup
+            (fun n =>
+              (Bernoulli.law d n) {ω | ENNReal.ofReal δ < ∫⁻ (t : ℝ), Truncation.smallLog R t ∂ModelMoment.ν z ω})
+            Filter.atTop)
+        Filter.atTop (nhds 0)
+def SpectralEdge.Bottom.window : ℂ → ((n : ℕ) → MeasureTheory.Measure (Bernoulli.Ω n)) → Prop :=
+fun z P =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ (b : ℝ),
+        0 < b →
+          ∃ a,
+            0 < a ∧
+              a ≤ b ∧
+                Filter.Tendsto
+                  (fun n =>
+                    (P n)
+                      {ω |
+                        ∃ I,
+                          I.card = ⌊a * ↑n⌋₊ + 1 ∧
+                            ε * ↑n < ∑ i ∈ I, -Real.log (Hermitization.singular (ModelMoment.shifted z ω) i)})
+                  Filter.atTop (nhds 0)
+SpectralEdge.Reciprocal.limit_recursion.{u_1} {s d : ℝ} {ι : Type u_1} {p : Filter ι} [p.NeBot] {e f : ι → ℝ}
+  {L : (i : ι) → Cavity.Law d s (e i) (f i)} {μ ν : MeasureTheory.ProbabilityMeasure Reciprocal.K} (hs : 0 < s)
+  (hu : Filter.Tendsto (fun i => Reciprocal.Udist (L i)) p (nhds μ))
+  (hx : Filter.Tendsto (fun i => Reciprocal.Xdist (L i)) p (nhds ν)) : ν = Reciprocal.push s μ
+'SpectralEdge.Reciprocal.limit_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Reciprocal.masses {s : ℝ} (hs : 0 < s) {μ ν : MeasureTheory.ProbabilityMeasure Reciprocal.K}
+  (h : ν = Reciprocal.push s μ) : ↑ν {⊤} = ↑μ {0} * ↑μ {⊤} ∧ ↑ν {0}ᶜ = ↑μ {⊤}ᶜ * ↑μ {0}ᶜ
+'SpectralEdge.Reciprocal.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Neighborhood.trace_limit {d : ℝ} (hd : 1 < d) : MeanGreen.TraceLimit d
+'SpectralEdge.Neighborhood.trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Envelope.deviation_bound {n : ℕ} {d η : ℝ} (hd : 0 ≤ d) (he : 0 < η) (hn : 0 < n) (z : ℂ) :
+  (∫ (ω : Bernoulli.Ω n), |Envelope.val η z ω - Envelope.mean d η z n| ∂Bernoulli.law d n) ^ 2 ≤ d / η ^ 2 / ↑n
+'SpectralEdge.Envelope.deviation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.TraceLimit.bounded {d : ℝ} (hd : 1 < d) :
+  ∃ C,
+    0 < C ∧
+      ∃ a,
+        ∀ (k : ℕ),
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∫ (ω : Bernoulli.Ω n), ‖(Bernoulli.matrix ω ^ (k + 1)).trace - ↑d ^ (k + 1)‖ ∂Bernoulli.law d n ≤
+              C * (↑k + 1) ^ a * √d ^ (k + 1)
+'SpectralEdge.TraceLimit.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.ModelEdge.actual_upper {d : ℝ} (hd : 1 < d) : ModelEdge.Upper d
+'SpectralEdge.ModelEdge.actual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.LogKernel.unique {R c : ℝ} {μ ν : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] (hμ : ∀ᵐ (z : ℂ) ∂μ, ‖z‖ ≤ R) (hν : ∀ᵐ (z : ℂ) ∂ν, ‖z‖ ≤ R)
+  (h : ∀ᵐ (z : ℂ), Hole.L μ z = Hole.L ν z + c) : μ = ν
+'SpectralEdge.LogKernel.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.ESD.exists_weak {d : ℝ} (hd : 1 < d) (hs : ∀ᵐ (z : ℂ), ModelMoment.SmallLog d z) :
+  ∃ μ, MeasureTheory.IsProbabilityMeasure μ ∧ ModelEdge.Weak d μ
+'SpectralEdge.ESD.exists_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.ESD.theorem_one {d : ℝ} {μ : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure μ] (hd : 1 < d)
+  (hw : ModelEdge.Weak d μ) (hs : ∀ᵐ (z : ℂ), ModelMoment.SmallLog d z) :
+  {z | Radial.supported μ z} = Metric.closedBall 0 √d ∧ IsGreatest ((fun z => ‖z‖) '' {z | Radial.supported μ z}) √d
+'SpectralEdge.ESD.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.ESD.spectral_edge {d : ℝ} (hd : 1 < d) (hs : ∀ᵐ (z : ℂ), ModelMoment.SmallLog d z) :
+  ModelEdge.Edge d ∧
+    ∀ r < √d,
+      ∃ b,
+        0 < b ∧ Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ModelEdge.proportion r ω < b}) Filter.atTop (nhds 0)
+'SpectralEdge.ESD.spectral_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Bottom.small {d : ℝ} (hd : 1 < d) :
+  ∀ᵐ (z : ℂ), Bottom.window z (Bernoulli.law d) → ModelMoment.SmallLog d z
+'SpectralEdge.Bottom.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.ESD.from_window {d : ℝ} (hd : 1 < d) (hs : ∀ᵐ (z : ℂ), Bottom.window z (Bernoulli.law d)) :
+  (∃ μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        ModelEdge.Weak d μ ∧
+          {z | Radial.supported μ z} = Metric.closedBall 0 √d ∧
+            IsGreatest ((fun z => ‖z‖) '' {z | Radial.supported μ z}) √d ∧ ENNReal.ofReal (Real.exp (-d)) ≤ μ {0}) ∧
+    ModelEdge.Edge d ∧
+      ∀ r < √d,
+        ∃ b,
+          0 < b ∧ Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ModelEdge.proportion r ω < b}) Filter.atTop (nhds 0)
+'SpectralEdge.ESD.from_window' depends on axioms: [propext, Classical.choice, Quot.sound]

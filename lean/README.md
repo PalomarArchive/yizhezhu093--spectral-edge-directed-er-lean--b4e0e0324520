@@ -1,15 +1,22 @@
 # The spectral edge of sparse directed Erdős–Rényi graphs — Lean sources
 
-**Scope.** This is a partial formalization, not certification of the entire paper.
-It accompanies the local direct-comparison revision of main3.tex (SHA-256
-b9a86e10492cda139c4e58c1b51ca40e9ad98ca159f6bbd908b0296f023081de).
-The direct proof in Section 6 replaces maximization by a three-point identity.
-No claim about the published or Overleaf version is made here.
+**Result.** [Verified.lean](Verified.lean) contains an unconditional Lean 4
+proof of Theorem 1 and the spectral-edge corollary for each fixed real
+d > 1. The finite-matrix proof does not require a formalization of the
+paper's affiliated unbounded operator or its Brown measure. Those
+operator-theoretic statements have not been verified here.
+
+The matching revision of main3.tex has SHA-256
+e3d0695897d81bdea9eb76e2d7a46a870bc3b0ea669ec0a2a526e35e371926c5.
+Section 6 uses a three-point comparison, and its reciprocal-limit
+argument follows the compactification in [Reciprocal.lean](Reciprocal.lean).
 
 ## Reading the development
 
-Start with [Manuscript.lean](Manuscript.lean) and [ProofMap.md](ProofMap.md)
-for the route taken by the paper. The audit file ManuscriptAudit.lean prints
+Start with [Verified.lean](Verified.lean) and [VerifiedAudit.lean](VerifiedAudit.lean).
+The [verified audit](verified-audit.log) prints the main statements and
+their axiom dependencies. See [ProofMap.md](ProofMap.md) for the paper
+and the older, modular interfaces in [Manuscript.lean](Manuscript.lean). The audit file ManuscriptAudit.lean prints
 the types, remaining hypotheses and axiom dependencies. SpectralEdge.lean
 checks the separate finite-matrix route. PatternAudit.lean covers the auxiliary
 counting argument.
@@ -25,9 +32,9 @@ All theorem names below are in namespace SpectralEdge.
   cancellation and the comparison in Section 6, including the factor 2.
   Variation.lean bounds the transfer cost by elementary log inequalities.
 * Balance.bound proves the finite-η weight count used to rule out a
-  two-point limit. The paper and Lean use the same Laplace inequalities;
-  the paper extracts a weakly convergent subsequence on the compactified
-  half-line, while Lean takes a cluster point of the transforms. TreeSpace.moments needs only the
+  two-point limit. Reciprocal.limit_recursion and Reciprocal.masses give
+  the shorter compactified reciprocal argument now in §6.6. The original
+  transform proof is retained as an independent route. TreeSpace.moments needs only the
   parameter restrictions d > 1 and 0 < r < √d. TreeSpace.growth gives
   strict growth for any two positive ordered radii with the smaller below
   √d, whenever both radial limits exist.
@@ -52,29 +59,48 @@ All theorem names below are in namespace SpectralEdge.
   Some modules also contain alternative conditional interfaces. Their
   general hypotheses are not additional assumptions of TreeSpace.growth.
 
-## What remains unproved
+## Verification status
 
-The paper-facing result Manuscript.support assumes weak convergence,
-the upper edge, rotation invariance, and convergence to the radial CDF at
-its continuity points. See ProofMap.md for the exact proof boundaries.
-The different assumptions of MeanGreen.conclusions are listed next.
-The code prints their definitions so the quantifiers can be inspected.
+The only mathematical assumption in `Verified.results` is 1 < d.
+`Verified.theorem_one` applies to any deterministic weak limit.
+`Verified.limiting_measure` proves existence, `Verified.unique_limit`
+proves uniqueness, and `Verified.spectral_edge` uses j ≥ 2.
+The actual Bernoulli laws are used throughout. The early sizes n < d
+are clipped at probability one, with no effect on the limit.
 
-1. ModelEdge.Weak: convergence in probability of the actual empirical
-   eigenvalue measure to a deterministic probability measure.
-2. ModelEdge.Upper: the second-modulus upper bound in probability.
-3. Regularized.ShiftInputs: for almost every shift, weak convergence of
-   the empirical singular law and control of the small-singular-value
-   logarithmic tail (LogLimit.WeakShift and ModelMoment.SmallLog).
-4. MeanGreen.PositiveTrace: convergence of the expected bounded paired
-   resolvent observable at each positive radius, positive regularization
-   and unit complex direction. CouplingLimit.paired_trace reduces this to
-   local matching and error estimates. A general estimate is not a
-   construction of the matching for the Bernoulli model.
+* [WindowLaw.lean](WindowLaw.lean) proves the formerly missing small-log
+  estimate (see [the argument](WindowGuide.md)). The construction uses
+  a simultaneous initialization over principal blocks, a two-stage walk
+  and a total variation comparison. [WindowBridge.lean](WindowBridge.lean)
+  assembles the estimates; its initialization assumption is discharged
+  by [Initialization.lean](Initialization.lean).
+* [RadialCDF.lean](RadialCDF.lean) proves the radial CDF identification
+  and the message criterion; [ManuscriptRotation.lean](ManuscriptRotation.lean)
+  proves rotational invariance. [BoundedWeak.lean](BoundedWeak.lean)
+  supplies the bounded continuous complex test functions of Section 7.
+  See [the potential argument](FiniteProof.md).
+* [TraceTheorem.lean](TraceTheorem.lean) proves the paired resolvent
+  limit by counting finite neighborhoods, using a matching kernel and
+  estimating the inverse on the matched tree. It requires no assumed
+  local convergence.
+* [ActualUpper.lean](ActualUpper.lean) proves the second-modulus upper
+  bound from fixed-length trace estimates, the second moments of
+  reciprocal characteristic coefficients and a disk injectivity argument.
+* [WeakLimit.lean](WeakLimit.lean) derives weak convergence from
+  ModelMoment.SmallLog. [Concentration.lean](Concentration.lean) controls
+  the regularized log determinant under a single-entry resampling.
+  [SelectSamples.lean](SelectSamples.lean) extracts matrices on events of
+  nonvanishing probability. [ESDCluster.lean](ESDCluster.lean) and
+  [LogUnique.lean](LogUnique.lean) identify the weak limit by its log
+  potential modulo constants.
+* [EnvelopeLimit.lean](EnvelopeLimit.lean) uses convergence of radial
+  increments, not convergence of shifted singular-value laws. The
+  proof rules out holes by local harmonicity and the strict two-radius
+  comparison on the tree.
 
-The first three include substantive external random-matrix results. The
-fourth is a matrix-to-tree argument. No assertion that these inputs have
-been discharged is implied by the kernel axiom report.
+The paper's unbounded operator and Brown-measure identification are
+not formalized in full. The finite-matrix route bypasses them. Older
+theorem statements retain their original hypotheses for comparison.
 
 ## Reproduction
 
@@ -85,12 +111,23 @@ pinned dependencies:
     lake update
     lake exe cache get
     lake build
+    lake env lean -DwarningAsError=true VerifiedAudit.lean
+    lake env lean -DwarningAsError=true --run KernelCheck.lean Verified
+    lake env lean -DwarningAsError=true ProgressAudit.lean
     lake env lean -DwarningAsError=true ManuscriptAudit.lean
     lake env lean -DwarningAsError=true SpectralEdge.lean
     lake env lean -DwarningAsError=true PatternAudit.lean
 
+The [kernel replay](kernel-replay.log) rechecks the safe declarations of
+the 237 project modules transitively imported by Verified (including the
+root), against the external imports. It rejects project axioms and
+shares the kernel environment across modules. This is a replay in the
+Lean kernel, not a third-party proof checker. The remaining files are
+audits, alternate entry points, and auxiliary results.
+
 The source modules were checked individually using the local pinned
-toolchain and compiled mathlib dependencies. The saved manuscript-verification.log,
+toolchain and compiled mathlib dependencies. The saved verified-audit.log,
+progress-verification.log, manuscript-verification.log,
 verification.log and pattern-verification.log are the respective checks
 against those compiled modules, not a fresh network-based Lake install.
 No compiled objects are shipped. A successful axiom audit concerns the

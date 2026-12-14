@@ -1,0 +1,178 @@
+def SpectralEdge.Bernoulli.law : ℝ → (n : ℕ) → MeasureTheory.Measure (Bernoulli.Ω n) :=
+fun d n => MeasureTheory.Measure.pi fun x => Bernoulli.bit d n
+def SpectralEdge.Bernoulli.prob : ℝ → ℕ → ℝ :=
+fun d n => max 0 (min 1 (d / ↑n))
+def SpectralEdge.Bernoulli.matrix : {n : ℕ} → Bernoulli.Ω n → Matrix (Fin n) (Fin n) ℂ :=
+fun {n} ω i j => if ω (i, j) = true then 1 else 0
+def SpectralEdge.ModelEdge.eig : {n : ℕ} → Bernoulli.Ω n → Fin n → ℂ :=
+fun {n} ω => Eigenlists.spectrum (Bernoulli.matrix ω)
+def SpectralEdge.ModelEdge.radius : {n : ℕ} → Bernoulli.Ω n → ℕ → ℝ :=
+fun {n} ω j => if h : j < n then ‖ModelEdge.eig ω ⟨j, h⟩‖ else 0
+def SpectralEdge.ModelEdge.StrongTests : ℝ → MeasureTheory.Measure ℂ → Prop :=
+fun d μ =>
+  ∀ (f : ℂ → ℂ),
+    Continuous f →
+      (∃ C, ∀ (w : ℂ), ‖f w‖ ≤ C) →
+        ∀ (ε : ℝ),
+          0 < ε →
+            Filter.Tendsto
+              (fun n => (Bernoulli.law d n) {ω | ε < ‖(∑ i, f (ModelEdge.eig ω i)) / ↑n - ∫ (z : ℂ), f z ∂μ‖})
+              Filter.atTop (nhds 0)
+def SpectralEdge.ModelEdge.Weak : ℝ → MeasureTheory.Measure ℂ → Prop :=
+fun d μ =>
+  ∀ (f : ℂ → ℝ),
+    Continuous f →
+      (∀ (z : ℂ), 0 ≤ f z ∧ f z ≤ 1) →
+        ∀ (δ : ℝ),
+          0 < δ →
+            Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | δ < |ModelEdge.average f ω - ∫ (z : ℂ), f z ∂μ|})
+              Filter.atTop (nhds 0)
+def SpectralEdge.ModelEdge.Edge : ℝ → Prop :=
+fun d =>
+  ∀ (j : ℕ),
+    1 ≤ j →
+      ∀ (ε : ℝ),
+        0 < ε →
+          Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ε < |ModelEdge.radius ω j - √d|}) Filter.atTop (nhds 0)
+def SpectralEdge.Radial.supported : MeasureTheory.Measure ℂ → ℂ → Prop :=
+fun μ z => ∀ (ε : ℝ), 0 < ε → 0 < μ (Metric.ball z ε)
+def SpectralEdge.Radial.rotational : MeasureTheory.Measure ℂ → Prop :=
+fun μ => ∀ (u : ℂ), ‖u‖ = 1 → ∀ (S : Set ℂ), IsOpen S → μ ((fun z => u * z) ⁻¹' S) = μ S
+def SpectralEdge.Manuscript.RadialLimit : ℝ → MeasureTheory.Measure ℂ → Prop :=
+fun d μ =>
+  ∀ (x : ℝ),
+    0 < x →
+      ContinuousAt (Radial.cdf μ) x →
+        Filter.Tendsto (TreeSpace.regular d x) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Radial.cdf μ x))
+def SpectralEdge.ModelMoment.SmallLog : ℝ → ℂ → Prop :=
+fun d z =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      Filter.Tendsto
+        (fun R =>
+          Filter.limsup
+            (fun n =>
+              (Bernoulli.law d n) {ω | ENNReal.ofReal δ < ∫⁻ (t : ℝ), Truncation.smallLog R t ∂ModelMoment.ν z ω})
+            Filter.atTop)
+        Filter.atTop (nhds 0)
+def SpectralEdge.Bottom.window : ℂ → ((n : ℕ) → MeasureTheory.Measure (Bernoulli.Ω n)) → Prop :=
+fun z P =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ (b : ℝ),
+        0 < b →
+          ∃ a,
+            0 < a ∧
+              a ≤ b ∧
+                Filter.Tendsto
+                  (fun n =>
+                    (P n)
+                      {ω |
+                        ∃ I,
+                          I.card = ⌊a * ↑n⌋₊ + 1 ∧
+                            ε * ↑n < ∑ i ∈ I, -Real.log (Hermitization.singular (ModelMoment.shifted z ω) i)})
+                  Filter.atTop (nhds 0)
+SpectralEdge.Initialization.ready {z : ℂ} {d γ ε : ℝ} (hd : 1 < d) (hz : z ≠ 0) (hγ : 0 < γ) (hε : 0 < ε) :
+  ∃ a,
+    0 < a ∧ Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ¬Initialization.Good d z γ ε a ω}) Filter.atTop (nhds 0)
+'SpectralEdge.Initialization.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Unique.regular {d : ℝ} (hd : 1 < d) :
+  ∃ δ κ K,
+    0 < δ ∧
+      0 < κ ∧
+        κ * Real.exp 1 ≤ 1 ∧
+          1 ≤ K ∧
+            ∃ err,
+              (∀ (n : ℕ), 0 ≤ err n) ∧
+                Filter.Tendsto err Filter.atTop (nhds 0) ∧
+                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                    ∀ (I T : Finset (Fin n)),
+                      Disjoint I T →
+                        (1 - δ) * ↑n ≤ ↑I.card →
+                          T.card = Bottom.finish n →
+                            (Heavy.fixed d (Heavy.intensity n) T).real {ω | ¬Unique.Regular I T κ K ω} ≤ err n
+'SpectralEdge.Unique.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Spread.plan_spread {n : ℕ} {a K : ℝ} {ω : Bernoulli.Ω n} {z : ℂ} {κ : ℝ} {T : Finset (Fin n)} {B : ℝ}
+  (P : Plant.Plan n) (x : Plant.Grid n) (hω : ω = Plant.merge P.I P.A P.base x) (hreg : Unique.Regular P.I T κ K ω)
+  (hs : Spread.Sep z B) (hz : P.z = z) (ha : 0 < a) (ha' : (1 + ‖z‖) * a ≤ 1) (haz : (1 + ‖z‖) * a ≤ ‖z‖) (hK : 1 ≤ K)
+  (hκ : κ * Real.exp 1 ≤ 1) (hB : 0 < B) (hL : 1 ≤ Real.log ↑n) (hj : 0 < Bottom.pause n / 200)
+  (hj' : ↑(Bottom.pause n / 200) ≤ Real.log ↑n ^ 2) (hjn : Bottom.pause n / 200 ≤ n)
+  (hjk : ↑(Bottom.pause n / 200) ≤ κ * ↑n) (hb : P.b = Plant.Plan.threshold n P.N (Spread.walkRate a K B z))
+  (hk : P.κ = κ / 2) (h₀ : P.L = Bottom.pause n) (hr : P.r ≤ P.m) (hm : 0 < P.m) (hC : ↑n - ↑P.I.card ≤ κ / 2 * ↑n)
+  (hI : ∀ (k : ℕ), P.m ≤ k → ∀ (h : k ≤ n), P.I ⊆ Spread.inds (Plant.embed P.σ k h))
+  (hT : ∀ (t : ℕ), P.N ≤ t → ∀ (ht : P.m + t + 1 ≤ n), (Plant.embed P.σ (P.m + t + 1) ht) 0 ∈ T) : P.Spread x
+'SpectralEdge.Spread.plan_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Plant.Plan.terminal {n : ℕ} {d D q a c K : ℝ} (P : Plant.Plan n) (s : Plant.Split d D n)
+  (T V : Finset (Fin n)) (tag : Plant.Tag n) (hT : ∀ (i : Fin n), ↑i < P.H → P.σ i ∈ T)
+  (hV : ∀ (i : Fin n), P.H ≤ ↑i → ↑i < P.H + P.N → P.σ i ∈ Plant.accepted V tag) (hA : P.A = V ∪ T)
+  (hI : Disjoint P.I P.A) (hv : Disjoint V T) (hn : P.m + (P.N + P.H) = n) (hl : 4 ≤ P.L) (hl' : P.L ≤ P.N)
+  (hh : 8 * P.L ≤ P.H) (hr : 4 * P.r ≤ P.N + 1) (hk : 0 < P.κ) (hb : P.b = Plant.Plan.threshold n P.N K) (hD : 0 < D)
+  (hD' : D ≤ ↑n / 2) (hq : 0 < q) (hq' : q ≤ ↑n / 2) (ha : 2 ≤ a) (hc : 2 ≤ c) (ha' : a ^ 8 * (8000 / √(P.κ * D)) ≤ 1)
+  (hc' : c ^ 8 * (8000 / √(P.κ * q)) ≤ 1) :
+  (MeasureTheory.Measure.pi (Plant.rowLaw s q T tag)).real {x | P.height (P.N + P.H) x ≠ 0} ≤
+    1 / a ^ (3 * P.L) + 2 / c ^ 4
+'SpectralEdge.Plant.Plan.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Plant.Plan.endpoint {B K ε : ℝ} (hB : 1 ≤ B) (hk : 0 ≤ K) (hε : 0 < ε) (hε' : ε ≤ 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (P : Plant.Plan n) (x : Plant.Grid n) (w : ℕ),
+      P.H = Bottom.finish n →
+        P.m + (P.N + P.H) = n →
+          P.b = Plant.Plan.threshold n P.N K →
+            0 < w →
+              n ≤ 4 * (P.m - P.r - w) →
+                ↑P.N ≤ ε ^ 2 * ↑n →
+                  ∑ i, SingularUpdate.energy (P.full x i) ≤ B * ↑n →
+                    0 < SingularUpdate.active (P.M x 0) w P.r →
+                      SingularUpdate.cost (P.M x 0) w P.r ≤ ε * ↑n →
+                        P.Spread x →
+                          P.height (P.N + P.H) x = 0 →
+                            ∀ (J : Finset (Fin n)),
+                              J.card = w →
+                                ∑ i ∈ J, -Real.log (Hermitization.singular (P.full x) i) ≤
+                                  (3 + Plant.Plan.overhead B ε + 16 * K) * ε * ↑n
+'SpectralEdge.Plant.Plan.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Plant.heavy_window {d B : ℝ} {z : ℂ} (hd : 1 < d) (hz : z ≠ 0) (hB : 0 < B) (hs : Spread.Sep z B) :
+  Bottom.window z (Heavy.mixture d)
+'SpectralEdge.Plant.heavy_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Plant.small_log {d : ℝ} (hd : 1 < d) : ∀ᵐ (z : ℂ), ModelMoment.SmallLog d z
+'SpectralEdge.Plant.small_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Verified.limiting_measure {d : ℝ} (hd : 1 < d) :
+  ∃ μ, MeasureTheory.IsProbabilityMeasure μ ∧ ModelEdge.Weak d μ
+'SpectralEdge.Verified.limiting_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Verified.unique_limit {d : ℝ} (hd : 1 < d) :
+  ∃! μ, MeasureTheory.IsProbabilityMeasure μ ∧ ModelEdge.Weak d μ
+'SpectralEdge.Verified.unique_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Verified.theorem_one {d : ℝ} {μ : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  (hd : 1 < d) (hw : ModelEdge.Weak d μ) :
+  {z | Radial.supported μ z} = Metric.closedBall 0 √d ∧ IsGreatest ((fun z => ‖z‖) '' {z | Radial.supported μ z}) √d
+'SpectralEdge.Verified.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Verified.criterion {d r : ℝ} {μ : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure μ]
+  (hd : 1 < d) (hw : ModelEdge.Weak d μ) (hr : 0 < r) (hc : ContinuousAt (Radial.cdf μ) r) :
+  Radial.cdf μ r = 1 ↔
+    ∀ (δ : ℝ),
+      0 < δ →
+        Filter.Tendsto (fun η => (TreeSpace.law d).real {ω | δ ≤ TreeSpace.limit r η ω}) (nhdsWithin 0 (Set.Ioi 0))
+          (nhds 0)
+'SpectralEdge.Verified.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Manuscript.noncollapse {d r : ℝ} (hd : 1 < d) (hr : 0 < r) (hs : r < √d) :
+  ∃ δ β η₀,
+    0 < δ ∧ 0 < β ∧ 0 < η₀ ∧ ∀ (η : ℝ), 0 < η → η < η₀ → β ≤ (TreeSpace.law d).real {ω | δ ≤ TreeSpace.limit r η ω}
+'SpectralEdge.Manuscript.noncollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Verified.results {d : ℝ} (hd : 1 < d) :
+  (∃ μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        ModelEdge.Weak d μ ∧
+          ModelEdge.StrongTests d μ ∧
+            Radial.rotational μ ∧
+              Manuscript.RadialLimit d μ ∧
+                {z | Radial.supported μ z} = Metric.closedBall 0 √d ∧
+                  IsGreatest ((fun z => ‖z‖) '' {z | Radial.supported μ z}) √d ∧
+                    ENNReal.ofReal (Real.exp (-d)) ≤ μ {0}) ∧
+    ModelEdge.Edge d ∧
+      ∀ r < √d,
+        ∃ b,
+          0 < b ∧ Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ModelEdge.proportion r ω < b}) Filter.atTop (nhds 0)
+'SpectralEdge.Verified.results' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralEdge.Verified.spectral_edge {d : ℝ} (hd : 1 < d) {j : ℕ} (hj : 2 ≤ j) (ε : ℝ) (hε : 0 < ε) :
+  Filter.Tendsto (fun n => (Bernoulli.law d n) {ω | ε < |ModelEdge.radius ω (j - 1) - √d|}) Filter.atTop (nhds 0)
+'SpectralEdge.Verified.spectral_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
