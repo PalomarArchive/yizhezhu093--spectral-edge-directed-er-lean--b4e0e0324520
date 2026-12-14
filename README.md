@@ -2,6 +2,8 @@
 
 Simon Coste and Yizhe Zhu
 
+[Read the paper (PDF)](manuscript/spectral-edge.pdf)
+
 This repository contains the manuscript and a Lean 4 proof of **Theorem 1
 and its spectral-edge corollary**. The paper studies matrices with independent Bernoulli
 entries of parameter $d/n$ for fixed $d>1$. Its main theorem identifies
@@ -10,7 +12,7 @@ disk of radius $\sqrt d$.
 
 ## Reading the proof
 
-- [Manuscript](manuscript/main3.tex), [bibliography](manuscript/refs.bib)
+- [LaTeX source](manuscript/main3.tex), [bibliography](manuscript/refs.bib)
   and [figures](manuscript/figures).
 - [Paper-facing Lean statements](lean/Manuscript.lean) and
   [equation-by-equation proof map](lean/ProofMap.md).
